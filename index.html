@@ -748,9 +748,19 @@ select:focus, input[type="number"]:focus {
   color: var(--text);
 }
 
+.file-tab:focus-visible {
+  outline: 1px solid var(--cyan);
+  outline-offset: -1px;
+}
+
 .file-tab.active {
   background: var(--bg-editor);
   border-top-color: var(--cyan);
+  color: var(--text);
+}
+
+.file-tab.ctx-target {
+  box-shadow: 0 -2px 0 var(--cyan) inset;
   color: var(--text);
 }
 
@@ -894,6 +904,119 @@ select:focus, input[type="number"]:focus {
   cursor: pointer;
 }
 .tpl-menu-item:hover {
+  background: var(--accent-soft);
+  color: var(--cyan);
+}
+
+#tabContextMenu {
+  position: fixed;
+  z-index: 130;
+  min-width: 268px;
+  max-width: 324px;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  zoom: var(--page-zoom, 1);
+  user-select: none;
+}
+#tabContextMenu.open {
+  display: flex;
+}
+.tab-ctx-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.tab-ctx-name {
+  font-weight: 700;
+  color: var(--cyan);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tab-ctx-meta {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+.tab-ctx-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+.tab-ctx-item:hover:not(:disabled),
+.tab-ctx-item:focus-visible:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--cyan);
+  outline: none;
+}
+.tab-ctx-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.tab-ctx-item.ctx-danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+.tab-ctx-kbd {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+.tab-ctx-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 3px 4px;
+}
+.tab-ctx-role-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.tab-ctx-role-btns {
+  display: inline-flex;
+  gap: 4px;
+}
+.tab-ctx-role-pill {
+  padding: 2px 7px;
+  font-size: 11px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-canvas);
+  color: var(--text);
+  cursor: pointer;
+}
+.tab-ctx-role-pill:hover,
+.tab-ctx-role-pill.active {
+  border-color: var(--cyan);
   background: var(--accent-soft);
   color: var(--cyan);
 }
@@ -1954,6 +2077,70 @@ mark.diff-act {
   color: var(--cyan);
 }
 
+.code-diff-modal {
+  width: min(940px, 95vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+}
+.code-diff-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.code-diff-toolbar select {
+  background: var(--bg-canvas);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.code-diff-scroll {
+  max-height: 58vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-canvas);
+}
+.code-diff-row-add td {
+  background: rgba(16, 185, 129, 0.13);
+}
+.code-diff-row-del td {
+  background: rgba(239, 68, 68, 0.13);
+}
+.code-diff-badge {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+#toastNotice {
+  position: fixed;
+  top: 52px;
+  right: 16px;
+  z-index: 140;
+  padding: 7px 13px;
+  border-radius: 7px;
+  background: var(--bg-surface);
+  border: 1px solid var(--accent-border);
+  color: var(--cyan);
+  font-size: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  pointer-events: none;
+  zoom: var(--page-zoom, 1);
+}
+#toastNotice.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .settings-section {
   display: flex;
   flex-direction: column;
@@ -2546,8 +2733,10 @@ mark.diff-act {
             <div><code>Shift+Tab</code> インデント解除</div>
             <div><code>Ctrl+D</code> 行/選択の複製</div>
             <div><code>Ctrl+F</code> 検索と置換</div>
+            <div><code>F2</code> タブ名変更</div>
             <div><code>Ctrl+Space</code> コード補完</div>
             <div><code>Ctrl+S</code> PC に保存</div>
+            <div><code>タブ右クリック</code> プログラムメニュー</div>
           </div>
         </div>
       </div>
@@ -2557,6 +2746,94 @@ mark.diff-act {
       </div>
     </div>
   </div>
+
+  <div id="tabContextMenu" role="menu" aria-label="プログラムタブメニュー" aria-hidden="true">
+    <div class="tab-ctx-head">
+      <span id="tabCtxTitle" class="tab-ctx-name">main.cpp</span>
+      <span id="tabCtxMeta" class="tab-ctx-meta"></span>
+    </div>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="run-single">
+      <span>▶ このタブを実行</span><span class="tab-ctx-kbd">Ctrl+Enter</span>
+    </button>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="run-all">
+      <span>▶▶ 全ケース実行</span><span class="tab-ctx-kbd">Ctrl+Shift+Enter</span>
+    </button>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="copy-submit">
+      <span>提出用コピー（コメント・空行整理）</span>
+    </button>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="copy-submit-nolocal">
+      <span>LOCAL 除去＋提出用コピー</span>
+    </button>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="copy-raw">
+      <span>全文をそのままコピー</span>
+    </button>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="save-pc">
+      <span>PC に保存...</span><span class="tab-ctx-kbd">Ctrl+S</span>
+    </button>
+    <div class="tab-ctx-sep" role="separator"></div>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="insert-fastio">
+      <span>高速入出力 (sync_with_stdio) を挿入</span>
+    </button>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="diff-tabs">
+      <span>コード比較 (Diff)...</span>
+    </button>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="clone-naive">
+      <span>愚直解として複製＆ストレステスト準備</span>
+    </button>
+    <div class="tab-ctx-role-row">
+      <span>ストレステスト割当</span>
+      <div class="tab-ctx-role-btns">
+        <button type="button" class="tab-ctx-role-pill" data-ctx-action="stress-target">対象</button>
+        <button type="button" class="tab-ctx-role-pill" data-ctx-action="stress-naive">愚直解</button>
+        <button type="button" class="tab-ctx-role-pill" data-ctx-action="stress-gen">生成器</button>
+      </div>
+    </div>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="sync-cases">
+      <span>テストケースを他タブへコピー</span>
+    </button>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="create-contest-set">
+      <span>コンテスト用タブ一括作成 (a〜f)</span>
+    </button>
+    <div class="tab-ctx-sep" role="separator"></div>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="rename">
+      <span>名前を変更</span><span class="tab-ctx-kbd">F2</span>
+    </button>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="duplicate">
+      <span>タブを複製（ケース込み）</span>
+    </button>
+    <button type="button" class="tab-ctx-item" role="menuitem" data-ctx-action="save-template">
+      <span>マイテンプレートとして保存</span>
+    </button>
+    <button type="button" class="tab-ctx-item ctx-danger" role="menuitem" data-ctx-action="close">
+      <span>タブを閉じる</span>
+    </button>
+    <button type="button" class="tab-ctx-item ctx-danger" role="menuitem" data-ctx-action="close-others">
+      <span>他のタブをすべて閉じる</span>
+    </button>
+  </div>
+
+  <div id="codeDiffModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="codeDiffModalTitle" aria-hidden="true">
+    <div class="save-modal code-diff-modal">
+      <div class="save-modal-head">
+        <span id="codeDiffModalTitle">タブ間コード比較 (Diff)</span>
+        <button type="button" id="closeCodeDiffModalBtn" class="drawer-close" title="閉じる" aria-label="閉じる">✕</button>
+      </div>
+      <div class="save-modal-body">
+        <div class="code-diff-toolbar">
+          <select id="diffLeftSelect" aria-label="比較元コード"></select>
+          <button type="button" id="swapCodeDiffBtn" class="btn btn-mini" title="左右を入れ替え">⇄</button>
+          <select id="diffRightSelect" aria-label="比較先コード"></select>
+          <span id="codeDiffSummary" class="code-diff-badge"></span>
+        </div>
+        <div id="codeDiffContainer" class="code-diff-scroll"></div>
+      </div>
+      <div class="save-modal-actions">
+        <button type="button" id="doneCodeDiffModalBtn" class="btn btn-mini btn-run">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastNotice" role="status" aria-live="polite"></div>
 
   <script>
 (() => {
@@ -3642,7 +3919,19 @@ int main() {
     stressNaiveEditor: document.getElementById("stressNaiveEditor"),
     runStressBtn: document.getElementById("runStressBtn"),
     stopStressBtn: document.getElementById("stopStressBtn"),
-    stressResultContainer: document.getElementById("stressResultContainer")
+    stressResultContainer: document.getElementById("stressResultContainer"),
+    tabContextMenu: document.getElementById("tabContextMenu"),
+    tabCtxTitle: document.getElementById("tabCtxTitle"),
+    tabCtxMeta: document.getElementById("tabCtxMeta"),
+    codeDiffModal: document.getElementById("codeDiffModal"),
+    closeCodeDiffModalBtn: document.getElementById("closeCodeDiffModalBtn"),
+    doneCodeDiffModalBtn: document.getElementById("doneCodeDiffModalBtn"),
+    diffLeftSelect: document.getElementById("diffLeftSelect"),
+    diffRightSelect: document.getElementById("diffRightSelect"),
+    swapCodeDiffBtn: document.getElementById("swapCodeDiffBtn"),
+    codeDiffSummary: document.getElementById("codeDiffSummary"),
+    codeDiffContainer: document.getElementById("codeDiffContainer"),
+    toastNotice: document.getElementById("toastNotice")
   };
 
   const OPT_STORAGE_KEY = "kcompiler_opt_level";
@@ -3675,6 +3964,9 @@ int main() {
   let customTemplate = null;
   let workspace = null;
   let renamingTabId = null;
+  let contextMenuTabId = null;
+  let saveModalTargetTabId = null;
+  let toastTimer = null;
   let findMatches = [];
   let findIndex = -1;
   let findCaseSensitive = false;
@@ -5119,6 +5411,45 @@ int main() {
     populateStressSelectors();
   }
 
+  function showToast(msg) {
+    if (el.dockMetrics) el.dockMetrics.textContent = msg;
+    if (!el.toastNotice) return;
+    el.toastNotice.textContent = msg;
+    el.toastNotice.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      if (el.toastNotice) el.toastNotice.classList.remove("show");
+      toastTimer = null;
+    }, 2400);
+  }
+
+  function focusTabElement(tabId) {
+    if (!el.fileTabsStrip || !tabId) return;
+    const nodes = el.fileTabsStrip.querySelectorAll(".file-tab[data-tab-id]");
+    for (const node of nodes) {
+      if (node.dataset.tabId === tabId) {
+        node.focus({ preventScroll: true });
+        return;
+      }
+    }
+  }
+
+  function startRenameTab(tabId) {
+    if (!workspace || !tabId) return;
+    const exists = workspace.tabs.some(t => t.id === tabId);
+    if (!exists) return;
+    closeTabContextMenu();
+    renamingTabId = tabId;
+    renderFileTabs();
+  }
+
+  function cancelRenameTab(tabId, restoreTabFocus = true) {
+    if (renamingTabId !== tabId) return;
+    renamingTabId = null;
+    renderFileTabs();
+    if (restoreTabFocus) focusTabElement(tabId);
+  }
+
   function renderFileTabs() {
     if (!el.fileTabsStrip || !workspace) return;
     const tabs = workspace.tabs;
@@ -5126,13 +5457,14 @@ int main() {
     for (const tab of tabs) {
       const isAct = tab.id === workspace.activeTabId;
       const isRenaming = tab.id === renamingTabId;
-      html += `<div class="file-tab${isAct ? " active" : ""}" data-tab-id="${escapeHtml(tab.id)}" title="${escapeHtml(tab.name)}">`;
+      const isCtx = tab.id === contextMenuTabId;
+      html += `<div class="file-tab${isAct ? " active" : ""}${isCtx ? " ctx-target" : ""}" data-tab-id="${escapeHtml(tab.id)}" role="tab" tabindex="${isRenaming ? "-1" : "0"}" aria-selected="${isAct ? "true" : "false"}" title="${escapeHtml(tab.name)} (F2: 名前変更 / 右クリック: メニュー)">`;
       html += `<span class="file-dot"></span>`;
       if (isRenaming) {
         html += `<input type="text" class="tab-rename-input" data-rename-id="${escapeHtml(tab.id)}" value="${escapeHtml(tab.name)}" aria-label="ファイル名変更">`;
       } else {
         html += `<span class="tab-name-label">${escapeHtml(tab.name)}</span>`;
-        html += `<button type="button" class="tab-btn tab-rename-btn" data-action="rename" data-tab-id="${escapeHtml(tab.id)}" title="名前変更">✎</button>`;
+        html += `<button type="button" class="tab-btn tab-rename-btn" data-action="rename" data-tab-id="${escapeHtml(tab.id)}" title="名前変更 (F2)">✎</button>`;
       }
       if (tabs.length > 1) {
         html += `<button type="button" class="tab-btn tab-close-btn" data-action="close" data-tab-id="${escapeHtml(tab.id)}" title="タブを閉じる">×</button>`;
@@ -5193,6 +5525,17 @@ int main() {
     return `file_${Date.now()}${ext}`;
   }
 
+  function makeUniqueTabName(preferredBase, ext) {
+    const existing = new Set((workspace ? workspace.tabs : []).map(t => t.name.toLowerCase()));
+    const first = `${preferredBase}${ext}`;
+    if (!existing.has(first.toLowerCase())) return first;
+    for (let i = 2; i < 200; i++) {
+      const cand = `${preferredBase}${i}${ext}`;
+      if (!existing.has(cand.toLowerCase())) return cand;
+    }
+    return `${preferredBase}_${Date.now()}${ext}`;
+  }
+
   function addNewTab(name = null, lang = null, code = null) {
     if (!workspace) return;
     const active = getActiveTab();
@@ -5217,13 +5560,14 @@ int main() {
       const nextTab = workspace.tabs[Math.min(idx, workspace.tabs.length - 1)];
       workspace.activeTabId = nextTab.id;
     }
+    if (contextMenuTabId === tabId) closeTabContextMenu();
     renamingTabId = null;
     syncActiveTabInputsToDom();
     saveWorkspace();
   }
 
-  function commitRenameTab(tabId, rawName) {
-    if (!workspace) return;
+  function commitRenameTab(tabId, rawName, restoreTabFocus = false) {
+    if (!workspace || renamingTabId !== tabId) return;
     const tab = workspace.tabs.find(t => t.id === tabId);
     renamingTabId = null;
     if (tab && rawName && rawName.trim() !== "") {
@@ -5234,6 +5578,364 @@ int main() {
     }
     syncActiveTabInputsToDom();
     saveWorkspace();
+    if (restoreTabFocus) focusTabElement(tabId);
+  }
+
+  function duplicateTab(tabId, preferredName = null, insertAfter = true) {
+    if (!workspace) return null;
+    const idx = workspace.tabs.findIndex(t => t.id === tabId);
+    if (idx === -1) return null;
+    const src = workspace.tabs[idx];
+    const dot = src.name.lastIndexOf(".");
+    const stem = dot > 0 ? src.name.slice(0, dot) : src.name;
+    const ext = dot > 0 ? src.name.slice(dot) : (src.lang === "c17" ? ".c" : ".cpp");
+    let finalName;
+    if (preferredName) {
+      const pdot = preferredName.lastIndexOf(".");
+      const pStem = pdot > 0 ? preferredName.slice(0, pdot) : preferredName;
+      const pExt = pdot > 0 ? preferredName.slice(pdot) : ext;
+      finalName = makeUniqueTabName(pStem, pExt);
+    } else {
+      finalName = makeUniqueTabName(`${stem}_copy`, ext);
+    }
+    const clonedCases = (src.cases || []).map((c, cidx) => ({
+      id: makeUid("case"),
+      name: String(c.name || `Case ${cidx + 1}`),
+      input: String(c.input ?? ""),
+      expected: String(c.expected ?? ""),
+      lastVerdict: ""
+    }));
+    const newTab = {
+      id: makeUid("tab"),
+      name: finalName,
+      lang: src.lang,
+      code: src.code,
+      activeCaseId: clonedCases[0] ? clonedCases[0].id : "",
+      cases: clonedCases.length ? clonedCases : [createDefaultCase("Case 1")],
+      diagnostics: []
+    };
+    if (insertAfter) workspace.tabs.splice(idx + 1, 0, newTab);
+    else workspace.tabs.push(newTab);
+    workspace.activeTabId = newTab.id;
+    renamingTabId = null;
+    syncActiveTabInputsToDom();
+    saveWorkspace();
+    return newTab;
+  }
+
+  function insertFastIoIntoTab(tabId) {
+    if (!workspace) return;
+    const tab = workspace.tabs.find(t => t.id === tabId);
+    if (!tab) return;
+    const res = insertFastIoIntoCode(tab.code, tab.lang === "c17");
+    if (!res.ok) {
+      if (res.reason === "c17") showToast(`[${tab.name}] C17 では sync_with_stdio は不要です`);
+      else if (res.reason === "exists") showToast(`[${tab.name}] 既に sync_with_stdio が含まれています`);
+      else showToast(`[${tab.name}] main() 関数が見つかりませんでした`);
+      return;
+    }
+    tab.code = res.code;
+    tab.diagnostics = [];
+    if (workspace.activeTabId === tab.id) {
+      if (el.codeEditor) el.codeEditor.value = tab.code;
+      updateLineNumbers();
+    }
+    saveWorkspace();
+    showToast(`⚡ [${tab.name}] 高速入出力を main() に挿入しました`);
+  }
+
+  function cloneAsNaiveForStress(tabId) {
+    if (!workspace) return;
+    const srcTab = workspace.tabs.find(t => t.id === tabId);
+    if (!srcTab) return;
+    const ext = srcTab.lang === "c17" ? ".c" : ".cpp";
+    const existingNames = new Set(workspace.tabs.map(t => t.name.toLowerCase()));
+    const preferred = !existingNames.has(`naive${ext}`) ? `naive${ext}` : `${srcTab.name.replace(/\.[^.]+$/, "")}_naive${ext}`;
+    const naiveTab = duplicateTab(srcTab.id, preferred, true);
+    if (!naiveTab) return;
+    populateStressSelectors();
+    if (el.stressTargetSelect) el.stressTargetSelect.value = `tab:${srcTab.id}`;
+    if (el.stressNaiveSelect) el.stressNaiveSelect.value = `tab:${naiveTab.id}`;
+    syncStressEditorUi();
+    switchDockTab("stressPane");
+    showToast(`🧪 ${naiveTab.name} を複製し、ストレステストに設定しました`);
+  }
+
+  function assignTabToStressRole(tabId, role) {
+    if (!workspace) return;
+    const tab = workspace.tabs.find(t => t.id === tabId);
+    if (!tab) return;
+    populateStressSelectors();
+    const val = `tab:${tab.id}`;
+    let label = "対象";
+    if (role === "target" && el.stressTargetSelect) {
+      el.stressTargetSelect.value = val;
+      label = "対象コード";
+    } else if (role === "naive" && el.stressNaiveSelect) {
+      el.stressNaiveSelect.value = val;
+      label = "愚直解";
+    } else if (role === "gen" && el.stressGenSelect) {
+      el.stressGenSelect.value = val;
+      label = "生成器";
+    }
+    syncStressEditorUi();
+    switchDockTab("stressPane");
+    showToast(`🧪 [${tab.name}] をストレステスト「${label}」に割り当てました`);
+  }
+
+  function syncCasesToAllTabs(tabId) {
+    if (!workspace || workspace.tabs.length <= 1) return;
+    const src = workspace.tabs.find(t => t.id === tabId);
+    if (!src) return;
+    let count = 0;
+    for (const t of workspace.tabs) {
+      if (t.id === src.id) continue;
+      const cloned = (src.cases || []).map((c, idx) => ({
+        id: makeUid("case"),
+        name: String(c.name || `Case ${idx + 1}`),
+        input: String(c.input ?? ""),
+        expected: String(c.expected ?? ""),
+        lastVerdict: ""
+      }));
+      t.cases = cloned.length ? cloned : [createDefaultCase("Case 1")];
+      t.activeCaseId = t.cases[0].id;
+      count++;
+    }
+    syncActiveTabInputsToDom();
+    saveWorkspace();
+    showToast(`📋 [${src.name}] のテストケース (${src.cases.length}件) を他 ${count} タブにコピーしました`);
+  }
+
+  function createContestTabSet(baseTabId = null) {
+    if (!workspace) return;
+    const baseTab = (baseTabId && workspace.tabs.find(t => t.id === baseTabId)) || getActiveTab();
+    const lang = baseTab ? baseTab.lang : "gnu++20";
+    const ext = lang === "c17" ? ".c" : ".cpp";
+    const existing = new Set(workspace.tabs.map(t => t.name.toLowerCase()));
+    const created = [];
+    for (const ch of ["a", "b", "c", "d", "e", "f"]) {
+      const fname = `${ch}${ext}`;
+      if (existing.has(fname.toLowerCase())) continue;
+      const tab = createDefaultTab(fname, lang, getEffectiveTemplate());
+      workspace.tabs.push(tab);
+      existing.add(fname.toLowerCase());
+      created.push(tab);
+    }
+    if (!created.length) {
+      showToast(`既に a${ext}〜f${ext} はすべて存在します`);
+      return;
+    }
+    workspace.activeTabId = created[0].id;
+    renamingTabId = null;
+    syncActiveTabInputsToDom();
+    saveWorkspace();
+    showToast(`🏆 コンテストタブを作成しました: ${created.map(t => t.name).join(", ")}`);
+  }
+
+  function closeOtherTabs(keepTabId) {
+    if (!workspace || workspace.tabs.length <= 1) return;
+    const keepTab = workspace.tabs.find(t => t.id === keepTabId);
+    if (!keepTab) return;
+    const closedCount = workspace.tabs.length - 1;
+    workspace.tabs = [keepTab];
+    workspace.activeTabId = keepTab.id;
+    renamingTabId = null;
+    syncActiveTabInputsToDom();
+    saveWorkspace();
+    showToast(`✓ [${keepTab.name}] 以外の ${closedCount} タブを閉じました`);
+  }
+
+  function resolveDiffSourceText(ref) {
+    if (ref === "template:effective") {
+      return { name: "保存済みテンプレート", code: getEffectiveTemplate() };
+    }
+    if (ref && ref.startsWith("tab:") && workspace) {
+      const tid = ref.slice(4);
+      const tab = workspace.tabs.find(t => t.id === tid);
+      if (tab) return { name: tab.name, code: tab.code };
+    }
+    const active = getActiveTab();
+    return active ? { name: active.name, code: active.code } : { name: "", code: "" };
+  }
+
+  function renderCodeDiffModal() {
+    if (!el.diffLeftSelect || !el.diffRightSelect || !el.codeDiffContainer) return;
+    const leftSrc = resolveDiffSourceText(el.diffLeftSelect.value);
+    const rightSrc = resolveDiffSourceText(el.diffRightSelect.value);
+    const diff = computeLineDiff(leftSrc.code, rightSrc.code);
+    if (el.codeDiffSummary) {
+      el.codeDiffSummary.textContent = `+${diff.added} / -${diff.removed} 行`;
+    }
+    if (diff.added === 0 && diff.removed === 0) {
+      el.codeDiffContainer.innerHTML = `<div class="empty-msg">差分はありません（内容は完全一致しています）。</div>`;
+      return;
+    }
+    const rows = diff.ops.map(op => {
+      const cls = op.type === "add" ? " class=\"code-diff-row-add\"" : (op.type === "del" ? " class=\"code-diff-row-del\"" : "");
+      const lnum = op.leftLn !== null ? String(op.leftLn) : "";
+      const rnum = op.rightLn !== null ? String(op.rightLn) : "";
+      const ltxt = op.type === "add" ? "" : escapeHtml(op.leftText);
+      const rtxt = op.type === "del" ? "" : escapeHtml(op.rightText);
+      return `<tr${cls}><td class="diff-ln">${lnum}</td><td><pre style="margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;">${ltxt}</pre></td><td class="diff-ln">${rnum}</td><td><pre style="margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;">${rtxt}</pre></td></tr>`;
+    }).join("");
+    el.codeDiffContainer.innerHTML = `
+      <table class="wa-diff-table">
+        <thead>
+          <tr><th style="width:42px;">#</th><th>${escapeHtml(leftSrc.name)}</th><th style="width:42px;">#</th><th>${escapeHtml(rightSrc.name)}</th></tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+
+  function openCodeDiffModal(targetTabId = null) {
+    if (!el.codeDiffModal || !el.diffLeftSelect || !el.diffRightSelect || !workspace) return;
+    hideSuggest();
+    const optionsHtml = workspace.tabs
+      .map(t => `<option value="tab:${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`)
+      .join("") + `<option value="template:effective">テンプレート (${customTemplate !== null ? "カスタム" : "初期"})</option>`;
+    el.diffLeftSelect.innerHTML = optionsHtml;
+    el.diffRightSelect.innerHTML = optionsHtml;
+
+    const targetTab = (targetTabId && workspace.tabs.find(t => t.id === targetTabId)) || getActiveTab();
+    const otherTab = workspace.tabs.find(t => targetTab && t.id !== targetTab.id);
+    if (targetTab) el.diffLeftSelect.value = `tab:${targetTab.id}`;
+    el.diffRightSelect.value = otherTab ? `tab:${otherTab.id}` : "template:effective";
+    renderCodeDiffModal();
+
+    el.codeDiffModal.classList.add("open");
+    el.codeDiffModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeCodeDiffModal(restoreFocus = true) {
+    if (!el.codeDiffModal) return;
+    el.codeDiffModal.classList.remove("open");
+    el.codeDiffModal.setAttribute("aria-hidden", "true");
+    if (restoreFocus && el.codeEditor) el.codeEditor.focus();
+  }
+
+  function closeTabContextMenu() {
+    if (el.tabContextMenu) {
+      el.tabContextMenu.classList.remove("open");
+      el.tabContextMenu.setAttribute("aria-hidden", "true");
+    }
+    if (contextMenuTabId) {
+      contextMenuTabId = null;
+      if (el.fileTabsStrip) {
+        el.fileTabsStrip.querySelectorAll(".file-tab.ctx-target").forEach(n => n.classList.remove("ctx-target"));
+      }
+    }
+  }
+
+  function openTabContextMenu(tabId, clientX, clientY) {
+    if (!el.tabContextMenu || !workspace) return;
+    const tab = workspace.tabs.find(t => t.id === tabId);
+    if (!tab) return;
+    closeTplMenu();
+    contextMenuTabId = tab.id;
+    if (el.fileTabsStrip) {
+      el.fileTabsStrip.querySelectorAll(".file-tab").forEach(n => {
+        n.classList.toggle("ctx-target", n.dataset.tabId === tab.id);
+      });
+    }
+    const lineCnt = String(tab.code ?? "").split("\n").length;
+    const byteLen = new TextEncoder().encode(tab.code || "").length;
+    if (el.tabCtxTitle) el.tabCtxTitle.textContent = tab.name;
+    if (el.tabCtxMeta) el.tabCtxMeta.textContent = `${tab.lang} · ${lineCnt}行 · ${byteLen}B`;
+
+    const multiTab = workspace.tabs.length > 1;
+    const btnClose = el.tabContextMenu.querySelector('[data-ctx-action="close"]');
+    const btnCloseOthers = el.tabContextMenu.querySelector('[data-ctx-action="close-others"]');
+    const btnSyncCases = el.tabContextMenu.querySelector('[data-ctx-action="sync-cases"]');
+    const btnFastIo = el.tabContextMenu.querySelector('[data-ctx-action="insert-fastio"]');
+    if (btnClose) btnClose.disabled = !multiTab;
+    if (btnCloseOthers) btnCloseOthers.disabled = !multiTab;
+    if (btnSyncCases) btnSyncCases.disabled = !multiTab;
+    if (btnFastIo) btnFastIo.disabled = tab.lang === "c17";
+
+    const roleRef = `tab:${tab.id}`;
+    const roleMap = {
+      "stress-target": el.stressTargetSelect && el.stressTargetSelect.value === roleRef,
+      "stress-naive": el.stressNaiveSelect && el.stressNaiveSelect.value === roleRef,
+      "stress-gen": el.stressGenSelect && el.stressGenSelect.value === roleRef
+    };
+    el.tabContextMenu.querySelectorAll(".tab-ctx-role-pill").forEach(btn => {
+      btn.classList.toggle("active", !!roleMap[btn.dataset.ctxAction]);
+    });
+
+    const z = pageZoom || 1;
+    let xCss = Math.max(6, (clientX || 0) / z);
+    let yCss = Math.max(6, (clientY || 0) / z);
+    el.tabContextMenu.style.left = `${xCss}px`;
+    el.tabContextMenu.style.top = `${yCss}px`;
+    el.tabContextMenu.classList.add("open");
+    el.tabContextMenu.setAttribute("aria-hidden", "false");
+
+    const rect = el.tabContextMenu.getBoundingClientRect();
+    if (rect.right > window.innerWidth - 6) {
+      xCss = Math.max(6 / z, xCss - (rect.right - (window.innerWidth - 6)) / z);
+    }
+    if (rect.bottom > window.innerHeight - 6) {
+      yCss = Math.max(6 / z, yCss - (rect.bottom - (window.innerHeight - 6)) / z);
+    }
+    el.tabContextMenu.style.left = `${xCss}px`;
+    el.tabContextMenu.style.top = `${yCss}px`;
+  }
+
+  function handleTabContextAction(tabId, action) {
+    if (!workspace) return;
+    const tab = workspace.tabs.find(t => t.id === tabId);
+    if (!tab) return;
+
+    if (action === "run-single") {
+      if (workspace.activeTabId !== tab.id) switchTab(tab.id);
+      execute("single");
+    } else if (action === "run-all") {
+      if (workspace.activeTabId !== tab.id) switchTab(tab.id);
+      execute("all");
+    } else if (action === "copy-submit") {
+      const cleaned = formatCodeForSubmission(tab.code);
+      copyTextToClipboard(cleaned, workspace.activeTabId === tab.id ? el.copySubmitBtn : null);
+      showToast(`✓ [${tab.name}] 提出用コピー完了 (${tab.code.length} → ${cleaned.length} chars)`);
+    } else if (action === "copy-submit-nolocal") {
+      const withoutLocal = stripLocalIfdefBlocks(tab.code);
+      const cleaned = formatCodeForSubmission(withoutLocal);
+      copyTextToClipboard(cleaned);
+      showToast(`✓ [${tab.name}] LOCAL 除去＋提出用コピー完了 (${tab.code.length} → ${cleaned.length} chars)`);
+    } else if (action === "copy-raw") {
+      copyTextToClipboard(tab.code || "");
+      showToast(`✓ [${tab.name}] 全文をコピーしました (${(tab.code || "").length} chars)`);
+    } else if (action === "save-pc") {
+      openSaveModal(tab.id);
+    } else if (action === "insert-fastio") {
+      insertFastIoIntoTab(tab.id);
+    } else if (action === "diff-tabs") {
+      openCodeDiffModal(tab.id);
+    } else if (action === "clone-naive") {
+      cloneAsNaiveForStress(tab.id);
+    } else if (action === "stress-target") {
+      assignTabToStressRole(tab.id, "target");
+    } else if (action === "stress-naive") {
+      assignTabToStressRole(tab.id, "naive");
+    } else if (action === "stress-gen") {
+      assignTabToStressRole(tab.id, "gen");
+    } else if (action === "sync-cases") {
+      syncCasesToAllTabs(tab.id);
+    } else if (action === "create-contest-set") {
+      createContestTabSet(tab.id);
+    } else if (action === "rename") {
+      startRenameTab(tab.id);
+    } else if (action === "duplicate") {
+      const copyTab = duplicateTab(tab.id);
+      if (copyTab) showToast(`📄 ${copyTab.name} を複製しました`);
+    } else if (action === "save-template") {
+      saveCustomTemplate(tab.code || "");
+      showToast(`✓ [${tab.name}] マイテンプレートとして保存しました`);
+    } else if (action === "close") {
+      closeTab(tab.id);
+    } else if (action === "close-others") {
+      closeOtherTabs(tab.id);
+    }
   }
 
   function switchCase(caseId) {
@@ -5800,6 +6502,159 @@ int main() {
 
     const cleanedLines = out.split("\n").map(l => l.replace(/[ \t]+$/, ""));
     return cleanedLines.join("\n").replace(/\n{3,}/g, "\n\n").replace(/^\n+/, "").replace(/\n*$/, "\n");
+  }
+
+  function stripLocalIfdefBlocks(code) {
+    const lines = String(code ?? "").replace(/\r\n/g, "\n").split("\n");
+    const stack = [];
+    const out = [];
+    for (const line of lines) {
+      const trimmed = line.trim();
+      const ifMatch = trimmed.match(/^#\s*(ifdef|ifndef|if)\b(.*)$/);
+      if (ifMatch) {
+        const kw = ifMatch[1];
+        const rest = (ifMatch[2] || "").trim();
+        const isLocalGuard =
+          (kw === "ifdef" && /^LOCAL(?:\s|$)/.test(rest)) ||
+          (kw === "if" && /^defined\s*(?:\(\s*LOCAL\s*\)|LOCAL(?:\s|$))/.test(rest));
+        const parentActive = stack.length === 0 || stack[stack.length - 1].active;
+        if (isLocalGuard) {
+          stack.push({ isLocal: true, active: false, parentActive });
+          continue;
+        }
+        stack.push({ isLocal: false, active: parentActive, parentActive });
+        if (parentActive) out.push(line);
+        continue;
+      }
+      if (/^#\s*else\b/.test(trimmed) && stack.length > 0) {
+        const top = stack[stack.length - 1];
+        if (top.isLocal) {
+          top.active = top.parentActive;
+          continue;
+        }
+        if (top.parentActive) out.push(line);
+        continue;
+      }
+      if (/^#\s*elif\b/.test(trimmed) && stack.length > 0) {
+        const top = stack[stack.length - 1];
+        if (top.isLocal) {
+          top.active = top.parentActive;
+          out.push(line.replace(/^(\s*#\s*)elif\b/, "$1if"));
+          top.isLocal = false;
+          continue;
+        }
+        if (top.parentActive) out.push(line);
+        continue;
+      }
+      if (/^#\s*endif\b/.test(trimmed) && stack.length > 0) {
+        const top = stack.pop();
+        if (top.isLocal) continue;
+        if (top.parentActive) out.push(line);
+        continue;
+      }
+      const isActive = stack.length === 0 || stack[stack.length - 1].active;
+      if (isActive) out.push(line);
+    }
+    return out.join("\n").replace(/\n{3,}/g, "\n\n");
+  }
+
+  function insertFastIoIntoCode(code, isC = false) {
+    if (isC) return { ok: false, reason: "c17", code };
+    const src = String(code ?? "").replace(/\r\n/g, "\n");
+    if (/sync_with_stdio\s*\(/.test(src)) {
+      return { ok: false, reason: "exists", code: src };
+    }
+    const mainMatch = src.match(/\bint\s+main\s*\([^)]*\)(?:[^{;\n]|\n(?!\s*#))*?\{/);
+    if (!mainMatch) {
+      return { ok: false, reason: "no_main", code: src };
+    }
+    const hasUsingStd = /\busing\s+namespace\s+std\s*;/.test(src);
+    const p = hasUsingStd ? "" : "std::";
+    const bracePos = mainMatch.index + mainMatch[0].length;
+    const afterBrace = src.slice(bracePos);
+    const nlMatch = afterBrace.match(/^[ \t]*\n([ \t]*)/);
+    let indent = "    ";
+    let nextCode;
+    if (nlMatch) {
+      indent = nlMatch[1] && nlMatch[1].length > 0 ? nlMatch[1] : "    ";
+      const insertLines = `\n${indent}${p}ios::sync_with_stdio(false);\n${indent}${p}cin.tie(nullptr);`;
+      nextCode = src.slice(0, bracePos) + insertLines + afterBrace;
+    } else {
+      const snippet = `\n    ${p}ios::sync_with_stdio(false);\n    ${p}cin.tie(nullptr);\n    `;
+      nextCode = src.slice(0, bracePos) + snippet + afterBrace.replace(/^[ \t]+/, "");
+    }
+    return { ok: true, code: nextCode };
+  }
+
+  function computeLineDiff(leftText, rightText) {
+    const a = String(leftText ?? "").replace(/\r\n/g, "\n").split("\n");
+    const b = String(rightText ?? "").replace(/\r\n/g, "\n").split("\n");
+    const n = a.length;
+    const m = b.length;
+    const ops = [];
+    let added = 0;
+    let removed = 0;
+
+    if (n * m <= 400000) {
+      const w = m + 1;
+      const dp = new Int32Array((n + 1) * w);
+      for (let i = n - 1; i >= 0; i--) {
+        const row = i * w;
+        const nextRow = (i + 1) * w;
+        for (let j = m - 1; j >= 0; j--) {
+          if (a[i] === b[j]) {
+            dp[row + j] = dp[nextRow + j + 1] + 1;
+          } else {
+            const down = dp[nextRow + j];
+            const right = dp[row + j + 1];
+            dp[row + j] = down >= right ? down : right;
+          }
+        }
+      }
+      let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (a[i] === b[j]) {
+          ops.push({ type: "eq", leftLn: i + 1, rightLn: j + 1, leftText: a[i], rightText: b[j] });
+          i++; j++;
+        } else if (dp[(i + 1) * w + j] >= dp[i * w + j + 1]) {
+          ops.push({ type: "del", leftLn: i + 1, rightLn: null, leftText: a[i], rightText: "" });
+          removed++;
+          i++;
+        } else {
+          ops.push({ type: "add", leftLn: null, rightLn: j + 1, leftText: "", rightText: b[j] });
+          added++;
+          j++;
+        }
+      }
+      while (i < n) {
+        ops.push({ type: "del", leftLn: i + 1, rightLn: null, leftText: a[i], rightText: "" });
+        removed++;
+        i++;
+      }
+      while (j < m) {
+        ops.push({ type: "add", leftLn: null, rightLn: j + 1, leftText: "", rightText: b[j] });
+        added++;
+        j++;
+      }
+      return { ops, added, removed };
+    }
+
+    const maxL = Math.max(n, m);
+    for (let k = 0; k < maxL; k++) {
+      if (k < n && k < m && a[k] === b[k]) {
+        ops.push({ type: "eq", leftLn: k + 1, rightLn: k + 1, leftText: a[k], rightText: b[k] });
+      } else {
+        if (k < n) {
+          ops.push({ type: "del", leftLn: k + 1, rightLn: null, leftText: a[k], rightText: "" });
+          removed++;
+        }
+        if (k < m) {
+          ops.push({ type: "add", leftLn: null, rightLn: k + 1, leftText: "", rightText: b[k] });
+          added++;
+        }
+      }
+    }
+    return { ops, added, removed };
   }
 
   // =========================================================================
@@ -7029,13 +7884,20 @@ int main() {
 
   function updateSaveFilenamePreview() {
     if (!el.saveFilenamePreview || !el.saveFilenameInput) return;
-    el.saveFilenamePreview.textContent = sanitizeSaveFilename(el.saveFilenameInput.value, el.langSelect.value);
+    const targetTab = (saveModalTargetTabId && workspace)
+      ? workspace.tabs.find(t => t.id === saveModalTargetTabId)
+      : getActiveTab();
+    const lang = targetTab ? targetTab.lang : el.langSelect.value;
+    el.saveFilenamePreview.textContent = sanitizeSaveFilename(el.saveFilenameInput.value, lang);
   }
 
-  function openSaveModal() {
+  function openSaveModal(targetTabId = null) {
     if (!el.saveModal || !el.saveFilenameInput) return;
     hideSuggest();
-    const tab = getActiveTab();
+    const tab = (typeof targetTabId === "string" && workspace)
+      ? (workspace.tabs.find(t => t.id === targetTabId) || getActiveTab())
+      : getActiveTab();
+    saveModalTargetTabId = tab ? tab.id : null;
     el.saveFilenameInput.value = tab ? tab.name : currentFilename;
     updateSaveFilenamePreview();
     el.saveModal.classList.add("open");
@@ -7050,6 +7912,7 @@ int main() {
 
   function closeSaveModal(restoreFocus = true) {
     if (!el.saveModal) return;
+    saveModalTargetTabId = null;
     el.saveModal.classList.remove("open");
     el.saveModal.setAttribute("aria-hidden", "true");
     if (restoreFocus && el.codeEditor) el.codeEditor.focus();
@@ -7134,7 +7997,7 @@ int main() {
   }
 
   if (el.saveFileBtn) {
-    el.saveFileBtn.addEventListener("click", openSaveModal);
+    el.saveFileBtn.addEventListener("click", () => openSaveModal());
   }
   if (el.closeSaveModalBtn) {
     el.closeSaveModalBtn.addEventListener("click", () => closeSaveModal(true));
@@ -7153,11 +8016,27 @@ int main() {
   if (el.saveModalForm) {
     el.saveModalForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const finalName = sanitizeSaveFilename(el.saveFilenameInput.value, el.langSelect.value);
-      setCurrentFilename(finalName);
+      const targetTab = (saveModalTargetTabId && workspace)
+        ? workspace.tabs.find(t => t.id === saveModalTargetTabId)
+        : getActiveTab();
+      const targetLang = targetTab ? targetTab.lang : el.langSelect.value;
+      const finalName = sanitizeSaveFilename(el.saveFilenameInput.value, targetLang);
+      const codeToSave = targetTab ? targetTab.code : el.codeEditor.value;
+      if (targetTab) {
+        targetTab.name = finalName;
+        if (workspace && workspace.activeTabId === targetTab.id) {
+          currentFilename = finalName;
+          try { localStorage.setItem(FILENAME_STORAGE_KEY, finalName); } catch {}
+        }
+        renderFileTabs();
+        populateStressSelectors();
+        saveWorkspace();
+      } else {
+        setCurrentFilename(finalName);
+      }
       closeSaveModal(true);
-      downloadCodeToPc(el.codeEditor.value, finalName);
-      if (el.dockMetrics) el.dockMetrics.textContent = `Saved: ${finalName}`;
+      downloadCodeToPc(codeToSave, finalName);
+      showToast(`Saved: ${finalName}`);
     });
   }
 
@@ -7555,7 +8434,32 @@ int main() {
       openFindBar();
       return;
     }
+    if (e.key === "F2" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (
+        (el.saveModal && el.saveModal.classList.contains("open")) ||
+        (el.templateModal && el.templateModal.classList.contains("open")) ||
+        (el.settingsModal && el.settingsModal.classList.contains("open")) ||
+        (el.codeDiffModal && el.codeDiffModal.classList.contains("open"))
+      ) {
+        return;
+      }
+      if (e.target && e.target.classList && e.target.classList.contains("tab-rename-input")) return;
+      if (e.target && e.target.matches && e.target.matches("input, textarea, select") && e.target !== el.codeEditor) {
+        return;
+      }
+      e.preventDefault();
+      const activeEl = document.activeElement;
+      const tabEl = activeEl && activeEl.closest ? activeEl.closest(".file-tab") : null;
+      const targetTabId = tabEl ? tabEl.dataset.tabId : (workspace ? workspace.activeTabId : null);
+      if (targetTabId) startRenameTab(targetTabId);
+      return;
+    }
     if (e.key === "Escape") {
+      if (el.tabContextMenu && el.tabContextMenu.classList.contains("open")) {
+        e.preventDefault();
+        closeTabContextMenu();
+        return;
+      }
       if (el.tplMenu && el.tplMenu.classList.contains("open")) {
         e.preventDefault();
         closeTplMenu();
@@ -7569,6 +8473,11 @@ int main() {
       if (el.templateModal && el.templateModal.classList.contains("open")) {
         e.preventDefault();
         closeTemplateModal(true);
+        return;
+      }
+      if (el.codeDiffModal && el.codeDiffModal.classList.contains("open")) {
+        e.preventDefault();
+        closeCodeDiffModal(true);
         return;
       }
       if (el.settingsModal && el.settingsModal.classList.contains("open")) {
@@ -8192,6 +9101,7 @@ int main() {
   // Multi-tab strip events
   if (el.fileTabsStrip) {
     el.fileTabsStrip.addEventListener("click", (e) => {
+      closeTabContextMenu();
       const addBtn = e.target.closest("#addTabBtn");
       if (addBtn) {
         addNewTab();
@@ -8202,8 +9112,7 @@ int main() {
         e.stopPropagation();
         const tid = actionBtn.dataset.tabId;
         if (actionBtn.dataset.action === "rename") {
-          renamingTabId = tid;
-          renderFileTabs();
+          startRenameTab(tid);
         } else if (actionBtn.dataset.action === "close") {
           closeTab(tid);
         }
@@ -8211,14 +9120,23 @@ int main() {
       }
       const tabEl = e.target.closest(".file-tab");
       if (tabEl && !e.target.classList.contains("tab-rename-input")) {
-        switchTab(tabEl.dataset.tabId);
+        const tid = tabEl.dataset.tabId;
+        switchTab(tid);
+        focusTabElement(tid);
       }
+    });
+    el.fileTabsStrip.addEventListener("contextmenu", (e) => {
+      if (e.target.classList.contains("tab-rename-input")) return;
+      const tabEl = e.target.closest(".file-tab");
+      if (!tabEl) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openTabContextMenu(tabEl.dataset.tabId, e.clientX, e.clientY);
     });
     el.fileTabsStrip.addEventListener("dblclick", (e) => {
       const tabEl = e.target.closest(".file-tab");
-      if (tabEl && !e.target.closest("[data-action]")) {
-        renamingTabId = tabEl.dataset.tabId;
-        renderFileTabs();
+      if (tabEl && !e.target.closest("[data-action]") && !e.target.classList.contains("tab-rename-input")) {
+        startRenameTab(tabEl.dataset.tabId);
       }
     });
     el.fileTabsStrip.addEventListener("keydown", (e) => {
@@ -8226,18 +9144,75 @@ int main() {
         const tid = e.target.dataset.renameId;
         if (e.key === "Enter") {
           e.preventDefault();
-          commitRenameTab(tid, e.target.value);
+          commitRenameTab(tid, e.target.value, true);
         } else if (e.key === "Escape") {
           e.preventDefault();
-          renamingTabId = null;
-          renderFileTabs();
+          cancelRenameTab(tid, true);
         }
+        return;
+      }
+      const tabEl = e.target.closest(".file-tab");
+      if (!tabEl) return;
+      const tid = tabEl.dataset.tabId;
+      if ((e.shiftKey && e.key === "F10") || e.key === "ContextMenu") {
+        e.preventDefault();
+        const r = tabEl.getBoundingClientRect();
+        openTabContextMenu(tid, r.left, r.bottom + 2);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        if (!workspace || workspace.tabs.length <= 1) return;
+        e.preventDefault();
+        const idx = workspace.tabs.findIndex(t => t.id === tid);
+        if (idx === -1) return;
+        const nextIdx = e.key === "ArrowRight"
+          ? (idx + 1) % workspace.tabs.length
+          : (idx - 1 + workspace.tabs.length) % workspace.tabs.length;
+        const nextTid = workspace.tabs[nextIdx].id;
+        switchTab(nextTid);
+        focusTabElement(nextTid);
       }
     });
     el.fileTabsStrip.addEventListener("focusout", (e) => {
       if (e.target.classList.contains("tab-rename-input")) {
-        commitRenameTab(e.target.dataset.renameId, e.target.value);
+        commitRenameTab(e.target.dataset.renameId, e.target.value, false);
       }
+    });
+  }
+
+  // Tab Context Menu & Code Diff Modal events
+  if (el.tabContextMenu) {
+    el.tabContextMenu.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ctx-action]");
+      if (!btn || btn.disabled) return;
+      e.stopPropagation();
+      const action = btn.dataset.ctxAction;
+      const tid = contextMenuTabId;
+      closeTabContextMenu();
+      if (tid) handleTabContextAction(tid, action);
+    });
+  }
+  document.addEventListener("mousedown", (e) => {
+    if (el.tabContextMenu && el.tabContextMenu.classList.contains("open") && !e.target.closest("#tabContextMenu")) {
+      closeTabContextMenu();
+    }
+  });
+  window.addEventListener("blur", () => closeTabContextMenu());
+  window.addEventListener("resize", () => closeTabContextMenu());
+
+  if (el.closeCodeDiffModalBtn) el.closeCodeDiffModalBtn.addEventListener("click", () => closeCodeDiffModal(true));
+  if (el.doneCodeDiffModalBtn) el.doneCodeDiffModalBtn.addEventListener("click", () => closeCodeDiffModal(true));
+  if (el.codeDiffModal) {
+    el.codeDiffModal.addEventListener("mousedown", (e) => {
+      if (e.target === el.codeDiffModal) closeCodeDiffModal(true);
+    });
+  }
+  if (el.diffLeftSelect) el.diffLeftSelect.addEventListener("change", renderCodeDiffModal);
+  if (el.diffRightSelect) el.diffRightSelect.addEventListener("change", renderCodeDiffModal);
+  if (el.swapCodeDiffBtn && el.diffLeftSelect && el.diffRightSelect) {
+    el.swapCodeDiffBtn.addEventListener("click", () => {
+      const tmp = el.diffLeftSelect.value;
+      el.diffLeftSelect.value = el.diffRightSelect.value;
+      el.diffRightSelect.value = tmp;
+      renderCodeDiffModal();
     });
   }
 
