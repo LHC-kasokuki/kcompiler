@@ -708,21 +708,49 @@ select:focus, input[type="number"]:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-right: 12px;
+  gap: 8px;
+  padding-right: 8px;
   flex-shrink: 0;
+  position: relative;
 }
+
+.file-tabs-strip {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  flex: 1;
+  min-width: 140px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.file-tabs-strip::-webkit-scrollbar { display: none; }
 
 .file-tab {
   height: 100%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 0 16px;
-  background: var(--bg-editor);
+  gap: 6px;
+  padding: 0 8px 0 11px;
+  background: transparent;
   border-right: 1px solid var(--border);
-  border-top: 2px solid var(--cyan);
+  border-top: 2px solid transparent;
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 12px;
+  color: var(--text-dim);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.file-tab:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+}
+
+.file-tab.active {
+  background: var(--bg-editor);
+  border-top-color: var(--cyan);
   color: var(--text);
 }
 
@@ -730,31 +758,178 @@ select:focus, input[type="number"]:focus {
   width: 7px;
   height: 7px;
   border-radius: 50%;
+  background: var(--text-gutter);
+  flex-shrink: 0;
+}
+.file-tab.active .file-dot {
   background: var(--cyan);
+}
+
+.file-tab .tab-btn {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.45;
+}
+.file-tab:hover .tab-btn,
+.file-tab.active .tab-btn { opacity: 0.85; }
+.file-tab .tab-btn:hover {
+  opacity: 1;
+  background: var(--accent-soft);
+  color: var(--cyan);
+}
+.file-tab .tab-close-btn:hover {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.tab-rename-input {
+  width: 110px;
+  background: var(--bg-canvas);
+  color: var(--text);
+  border: 1px solid var(--cyan);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: var(--mono);
+  font-size: 12px;
+  outline: none;
+}
+
+.add-tab-btn {
+  width: 24px;
+  height: 24px;
+  margin-left: 5px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.add-tab-btn:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: var(--accent-soft);
 }
 
 .editor-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
-.shortcut-hint {
+.flag-toggle {
+  padding: 4px 8px;
+  font-family: var(--mono);
   font-size: 11px;
+  background: var(--bg-canvas);
   color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.flag-toggle.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--cyan);
+}
+
+.tpl-group {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+.tpl-group > #loadTemplateBtn {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.tpl-group > #tplMenuBtn {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: none;
+  padding: 3px 6px;
+}
+.tpl-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 45;
+  min-width: 205px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.tpl-menu.open { display: flex; }
+.tpl-menu-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 9px;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+.tpl-menu-item:hover {
+  background: var(--accent-soft);
+  color: var(--cyan);
 }
 
 .editor-wrap {
+  position: relative;
   flex: 1;
   display: flex;
   min-height: 160px;
   background: var(--bg-editor);
   overflow: hidden;
 }
+.editor-wrap.drag-over {
+  outline: 2px dashed var(--cyan);
+  outline-offset: -4px;
+}
+.drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 252, 169, 0.12);
+  color: var(--cyan);
+  font-weight: 700;
+  font-size: 14px;
+  pointer-events: none;
+}
+.editor-wrap.drag-over .drop-overlay {
+  display: flex;
+}
 
 .gutter {
   width: 50px;
-  padding: 14px 10px 14px 6px;
+  padding: 14px 0;
   text-align: right;
   font-family: var(--mono);
   font-size: 14px;
@@ -765,7 +940,29 @@ select:focus, input[type="number"]:focus {
   user-select: none;
   white-space: pre;
   overflow: hidden;
+  flex-shrink: 0;
 }
+
+.gutter-line {
+  padding: 0 10px 0 6px;
+  line-height: 1.6;
+  position: relative;
+}
+.gutter-line.gutter-err {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  box-shadow: inset 3px 0 0 var(--red);
+  font-weight: 700;
+  cursor: pointer;
+}
+.gutter-line.gutter-warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  box-shadow: inset 3px 0 0 var(--amber);
+  cursor: pointer;
+}
+body[data-page-theme="light"] .gutter-line.gutter-err { color: #dc2626; }
+body[data-page-theme="light"] .gutter-line.gutter-warn { color: #b45309; }
 
 .editor-surface {
   position: relative;
@@ -775,6 +972,27 @@ select:focus, input[type="number"]:focus {
   overflow: hidden;
 }
 
+#diagBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#diagBackdropInner {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+}
+.diag-line-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.diag-line-err { background: rgba(239, 68, 68, 0.14); }
+.diag-line-warn { background: rgba(245, 158, 11, 0.11); }
+
+#findHighlight,
 #codeHighlight,
 #codeEditor {
   position: absolute;
@@ -793,7 +1011,29 @@ select:focus, input[type="number"]:focus {
   overflow: auto;
 }
 
+#findHighlight {
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: transparent;
+  background: transparent;
+  overflow: hidden;
+}
+
+#findHighlight mark.find-mark {
+  background: rgba(245, 158, 11, 0.30);
+  color: transparent;
+  border-radius: 2px;
+}
+#findHighlight mark.find-mark.current {
+  background: rgba(3, 252, 169, 0.38);
+  outline: 1px solid var(--cyan);
+  color: transparent;
+}
+
 #codeHighlight {
+  z-index: 2;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
@@ -803,6 +1043,7 @@ select:focus, input[type="number"]:focus {
 }
 
 #codeEditor {
+  z-index: 3;
   background: transparent;
   color: transparent;
   caret-color: var(--text-editor);
@@ -810,12 +1051,58 @@ select:focus, input[type="number"]:focus {
   resize: none;
 }
 
+.editor-wrap.word-wrap #findHighlight,
 .editor-wrap.word-wrap #codeHighlight,
 .editor-wrap.word-wrap #codeEditor {
   white-space: pre-wrap;
   overflow-wrap: break-word;
   word-break: break-word;
   overflow-x: hidden;
+}
+
+#findBar {
+  position: absolute;
+  top: 8px;
+  right: 18px;
+  z-index: 35;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 9px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+}
+#findBar.open { display: flex; }
+.find-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.find-input {
+  width: 175px;
+  background: var(--bg-canvas);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-family: var(--mono);
+  font-size: 12px;
+  outline: none;
+}
+.find-input:focus { border-color: var(--cyan); }
+.find-count {
+  min-width: 48px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.find-case-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--cyan);
 }
 
 #codeEditor::selection {
@@ -1001,13 +1288,20 @@ select:focus, input[type="number"]:focus {
   flex-shrink: 0;
 }
 
-.dock-tabs { display: flex; height: 100%; }
+.dock-tabs {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.dock-tabs::-webkit-scrollbar { display: none; }
 
 .dock-run-btn {
   align-self: center;
-  padding: 4px 12px;
+  padding: 4px 11px;
   height: 26px;
-  margin-right: 8px;
+  margin-right: 6px;
   font-size: 12px;
   display: inline-flex;
   align-items: center;
@@ -1019,13 +1313,13 @@ select:focus, input[type="number"]:focus {
   border: none;
   border-bottom: 2px solid transparent;
   color: var(--text-dim);
-  padding: 0 12px;
+  padding: 0 10px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -1043,30 +1337,129 @@ select:focus, input[type="number"]:focus {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-left: 10px;
+  margin-left: 8px;
 }
 
 .dock-body {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-height: 0;
   overflow: hidden;
 }
 
-.dock-pane {
-  display: none;
-  height: 100%;
-  overflow-y: auto;
-  padding: 12px 14px;
+.case-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 14px;
+  background: var(--bg-tabbar);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.case-bar::-webkit-scrollbar { display: none; }
+.case-bar.hidden { display: none; }
+
+.case-bar-left,
+.case-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
-.dock-pane.active { display: block; }
+.case-pills-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.case-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px 2px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.case-pill:hover {
+  border-color: var(--text-dim);
+  color: var(--text);
+}
+.case-pill.active {
+  border-color: var(--cyan);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.case-pill-del {
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1;
+  padding: 1px 3px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.case-pill-del:hover {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+.case-vdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-gutter);
+}
+.case-vdot-AC, .case-vdot-OK { background: var(--green); }
+.case-vdot-WA { background: var(--amber); }
+.case-vdot-TLE { background: var(--orange); }
+.case-vdot-MLE { background: var(--purple); }
+.case-vdot-OLE { background: #ea580c; }
+.case-vdot-RE, .case-vdot-CE, .case-vdot-BLOCKED { background: var(--red); }
+
+.eps-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.eps-wrap select {
+  padding: 2px 6px;
+  font-size: 11px;
+}
+
+.dock-pane {
+  display: none;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 14px;
+}
+
+.dock-pane.active {
+  display: flex;
+  flex-direction: column;
+}
 
 .io-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   gap: 12px;
-  height: 100%;
+  flex: 1 1 0;
   min-height: 0;
 }
 
@@ -1074,14 +1467,15 @@ select:focus, input[type="number"]:focus {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  height: 100%;
+  flex: 1 1 0;
   min-height: 0;
 }
 
-.io-label { font-size: 11.5px; color: var(--text-dim); font-weight: 600; }
+.io-label { font-size: 11.5px; color: var(--text-dim); font-weight: 600; flex-shrink: 0; }
 
 .io-col textarea {
   flex: 1;
+  min-height: 0;
   background: var(--bg-canvas);
   color: var(--text);
   border: 1px solid var(--border);
@@ -1108,11 +1502,12 @@ select:focus, input[type="number"]:focus {
 }
 
 #compilerContainer {
-  height: 100%;
+  flex: 1 1 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
   padding: 0;
+  gap: 10px;
 }
 
 .empty-msg { color: var(--text-dim); font-size: 12.5px; padding: 12px 2px; }
@@ -1162,7 +1557,15 @@ select:focus, input[type="number"]:focus {
   flex: 1 1 0;
   min-height: 72px;
 }
-.out-box h5 { font-size: 11.5px; color: var(--text-dim); margin-bottom: 4px; flex-shrink: 0; }
+.out-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+.out-box h5 { font-size: 11.5px; color: var(--text-dim); margin: 0; flex-shrink: 0; }
 .out-box pre {
   flex: 1 1 0;
   min-height: 48px;
@@ -1177,6 +1580,165 @@ select:focus, input[type="number"]:focus {
   word-break: break-all;
 }
 
+.wa-diff-box {
+  margin-top: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 6px;
+  background: var(--bg-card);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.wa-diff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--amber);
+}
+.wa-diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 12px;
+  table-layout: fixed;
+}
+.wa-diff-table th {
+  text-align: left;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--bg-tabbar);
+  border-bottom: 1px solid var(--border);
+}
+.wa-diff-table td {
+  padding: 3px 7px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+  vertical-align: top;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.wa-diff-table td.diff-ln {
+  width: 36px;
+  text-align: right;
+  color: var(--text-gutter);
+  background: rgba(0, 0, 0, 0.12);
+  user-select: none;
+}
+.wa-diff-table tr.diff-row-mismatch td {
+  background: rgba(239, 68, 68, 0.10);
+}
+mark.diff-exp {
+  background: rgba(16, 185, 129, 0.28);
+  color: var(--text);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+mark.diff-act {
+  background: rgba(239, 68, 68, 0.30);
+  color: var(--text);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+.diff-ws { color: var(--amber); opacity: 0.85; }
+.diff-eof { color: var(--text-dim); font-style: italic; opacity: 0.75; }
+
+.diag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.diag-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: 6px;
+  font-size: 12px;
+}
+.diag-item.warn { border-left-color: var(--amber); }
+.diag-jump-link {
+  background: none;
+  border: none;
+  color: var(--cyan);
+  text-decoration: underline;
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+.diag-jump-link:hover { filter: brightness(1.2); }
+
+.stress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.stress-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+.stress-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.stress-field input[type="number"] {
+  width: 64px;
+  padding: 3px 6px;
+  font-family: var(--mono);
+}
+.stress-editors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  flex-shrink: 0;
+}
+.stress-ed-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stress-ed-box textarea {
+  height: 115px;
+  background: var(--bg-canvas);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-family: var(--mono);
+  font-size: 12px;
+  resize: vertical;
+  outline: none;
+}
+.stress-ed-box textarea:focus { border-color: var(--cyan); }
+.stress-counter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.stress-counter-grid pre {
+  max-height: 160px;
+}
+
 .case-table {
   width: 100%;
   border-collapse: collapse;
@@ -1187,6 +1749,7 @@ select:focus, input[type="number"]:focus {
   padding: 7px 10px;
   border-bottom: 1px solid var(--border);
   text-align: left;
+  vertical-align: top;
 }
 
 .case-table th { color: var(--text-dim); font-size: 11.5px; font-weight: 600; }
@@ -1276,9 +1839,31 @@ select:focus, input[type="number"]:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
   font-size: 11.5px;
   color: var(--text-dim);
   flex-shrink: 0;
+}
+.problem-memo-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.memo-notice {
+  display: none;
+  font-size: 11.5px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+.memo-notice.open { display: block; }
+.memo-notice.warn {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--amber);
 }
 
 #problemMemo {
@@ -1332,7 +1917,41 @@ select:focus, input[type="number"]:focus {
 }
 
 .settings-modal {
-  max-width: 460px;
+  max-width: 490px;
+}
+
+.template-modal {
+  max-width: 660px;
+}
+
+#templateEditorTextarea {
+  width: 100%;
+  height: 260px;
+  background: var(--bg-canvas);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+}
+#templateEditorTextarea:focus {
+  border-color: var(--cyan);
+}
+
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.shortcut-grid code {
+  font-family: var(--mono);
+  color: var(--cyan);
 }
 
 .settings-section {
@@ -1528,8 +2147,10 @@ select:focus, input[type="number"]:focus {
       </select>
 
       <select id="langSelect" class="lang-select" aria-label="言語選択">
-        <option value="cpp20">C++20</option>
-        <option value="cpp17">C++17</option>
+        <option value="gnu++20">C++20 (gnu++20)</option>
+        <option value="gnu++23">C++23 (gnu++23)</option>
+        <option value="cpp20">C++20 (c++20)</option>
+        <option value="cpp17">C++17 (c++17)</option>
         <option value="c17">C17</option>
       </select>
 
@@ -1538,6 +2159,9 @@ select:focus, input[type="number"]:focus {
         <option value="-O1">-O1</option>
         <option value="-O0">-O0 (最速)</option>
       </select>
+
+      <button type="button" id="dlocalToggleBtn" class="btn btn-mini flag-toggle" aria-pressed="false" title="-DLOCAL マクロを付与してコンパイル">-DLOCAL</button>
+      <button type="button" id="sanitizeToggleBtn" class="btn btn-mini flag-toggle" aria-pressed="false" title="-fsanitize=address,undefined -fno-omit-frame-pointer を付与して配列外参照やオーバーフローを検出">Sanitizer</button>
 
       <div class="limit-pill" title="実行の制限値">
         <span>TL</span><input type="number" id="timeLimitInput" value="2000" min="100" max="30000" step="100"><span>ms</span>
@@ -1569,8 +2193,12 @@ select:focus, input[type="number"]:focus {
         <div class="problem-memo-wrap">
           <div class="problem-memo-head">
             <span>問題文メモ（自動保存）</span>
-            <button id="clearMemoBtn" class="btn btn-mini">クリア</button>
+            <div class="problem-memo-actions">
+              <button type="button" id="extractSamplesBtn" class="btn btn-mini" title="メモ内の入力例・出力例を自動抽出してテストケースに登録">サンプル自動抽出</button>
+              <button type="button" id="clearMemoBtn" class="btn btn-mini">クリア</button>
+            </div>
           </div>
+          <div id="memoExtractNotice" class="memo-notice" aria-live="polite"></div>
           <textarea id="problemMemo" placeholder="解きたい問題の問題文・制約・入出力例などをそのままコピー＆ペーストしておけます..."></textarea>
         </div>
       </div>
@@ -1588,12 +2216,9 @@ select:focus, input[type="number"]:focus {
     <!-- Primary Editor + Bottom Dock -->
     <main class="main-stage">
       <div class="editor-tabs">
-        <div class="file-tab active" title="現在のファイル名">
-          <span class="file-dot"></span>
-          <span id="fileBadge">main.cpp</span>
-        </div>
+        <div id="fileTabsStrip" class="file-tabs-strip"></div>
         <div class="editor-actions">
-          <span class="shortcut-hint">Ctrl+Space: 補完 / Ctrl+Enter: 実行 / Ctrl+S: 保存</span>
+          <input type="file" id="openFileInput" accept=".cpp,.cc,.cxx,.c,.h,.hpp,.txt" multiple style="display:none">
           <select id="editorThemeSelect" aria-label="ソースコードテーマ切替" title="ソースコードのテーマ切替" style="padding:3px 7px;font-size:11.5px;">
             <optgroup label="ダークテーマ">
               <option value="dark-plus">Dark+ (VS Code)</option>
@@ -1611,19 +2236,48 @@ select:focus, input[type="number"]:focus {
               <option value="quiet-light">Quiet Light</option>
             </optgroup>
           </select>
-          <button id="saveFileBtn" class="btn btn-mini" title="名前をつけて PC に保存 (Ctrl+S)">名前をつけて保存</button>
-          <button id="loadTemplateBtn" class="btn btn-mini">テンプレートに戻す</button>
+          <button type="button" id="openFindBtn" class="btn btn-mini" title="検索と置換 (Ctrl+F)">検索</button>
+          <button type="button" id="openFileBtn" class="btn btn-mini" title="ローカルの .cpp / .c / .txt ファイルを開く（ドラッグ＆ドロップも可）">開く</button>
+          <button type="button" id="saveFileBtn" class="btn btn-mini" title="名前をつけて PC に保存 (Ctrl+S)">保存</button>
+          <button type="button" id="copySubmitBtn" class="btn btn-mini" title="コメント除去・連続空行圧縮済みの提出用コードをコピー">提出用コピー</button>
+          <div class="tpl-group">
+            <button type="button" id="loadTemplateBtn" class="btn btn-mini" title="保存済みテンプレートを現在のタブに読み込み">テンプレ読込</button>
+            <button type="button" id="tplMenuBtn" class="btn btn-mini" title="テンプレート管理メニュー" aria-haspopup="true" aria-expanded="false">▾</button>
+            <div id="tplMenu" class="tpl-menu" role="menu">
+              <button type="button" id="saveTemplateBtn" class="tpl-menu-item" role="menuitem">現在のコードをテンプレ保存</button>
+              <button type="button" id="openTemplateModalBtn" class="tpl-menu-item" role="menuitem">テンプレを確認・編集...</button>
+              <button type="button" id="resetTemplateBtn" class="tpl-menu-item" role="menuitem">初期テンプレに戻す</button>
+            </div>
+          </div>
         </div>
       </div>
 
       <div id="editorWrap" class="editor-wrap">
-        <div class="gutter" id="lineNumbers">1</div>
+        <div class="gutter" id="lineNumbers"></div>
         <div class="editor-surface">
+          <div id="diagBackdrop" aria-hidden="true"><div id="diagBackdropInner"></div></div>
+          <pre id="findHighlight" aria-hidden="true"></pre>
           <pre id="codeHighlight" aria-hidden="true"></pre>
           <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
           <span id="caretMirror" aria-hidden="true"></span>
           <div id="suggestBox" role="listbox" aria-label="コード補完候補"></div>
+          <div id="findBar" role="search" aria-label="エディタ内検索と置換">
+            <div class="find-row">
+              <input type="text" id="findInput" class="find-input" placeholder="検索..." aria-label="検索語句">
+              <button type="button" id="findCaseBtn" class="btn btn-mini find-case-btn" title="大文字・小文字を区別">Aa</button>
+              <span id="findCountLabel" class="find-count">0/0</span>
+              <button type="button" id="findPrevBtn" class="btn btn-mini" title="前へ (Shift+Enter)">↑</button>
+              <button type="button" id="findNextBtn" class="btn btn-mini" title="次へ (Enter)">↓</button>
+              <button type="button" id="closeFindBtn" class="btn btn-mini btn-ghost" title="閉じる (Esc)">✕</button>
+            </div>
+            <div class="find-row">
+              <input type="text" id="replaceInput" class="find-input" placeholder="置換後..." aria-label="置換語句">
+              <button type="button" id="replaceOneBtn" class="btn btn-mini">置換</button>
+              <button type="button" id="replaceAllBtn" class="btn btn-mini">すべて置換</button>
+            </div>
+          </div>
         </div>
+        <div id="dropOverlay" class="drop-overlay" aria-hidden="true">ファイルをドロップして開く (.cpp / .c / .txt)</div>
       </div>
 
       <div id="resizeHandle" class="resize-handle" title="ドラッグしてコンソールの高さを調整"></div>
@@ -1631,16 +2285,37 @@ select:focus, input[type="number"]:focus {
       <section id="bottomDock" class="bottom-dock">
         <div class="dock-header">
           <div class="dock-tabs">
-            <button id="runCustomBtn" class="btn btn-run dock-run-btn" title="Ctrl+Enter で実行">▶ 実行</button>
+            <button id="runCustomBtn" class="btn btn-run dock-run-btn" title="選択中ケースを実行 (Ctrl+Enter)">▶ 実行</button>
+            <button id="runAllCasesBtn" class="btn btn-submit dock-run-btn" title="全テストケースを一括実行 (Ctrl+Shift+Enter)">▶▶ 全ケース実行</button>
             <button class="dock-tab active" data-dock-tab="stdinPane">入力 / 出力 <span id="verdictTabBadge"></span></button>
             <button class="dock-tab" data-dock-tab="expectedPane">期待出力</button>
             <button class="dock-tab" data-dock-tab="judgePane">テストケース詳細 <span id="caseCountBadge"></span></button>
             <button class="dock-tab" data-dock-tab="compilerPane">コンパイラ / セキュリティ</button>
+            <button class="dock-tab" data-dock-tab="stressPane">ストレステスト</button>
           </div>
           <div class="dock-metrics" id="dockMetrics">Ready</div>
         </div>
 
         <div class="dock-body">
+          <div id="caseBar" class="case-bar">
+            <div class="case-bar-left">
+              <div id="casePillsWrap" class="case-pills-wrap"></div>
+              <button type="button" id="addCaseBtn" class="btn btn-mini">+ ケース追加</button>
+              <button type="button" id="resetCasesBtn" class="btn btn-mini btn-ghost" title="テストケースを初期状態 (Case 1) に戻す">クリア</button>
+            </div>
+            <div class="case-bar-right">
+              <label class="eps-wrap" for="epsSelect" title="浮動小数点数の誤差許容設定">
+                <span>誤差許容</span>
+                <select id="epsSelect">
+                  <option value="exact">厳密一致</option>
+                  <option value="1e-6">1e-6</option>
+                  <option value="1e-9">1e-9</option>
+                  <option value="1e-12">1e-12</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
           <div id="stdinPane" class="dock-pane active">
             <div class="io-split">
               <div class="io-col">
@@ -1658,20 +2333,50 @@ select:focus, input[type="number"]:focus {
 
           <div id="expectedPane" class="dock-pane">
             <div class="io-col">
-              <div class="io-label">期待出力 (任意 — 入力すると AC/WA 比較)</div>
+              <div class="io-label">期待出力 (任意 — 入力すると AC/WA 比較・Diff 表示)</div>
               <textarea id="expectedInput" placeholder="省略可（指定すると標準出力と自動比較します）"></textarea>
             </div>
           </div>
 
           <div id="judgePane" class="dock-pane">
             <div id="judgeContainer" class="empty-msg">
-              テストケース別の実行結果・実行時間・ピークメモリがここに表示されます。
+              「▶▶ 全ケース実行」でテストケース別の判定・実行時間・Diff がここに表示されます。
             </div>
           </div>
 
           <div id="compilerPane" class="dock-pane">
             <div id="compilerContainer" class="empty-msg">
               <div>コンパイル警告・エラー、または静的セキュリティ検査のブロック詳細がここに表示されます。</div>
+            </div>
+          </div>
+
+          <div id="stressPane" class="dock-pane">
+            <div class="stress-wrap">
+              <div class="stress-controls">
+                <label class="stress-field"><span>対象:</span><select id="stressTargetSelect"></select></label>
+                <label class="stress-field"><span>愚直解:</span><select id="stressNaiveSelect"></select></label>
+                <label class="stress-field"><span>生成器:</span><select id="stressGenSelect">
+                  <option value="inline-cpp">インライン C++ ジェネレータ</option>
+                  <option value="inline-js">インライン JS ジェネレータ</option>
+                </select></label>
+                <label class="stress-field"><span>試行回数:</span><input type="number" id="stressTrialsInput" value="30" min="1" max="500"></label>
+                <button type="button" id="toggleStressEditorsBtn" class="btn btn-mini btn-ghost">コード表示切替</button>
+                <button type="button" id="runStressBtn" class="btn btn-mini btn-run">▶ テスト開始</button>
+                <button type="button" id="stopStressBtn" class="btn btn-mini btn-danger-mini" disabled>■ 停止</button>
+              </div>
+              <div id="stressEditorsWrap" class="stress-editors">
+                <div class="stress-ed-box">
+                  <div class="io-label">入力生成器 (<span id="stressGenLangLabel">C++: seed を cin で受取</span>)</div>
+                  <textarea id="stressGenEditor" spellcheck="false"></textarea>
+                </div>
+                <div class="stress-ed-box" id="stressNaiveEdBox">
+                  <div class="io-label">愚直解 (Brute Force)</div>
+                  <textarea id="stressNaiveEditor" spellcheck="false"></textarea>
+                </div>
+              </div>
+              <div id="stressResultContainer" class="empty-msg">
+                ジェネレータ・愚直解・対象コードを指定して「▶ テスト開始」を押すと、ランダム入力での連続比較を実行し、最初の反例で自動停止します。
+              </div>
             </div>
           </div>
         </div>
@@ -1700,6 +2405,30 @@ select:focus, input[type="number"]:focus {
           <button type="submit" id="confirmSaveBtn" class="btn btn-mini btn-run">PC に保存</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <div id="templateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle" aria-hidden="true">
+    <div class="save-modal template-modal">
+      <div class="save-modal-head">
+        <span id="templateModalTitle">マイテンプレート設定</span>
+        <button type="button" id="closeTemplateModalBtn" class="drawer-close" title="閉じる" aria-label="閉じる">✕</button>
+      </div>
+      <div class="save-modal-body">
+        <label class="save-modal-label" for="templateEditorTextarea">カスタムテンプレート（新規タブ作成・読込時に使用）</label>
+        <textarea id="templateEditorTextarea" spellcheck="false"></textarea>
+        <div class="save-modal-hint">保存されたテンプレートはブラウザの <code>localStorage</code> に保持されます。</div>
+      </div>
+      <div class="save-modal-actions" style="justify-content:space-between;">
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="modalUseCurrentCodeBtn" class="btn btn-mini">現在のコードを取込</button>
+          <button type="button" id="modalResetDefaultTplBtn" class="btn btn-mini btn-ghost">初期状態に戻す</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="cancelTemplateModalBtn" class="btn btn-mini btn-ghost">キャンセル</button>
+          <button type="button" id="saveTemplateModalBtn" class="btn btn-mini btn-run">テンプレートを保存</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1759,7 +2488,7 @@ select:focus, input[type="number"]:focus {
         </div>
 
         <div class="settings-section">
-          <div class="settings-section-title">エディタ動作</div>
+          <div class="settings-section-title">エディタ動作・ジャッジ</div>
 
           <div class="setting-row">
             <div class="setting-info">
@@ -1792,6 +2521,33 @@ select:focus, input[type="number"]:focus {
               <input type="checkbox" id="wordWrapSetting">
               <span>有効</span>
             </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label class="setting-name" for="epsSettingSelect">浮動小数点誤差許容</label>
+              <span class="setting-desc">絶対誤差・相対誤差での AC 判定閾値</span>
+            </div>
+            <select id="epsSettingSelect" aria-label="誤差許容設定">
+              <option value="exact">厳密一致</option>
+              <option value="1e-6">1e-6</option>
+              <option value="1e-9">1e-9</option>
+              <option value="1e-12">1e-12</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">ショートカットキー</div>
+          <div class="shortcut-grid">
+            <div><code>Ctrl+Enter</code> 実行</div>
+            <div><code>Ctrl+Shift+Enter</code> 全ケース実行</div>
+            <div><code>Ctrl+/</code> 行コメント切替</div>
+            <div><code>Shift+Tab</code> インデント解除</div>
+            <div><code>Ctrl+D</code> 行/選択の複製</div>
+            <div><code>Ctrl+F</code> 検索と置換</div>
+            <div><code>Ctrl+Space</code> コード補完</div>
+            <div><code>Ctrl+S</code> PC に保存</div>
           </div>
         </div>
       </div>
@@ -2051,10 +2807,13 @@ async function getToolchain() {
 const BITS_STDCPP_H = \`#pragma once
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <bitset>
 #include <cassert>
 #include <cctype>
+#include <chrono>
 #include <cmath>
+#include <complex>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -2068,16 +2827,19 @@ const BITS_STDCPP_H = \`#pragma once
 #include <map>
 #include <memory>
 #include <numeric>
+#include <optional>
 #include <queue>
 #include <random>
 #include <set>
 #include <sstream>
 #include <stack>
 #include <string>
+#include <string_view>
 #include <tuple>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
+#include <variant>
 #include <vector>
 \`;
 
@@ -2148,8 +2910,10 @@ self.onmessage = async (e) => {
 
   if (msg.type === "compile") {
     const { jobId, code, lang } = msg;
+    const dlocal = !!msg.dlocal;
+    const sanitize = !!msg.sanitize;
     const optFlag = ["-O0", "-O1", "-O2"].includes(msg.optFlag) ? msg.optFlag : "-O2";
-    const cacheKey = lang + "|" + optFlag + "|" + code;
+    const cacheKey = lang + "|" + optFlag + "|" + (dlocal ? 1 : 0) + "|" + (sanitize ? 1 : 0) + "|" + code;
     try {
       if (binaryCache.has(cacheKey)) {
         const cached = binaryCache.get(cacheKey);
@@ -2185,7 +2949,15 @@ self.onmessage = async (e) => {
 
       const isC = lang === "c17";
       const srcName = isC ? "main.c" : "main.cpp";
-      const stdFlag = isC ? "-std=c17" : (lang === "cpp17" ? "-std=c++17" : "-std=c++20");
+      const stdMap = {
+        "c17": "-std=c17",
+        "cpp17": "-std=c++17",
+        "cpp20": "-std=c++20",
+        "gnu++20": "-std=gnu++20",
+        "cpp23": "-std=c++23",
+        "gnu++23": "-std=gnu++23"
+      };
+      const stdFlag = stdMap[lang] || "-std=gnu++20";
       const cmdName = isC ? "clang" : "clang++";
 
       if (!isC) {
@@ -2200,9 +2972,14 @@ self.onmessage = async (e) => {
         stdFlag, optFlag, "-DONLINE_JUDGE",
         "-ftemplate-depth=128", "-fmax-errors=20",
         "-Wall", "-fno-color-diagnostics",
-        "-I.",
-        srcName
+        "-I."
       ];
+      if (dlocal) args.push("-DLOCAL");
+      if (sanitize) {
+        args.push("-g", "-fsanitize=undefined", "-fsanitize-trap=undefined", "-fno-omit-frame-pointer");
+        if (!isC) args.push("-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST");
+      }
+      args.push(srcName);
       if (!isC) {
         if (stubObjBytes) {
           vfs["aegis_stub.o"] = stubObjBytes;
@@ -2710,6 +3487,49 @@ int main(void)
 }
 `;
 
+  const DEFAULT_STRESS_GEN_CPP = `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int seed;
+    if (!(cin >> seed)) return 0;
+    mt19937 rng(seed);
+    int n = rng() % 10 + 1;
+    cout << n << '\\n';
+    for (int i = 0; i < n; ++i) {
+        cout << (int)(rng() % 21) - 10 << (i + 1 == n ? '\\n' : ' ');
+    }
+    return 0;
+}
+`;
+
+  const DEFAULT_STRESS_GEN_JS = `// seed (number) を受け取り標準入力文字列を返します
+function generate(seed) {
+  let s = (seed >>> 0) || 1;
+  const next = () => { s = (s * 1664525 + 1013904223) >>> 0; return s; };
+  const n = (next() % 10) + 1;
+  const a = Array.from({ length: n }, () => (next() % 21) - 10);
+  return n + "\\n" + a.join(" ") + "\\n";
+}
+`;
+
+  const DEFAULT_STRESS_NAIVE_CPP = `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    if (!(cin >> n)) return 0;
+    long long sum = 0;
+    for (int i = 0; i < n; ++i) {
+        long long x;
+        cin >> x;
+        sum += x;
+    }
+    cout << sum << '\\n';
+    return 0;
+}
+`;
+
   const MEMO_STORAGE_KEY = "aegis_problem_memo_v1";
 
   const el = {
@@ -2718,18 +3538,26 @@ int main(void)
     engineSelect: document.getElementById("engineSelect"),
     langSelect: document.getElementById("langSelect"),
     optSelect: document.getElementById("optSelect"),
+    dlocalToggleBtn: document.getElementById("dlocalToggleBtn"),
+    sanitizeToggleBtn: document.getElementById("sanitizeToggleBtn"),
     timeLimitInput: document.getElementById("timeLimitInput"),
     memLimitInput: document.getElementById("memLimitInput"),
     runCustomBtn: document.getElementById("runCustomBtn"),
+    runAllCasesBtn: document.getElementById("runAllCasesBtn"),
     toggleDrawerBtn: document.getElementById("toggleDrawerBtn"),
     closeDrawerBtn: document.getElementById("closeDrawerBtn"),
     sideDrawer: document.getElementById("sideDrawer"),
     problemMemo: document.getElementById("problemMemo"),
+    extractSamplesBtn: document.getElementById("extractSamplesBtn"),
+    memoExtractNotice: document.getElementById("memoExtractNotice"),
     clearMemoBtn: document.getElementById("clearMemoBtn"),
     auditTableWrap: document.getElementById("auditTableWrap"),
     refreshAuditBtn: document.getElementById("refreshAuditBtn"),
-    fileBadge: document.getElementById("fileBadge"),
+    fileTabsStrip: document.getElementById("fileTabsStrip"),
+    openFileInput: document.getElementById("openFileInput"),
+    openFileBtn: document.getElementById("openFileBtn"),
     saveFileBtn: document.getElementById("saveFileBtn"),
+    copySubmitBtn: document.getElementById("copySubmitBtn"),
     saveModal: document.getElementById("saveModal"),
     saveModalForm: document.getElementById("saveModalForm"),
     saveFilenameInput: document.getElementById("saveFilenameInput"),
@@ -2737,11 +3565,44 @@ int main(void)
     closeSaveModalBtn: document.getElementById("closeSaveModalBtn"),
     cancelSaveModalBtn: document.getElementById("cancelSaveModalBtn"),
     loadTemplateBtn: document.getElementById("loadTemplateBtn"),
+    tplMenuBtn: document.getElementById("tplMenuBtn"),
+    tplMenu: document.getElementById("tplMenu"),
+    saveTemplateBtn: document.getElementById("saveTemplateBtn"),
+    openTemplateModalBtn: document.getElementById("openTemplateModalBtn"),
+    resetTemplateBtn: document.getElementById("resetTemplateBtn"),
+    templateModal: document.getElementById("templateModal"),
+    templateEditorTextarea: document.getElementById("templateEditorTextarea"),
+    closeTemplateModalBtn: document.getElementById("closeTemplateModalBtn"),
+    cancelTemplateModalBtn: document.getElementById("cancelTemplateModalBtn"),
+    modalUseCurrentCodeBtn: document.getElementById("modalUseCurrentCodeBtn"),
+    modalResetDefaultTplBtn: document.getElementById("modalResetDefaultTplBtn"),
+    saveTemplateModalBtn: document.getElementById("saveTemplateModalBtn"),
+    openFindBtn: document.getElementById("openFindBtn"),
+    findBar: document.getElementById("findBar"),
+    findInput: document.getElementById("findInput"),
+    findCaseBtn: document.getElementById("findCaseBtn"),
+    findCountLabel: document.getElementById("findCountLabel"),
+    findPrevBtn: document.getElementById("findPrevBtn"),
+    findNextBtn: document.getElementById("findNextBtn"),
+    closeFindBtn: document.getElementById("closeFindBtn"),
+    replaceInput: document.getElementById("replaceInput"),
+    replaceOneBtn: document.getElementById("replaceOneBtn"),
+    replaceAllBtn: document.getElementById("replaceAllBtn"),
+    diagBackdrop: document.getElementById("diagBackdrop"),
+    diagBackdropInner: document.getElementById("diagBackdropInner"),
+    findHighlight: document.getElementById("findHighlight"),
     codeHighlight: document.getElementById("codeHighlight"),
     codeEditor: document.getElementById("codeEditor"),
     caretMirror: document.getElementById("caretMirror"),
     suggestBox: document.getElementById("suggestBox"),
     lineNumbers: document.getElementById("lineNumbers"),
+    dropOverlay: document.getElementById("dropOverlay"),
+    caseBar: document.getElementById("caseBar"),
+    casePillsWrap: document.getElementById("casePillsWrap"),
+    addCaseBtn: document.getElementById("addCaseBtn"),
+    resetCasesBtn: document.getElementById("resetCasesBtn"),
+    epsSelect: document.getElementById("epsSelect"),
+    epsSettingSelect: document.getElementById("epsSettingSelect"),
     stdinInput: document.getElementById("stdinInput"),
     expectedInput: document.getElementById("expectedInput"),
     outputContainer: document.getElementById("outputContainer"),
@@ -2768,7 +3629,20 @@ int main(void)
     resetSettingsBtn: document.getElementById("resetSettingsBtn"),
     editorThemeSelect: document.getElementById("editorThemeSelect"),
     editorWrap: document.getElementById("editorWrap"),
-    bottomDock: document.getElementById("bottomDock")
+    bottomDock: document.getElementById("bottomDock"),
+    stressTargetSelect: document.getElementById("stressTargetSelect"),
+    stressNaiveSelect: document.getElementById("stressNaiveSelect"),
+    stressGenSelect: document.getElementById("stressGenSelect"),
+    stressTrialsInput: document.getElementById("stressTrialsInput"),
+    toggleStressEditorsBtn: document.getElementById("toggleStressEditorsBtn"),
+    stressEditorsWrap: document.getElementById("stressEditorsWrap"),
+    stressGenLangLabel: document.getElementById("stressGenLangLabel"),
+    stressGenEditor: document.getElementById("stressGenEditor"),
+    stressNaiveEdBox: document.getElementById("stressNaiveEdBox"),
+    stressNaiveEditor: document.getElementById("stressNaiveEditor"),
+    runStressBtn: document.getElementById("runStressBtn"),
+    stopStressBtn: document.getElementById("stopStressBtn"),
+    stressResultContainer: document.getElementById("stressResultContainer")
   };
 
   const OPT_STORAGE_KEY = "kcompiler_opt_level";
@@ -2778,6 +3652,15 @@ int main(void)
   const AUTOSUGGEST_STORAGE_KEY = "kcompiler_auto_suggest";
   const AUTOCLOSE_STORAGE_KEY = "kcompiler_auto_close";
   const WORDWRAP_STORAGE_KEY = "kcompiler_word_wrap";
+  const WORKSPACE_STORAGE_KEY = "kcompiler_workspace_v2";
+  const TEMPLATE_STORAGE_KEY = "kcompiler_custom_template_v1";
+  const DLOCAL_STORAGE_KEY = "kcompiler_dlocal";
+  const SANITIZE_STORAGE_KEY = "kcompiler_sanitize";
+  const EPS_STORAGE_KEY = "kcompiler_eps_mode";
+  const STRESS_GEN_CPP_KEY = "kcompiler_stress_gen_cpp";
+  const STRESS_GEN_JS_KEY = "kcompiler_stress_gen_js";
+  const STRESS_NAIVE_KEY = "kcompiler_stress_naive";
+
   const auditLogs = [];
   let isRunning = false;
   let cloudReachable = false;
@@ -2786,6 +3669,17 @@ int main(void)
   let autoSuggestEnabled = true;
   let autoCloseEnabled = true;
   let wordWrapEnabled = false;
+  let dlocalEnabled = false;
+  let sanitizeEnabled = false;
+  let epsMode = "exact";
+  let customTemplate = null;
+  let workspace = null;
+  let renamingTabId = null;
+  let findMatches = [];
+  let findIndex = -1;
+  let findCaseSensitive = false;
+  let stressRunning = false;
+  let stressAbortRequested = false;
   let compilerWorker = null;
   let compilerToolchainReady = false;
   let runnerWorker = null;
@@ -3220,16 +4114,84 @@ int main(void)
   }
 
   function syncHighlightBox() {
-    if (!el.codeHighlight || !el.codeEditor) return;
-    if (wordWrapEnabled) {
-      const cw = el.codeEditor.clientWidth;
-      if (cw > 0) {
-        el.codeHighlight.style.width = `${cw}px`;
+    if (!el.codeEditor) return;
+    const cw = el.codeEditor.clientWidth;
+    const targets = [el.codeHighlight, el.findHighlight];
+    for (const target of targets) {
+      if (!target) continue;
+      if (wordWrapEnabled) {
+        if (cw > 0) target.style.width = `${cw}px`;
+        target.scrollLeft = 0;
+      } else {
+        target.style.width = "";
       }
-      el.codeHighlight.scrollLeft = 0;
-    } else {
-      el.codeHighlight.style.width = "";
     }
+  }
+
+  function syncEditorScroll() {
+    if (!el.codeEditor) return;
+    const st = el.codeEditor.scrollTop;
+    const sl = wordWrapEnabled ? 0 : el.codeEditor.scrollLeft;
+    if (el.lineNumbers) el.lineNumbers.scrollTop = st;
+    if (el.codeHighlight) {
+      el.codeHighlight.scrollTop = st;
+      el.codeHighlight.scrollLeft = sl;
+    }
+    if (el.findHighlight) {
+      el.findHighlight.scrollTop = st;
+      el.findHighlight.scrollLeft = sl;
+    }
+    if (el.diagBackdropInner) {
+      el.diagBackdropInner.style.transform = `translateY(${-st}px)`;
+    }
+  }
+
+  function getActiveTabDiagnostics() {
+    if (!workspace || !Array.isArray(workspace.tabs)) return [];
+    const tab = workspace.tabs.find(t => t.id === workspace.activeTabId);
+    return (tab && Array.isArray(tab.diagnostics)) ? tab.diagnostics : [];
+  }
+
+  function renderFindHighlight(code) {
+    if (!el.findHighlight) return;
+    if (!el.findBar || !el.findBar.classList.contains("open") || !findMatches.length) {
+      el.findHighlight.innerHTML = "";
+      return;
+    }
+    let out = "";
+    let last = 0;
+    for (let i = 0; i < findMatches.length; i++) {
+      const m = findMatches[i];
+      if (m.start > last) out += escapeHtml(code.slice(last, m.start));
+      const cls = i === findIndex ? "find-mark current" : "find-mark";
+      out += `<mark class="${cls}">${escapeHtml(code.slice(m.start, m.end))}</mark>`;
+      last = m.end;
+    }
+    if (last < code.length) out += escapeHtml(code.slice(last));
+    if (code.endsWith("\n")) out += " ";
+    el.findHighlight.innerHTML = out;
+  }
+
+  function jumpToEditorLocation(line, col = 1) {
+    if (!el.codeEditor) return;
+    const code = el.codeEditor.value;
+    const lines = code.split("\n");
+    const targetLine = Math.max(1, Math.min(lines.length, Number(line) || 1));
+    const targetCol = Math.max(1, Number(col) || 1);
+    let offset = 0;
+    for (let i = 0; i < targetLine - 1; i++) {
+      offset += lines[i].length + 1;
+    }
+    offset += Math.min(lines[targetLine - 1].length, targetCol - 1);
+    el.codeEditor.focus();
+    el.codeEditor.setSelectionRange(offset, offset);
+
+    const cs = window.getComputedStyle(el.codeEditor);
+    const lineH = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.6) || 22.4;
+    const lineTop = 14 + (targetLine - 1) * lineH;
+    const desiredScroll = Math.max(0, lineTop - el.codeEditor.clientHeight / 2 + lineH / 2);
+    el.codeEditor.scrollTop = desiredScroll;
+    syncEditorScroll();
   }
 
   function updateLineNumbers() {
@@ -3237,47 +4199,74 @@ int main(void)
     if (el.codeHighlight) {
       el.codeHighlight.innerHTML = highlightCpp(code) + (code.endsWith("\n") ? " " : "");
     }
+    renderFindHighlight(code);
     syncHighlightBox();
 
-    const linesArr = code.split("\n");
-    if (!wordWrapEnabled) {
-      let nums = "";
-      for (let i = 1; i <= linesArr.length; i++) nums += i + "\n";
-      el.lineNumbers.textContent = nums;
-      return;
+    const diags = getActiveTabDiagnostics();
+    const diagByLine = new Map();
+    for (const d of diags) {
+      if (!d || !d.line) continue;
+      const existing = diagByLine.get(d.line);
+      if (!existing || (existing.severity !== "error" && d.severity === "error")) {
+        diagByLine.set(d.line, d);
+      } else if (existing && d.severity === existing.severity && d.message) {
+        existing.message += " | " + d.message;
+      }
     }
 
+    const linesArr = code.split("\n");
     const cs = window.getComputedStyle(el.codeEditor);
     const cw = el.codeEditor.clientWidth;
     const lineH = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.6) || 22.4;
-    if (cw <= 0) {
-      let nums = "";
-      for (let i = 1; i <= linesArr.length; i++) nums += i + "\n";
-      el.lineNumbers.textContent = nums;
-      return;
-    }
 
-    const m = getWrapMeasureEl();
-    m.style.fontFamily = cs.fontFamily;
-    m.style.fontSize = cs.fontSize;
-    m.style.lineHeight = cs.lineHeight;
-    m.style.paddingLeft = cs.paddingLeft;
-    m.style.paddingRight = cs.paddingRight;
-    m.style.paddingTop = "0";
-    m.style.paddingBottom = "0";
-    m.style.width = `${cw}px`;
-
-    let nums = "";
-    for (let i = 0; i < linesArr.length; i++) {
-      nums += (i + 1) + "\n";
-      const text = linesArr[i];
-      if (text.length > 0) {
-        m.textContent = text;
-        const rows = Math.max(1, Math.round(m.getBoundingClientRect().height / lineH));
-        for (let r = 1; r < rows; r++) nums += "\n";
+    const rowCounts = new Array(linesArr.length).fill(1);
+    if (wordWrapEnabled && cw > 0) {
+      const m = getWrapMeasureEl();
+      m.style.fontFamily = cs.fontFamily;
+      m.style.fontSize = cs.fontSize;
+      m.style.lineHeight = cs.lineHeight;
+      m.style.paddingLeft = cs.paddingLeft;
+      m.style.paddingRight = cs.paddingRight;
+      m.style.paddingTop = "0";
+      m.style.paddingBottom = "0";
+      m.style.width = `${cw}px`;
+      for (let i = 0; i < linesArr.length; i++) {
+        const text = linesArr[i];
+        if (text.length > 0) {
+          m.textContent = text;
+          rowCounts[i] = Math.max(1, Math.round(m.getBoundingClientRect().height / lineH));
+        }
       }
     }
-    el.lineNumbers.textContent = nums;
+
+    let gutterHtml = "";
+    let backdropHtml = "";
+    let visualRow = 0;
+    for (let i = 0; i < linesArr.length; i++) {
+      const lineNo = i + 1;
+      const rows = rowCounts[i];
+      const diag = diagByLine.get(lineNo);
+      const sevCls = diag ? (diag.severity === "warning" ? " gutter-warn" : " gutter-err") : "";
+      const tipAttr = diag ? ` title="${escapeHtml(diag.message || "")}"` : "";
+      const extraBreaks = rows > 1 ? "<br>&nbsp;".repeat(rows - 1) : "";
+      gutterHtml += `<div class="gutter-line${sevCls}" data-line="${lineNo}"${tipAttr}>${lineNo}${extraBreaks}</div>`;
+      if (diag) {
+        const bgCls = diag.severity === "warning" ? "diag-line-bg diag-line-warn" : "diag-line-bg diag-line-err";
+        const topPx = 14 + visualRow * lineH;
+        const heightPx = rows * lineH;
+        backdropHtml += `<div class="${bgCls}" style="top:${topPx}px;height:${heightPx}px;"></div>`;
+      }
+      visualRow += rows;
+    }
+
+    if (el.lineNumbers) {
+      el.lineNumbers.innerHTML = gutterHtml;
+    }
+    if (el.diagBackdropInner) {
+      el.diagBackdropInner.style.height = `${Math.max(el.codeEditor.scrollHeight || 0, 14 + visualRow * lineH + 14)}px`;
+      el.diagBackdropInner.innerHTML = backdropHtml;
+    }
+    syncEditorScroll();
   }
 
   // =========================================================================
@@ -3977,7 +4966,7 @@ int main(void)
     }
 
     el.codeEditor.selectionStart = el.codeEditor.selectionEnd = caretPos;
-    updateLineNumbers();
+    onEditorContentChanged();
     hideSuggest();
     if (item.insert === "#include <$0>") {
       triggerSuggest(true);
@@ -4001,6 +4990,12 @@ int main(void)
   function switchDockTab(tabId) {
     document.querySelectorAll(".dock-tab").forEach(b => b.classList.toggle("active", b.dataset.dockTab === tabId));
     document.querySelectorAll(".dock-pane").forEach(p => p.classList.toggle("active", p.id === tabId));
+    if (el.caseBar) {
+      el.caseBar.classList.toggle("hidden", tabId !== "stdinPane" && tabId !== "expectedPane");
+    }
+    if (tabId === "stressPane") {
+      populateStressSelectors();
+    }
   }
 
   function recordAudit(entry) {
@@ -4026,10 +5021,797 @@ int main(void)
     `).join("");
   }
 
+  // =========================================================================
+  // 4c. Workspace (Multi-Tab, Cases, Local File Open, Auto-Save)
+  // =========================================================================
+  function makeUid(prefix) {
+    return prefix + "_" + Math.random().toString(36).slice(2, 9);
+  }
+
+  function getEffectiveTemplate() {
+    return (typeof customTemplate === "string" && customTemplate.length > 0) ? customTemplate : PLAYGROUND_CODE;
+  }
+
+  function createDefaultCase(name = "Case 1", input = "", expected = "") {
+    return { id: makeUid("case"), name, input, expected, lastVerdict: "" };
+  }
+
+  function createDefaultTab(name = "main.cpp", lang = "gnu++20", code = null) {
+    const c1 = createDefaultCase("Case 1");
+    return {
+      id: makeUid("tab"),
+      name,
+      lang,
+      code: code !== null ? code : getEffectiveTemplate(),
+      activeCaseId: c1.id,
+      cases: [c1],
+      diagnostics: []
+    };
+  }
+
+  function getActiveTab() {
+    if (!workspace || !Array.isArray(workspace.tabs) || workspace.tabs.length === 0) return null;
+    let tab = workspace.tabs.find(t => t.id === workspace.activeTabId);
+    if (!tab) {
+      tab = workspace.tabs[0];
+      workspace.activeTabId = tab.id;
+    }
+    if (!Array.isArray(tab.cases) || tab.cases.length === 0) {
+      const c1 = createDefaultCase("Case 1");
+      tab.cases = [c1];
+      tab.activeCaseId = c1.id;
+    }
+    return tab;
+  }
+
+  function getActiveCase(tab = getActiveTab()) {
+    if (!tab) return null;
+    let tc = tab.cases.find(c => c.id === tab.activeCaseId);
+    if (!tc) {
+      tc = tab.cases[0];
+      tab.activeCaseId = tc.id;
+    }
+    return tc;
+  }
+
+  function saveWorkspace() {
+    if (!workspace) return;
+    try {
+      const slim = {
+        activeTabId: workspace.activeTabId,
+        tabs: workspace.tabs.map(t => ({
+          id: t.id,
+          name: t.name,
+          lang: t.lang,
+          code: t.code,
+          activeCaseId: t.activeCaseId,
+          cases: (t.cases || []).map(c => ({
+            id: c.id,
+            name: c.name,
+            input: c.input,
+            expected: c.expected,
+            lastVerdict: c.lastVerdict || ""
+          }))
+        }))
+      };
+      localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(slim));
+      const active = getActiveTab();
+      if (active) localStorage.setItem(FILENAME_STORAGE_KEY, active.name);
+    } catch {}
+  }
+
+  function syncActiveTabInputsToDom() {
+    const tab = getActiveTab();
+    if (!tab) return;
+    currentFilename = tab.name;
+    if (el.langSelect) {
+      const validLangs = Array.from(el.langSelect.options).map(o => o.value);
+      el.langSelect.value = validLangs.includes(tab.lang) ? tab.lang : "gnu++20";
+      tab.lang = el.langSelect.value;
+    }
+    if (el.codeEditor) el.codeEditor.value = tab.code || "";
+    const tc = getActiveCase(tab);
+    if (el.stdinInput) el.stdinInput.value = tc ? (tc.input || "") : "";
+    if (el.expectedInput) el.expectedInput.value = tc ? (tc.expected || "") : "";
+    updateLineNumbers();
+    renderFileTabs();
+    renderCaseBar();
+    populateStressSelectors();
+  }
+
+  function renderFileTabs() {
+    if (!el.fileTabsStrip || !workspace) return;
+    const tabs = workspace.tabs;
+    let html = "";
+    for (const tab of tabs) {
+      const isAct = tab.id === workspace.activeTabId;
+      const isRenaming = tab.id === renamingTabId;
+      html += `<div class="file-tab${isAct ? " active" : ""}" data-tab-id="${escapeHtml(tab.id)}" title="${escapeHtml(tab.name)}">`;
+      html += `<span class="file-dot"></span>`;
+      if (isRenaming) {
+        html += `<input type="text" class="tab-rename-input" data-rename-id="${escapeHtml(tab.id)}" value="${escapeHtml(tab.name)}" aria-label="ファイル名変更">`;
+      } else {
+        html += `<span class="tab-name-label">${escapeHtml(tab.name)}</span>`;
+        html += `<button type="button" class="tab-btn tab-rename-btn" data-action="rename" data-tab-id="${escapeHtml(tab.id)}" title="名前変更">✎</button>`;
+      }
+      if (tabs.length > 1) {
+        html += `<button type="button" class="tab-btn tab-close-btn" data-action="close" data-tab-id="${escapeHtml(tab.id)}" title="タブを閉じる">×</button>`;
+      }
+      html += `</div>`;
+    }
+    html += `<button type="button" id="addTabBtn" class="add-tab-btn" title="新しいソースタブを追加">+</button>`;
+    el.fileTabsStrip.innerHTML = html;
+
+    if (renamingTabId) {
+      const inp = el.fileTabsStrip.querySelector(".tab-rename-input");
+      if (inp) {
+        inp.focus();
+        const dot = inp.value.lastIndexOf(".");
+        inp.setSelectionRange(0, dot > 0 ? dot : inp.value.length);
+      }
+    }
+  }
+
+  function renderCaseBar() {
+    if (!el.casePillsWrap) return;
+    const tab = getActiveTab();
+    if (!tab) return;
+    const tcActive = getActiveCase(tab);
+    let html = "";
+    for (const tc of tab.cases) {
+      const isAct = tcActive && tc.id === tcActive.id;
+      const vCls = tc.lastVerdict ? ` case-vdot-${escapeHtml(tc.lastVerdict)}` : "";
+      html += `<div class="case-pill${isAct ? " active" : ""}" data-case-id="${escapeHtml(tc.id)}" title="${escapeHtml(tc.name)}">`;
+      html += `<span class="case-vdot${vCls}"></span>`;
+      html += `<span>${escapeHtml(tc.name)}</span>`;
+      if (tab.cases.length > 1) {
+        html += `<button type="button" class="case-pill-del" data-del-case-id="${escapeHtml(tc.id)}" title="このケースを削除">×</button>`;
+      }
+      html += `</div>`;
+    }
+    el.casePillsWrap.innerHTML = html;
+  }
+
+  function switchTab(tabId) {
+    if (!workspace || workspace.activeTabId === tabId) return;
+    const target = workspace.tabs.find(t => t.id === tabId);
+    if (!target) return;
+    workspace.activeTabId = tabId;
+    renamingTabId = null;
+    syncActiveTabInputsToDom();
+    saveWorkspace();
+  }
+
+  function nextUntitledName(lang = "gnu++20") {
+    const ext = lang === "c17" ? ".c" : ".cpp";
+    const existing = new Set((workspace ? workspace.tabs : []).map(t => t.name.toLowerCase()));
+    if (!existing.has(("sub" + ext).toLowerCase())) return "sub" + ext;
+    for (let i = 2; i < 100; i++) {
+      const cand = `file${i}${ext}`;
+      if (!existing.has(cand.toLowerCase())) return cand;
+    }
+    return `file_${Date.now()}${ext}`;
+  }
+
+  function addNewTab(name = null, lang = null, code = null) {
+    if (!workspace) return;
+    const active = getActiveTab();
+    const nextLang = lang || (active ? active.lang : "gnu++20");
+    const tabName = name ? sanitizeSaveFilename(name, nextLang) : nextUntitledName(nextLang);
+    const tab = createDefaultTab(tabName, nextLang, code);
+    workspace.tabs.push(tab);
+    workspace.activeTabId = tab.id;
+    renamingTabId = null;
+    syncActiveTabInputsToDom();
+    saveWorkspace();
+    if (el.codeEditor) el.codeEditor.focus();
+    return tab;
+  }
+
+  function closeTab(tabId) {
+    if (!workspace || workspace.tabs.length <= 1) return;
+    const idx = workspace.tabs.findIndex(t => t.id === tabId);
+    if (idx === -1) return;
+    workspace.tabs.splice(idx, 1);
+    if (workspace.activeTabId === tabId) {
+      const nextTab = workspace.tabs[Math.min(idx, workspace.tabs.length - 1)];
+      workspace.activeTabId = nextTab.id;
+    }
+    renamingTabId = null;
+    syncActiveTabInputsToDom();
+    saveWorkspace();
+  }
+
+  function commitRenameTab(tabId, rawName) {
+    if (!workspace) return;
+    const tab = workspace.tabs.find(t => t.id === tabId);
+    renamingTabId = null;
+    if (tab && rawName && rawName.trim() !== "") {
+      const cleaned = sanitizeSaveFilename(rawName, tab.lang);
+      tab.name = cleaned;
+      if (/\.c$/i.test(cleaned)) tab.lang = "c17";
+      else if (/\.(cpp|cc|cxx|c\+\+)$/i.test(cleaned) && tab.lang === "c17") tab.lang = "gnu++20";
+    }
+    syncActiveTabInputsToDom();
+    saveWorkspace();
+  }
+
+  function switchCase(caseId) {
+    const tab = getActiveTab();
+    if (!tab) return;
+    const tc = tab.cases.find(c => c.id === caseId);
+    if (!tc) return;
+    tab.activeCaseId = tc.id;
+    if (el.stdinInput) el.stdinInput.value = tc.input || "";
+    if (el.expectedInput) el.expectedInput.value = tc.expected || "";
+    renderCaseBar();
+    saveWorkspace();
+  }
+
+  function addNewCase(name = null, input = "", expected = "") {
+    const tab = getActiveTab();
+    if (!tab) return null;
+    const nextNum = tab.cases.length + 1;
+    const tc = createDefaultCase(name || `Case ${nextNum}`, input, expected);
+    tab.cases.push(tc);
+    tab.activeCaseId = tc.id;
+    if (el.stdinInput) el.stdinInput.value = tc.input;
+    if (el.expectedInput) el.expectedInput.value = tc.expected;
+    renderCaseBar();
+    saveWorkspace();
+    return tc;
+  }
+
+  function deleteCase(caseId) {
+    const tab = getActiveTab();
+    if (!tab || tab.cases.length <= 1) return;
+    const idx = tab.cases.findIndex(c => c.id === caseId);
+    if (idx === -1) return;
+    tab.cases.splice(idx, 1);
+    if (tab.activeCaseId === caseId) {
+      const next = tab.cases[Math.min(idx, tab.cases.length - 1)];
+      tab.activeCaseId = next.id;
+      if (el.stdinInput) el.stdinInput.value = next.input || "";
+      if (el.expectedInput) el.expectedInput.value = next.expected || "";
+    }
+    renderCaseBar();
+    saveWorkspace();
+  }
+
+  function resetCases() {
+    const tab = getActiveTab();
+    if (!tab) return;
+    const c1 = createDefaultCase("Case 1");
+    tab.cases = [c1];
+    tab.activeCaseId = c1.id;
+    if (el.stdinInput) el.stdinInput.value = "";
+    if (el.expectedInput) el.expectedInput.value = "";
+    renderCaseBar();
+    saveWorkspace();
+  }
+
+  async function loadFilesIntoTabs(fileList) {
+    if (!fileList || fileList.length === 0) return;
+    let opened = 0;
+    for (const file of Array.from(fileList)) {
+      if (!/\.(cpp|cc|cxx|c\+\+|c|h|hpp|hh|txt)$/i.test(file.name)) continue;
+      if (file.size > 512 * 1024) continue;
+      const text = await file.text();
+      const isC = /\.c$/i.test(file.name);
+      const active = getActiveTab();
+      const targetLang = isC ? "c17" : (active && active.lang !== "c17" ? active.lang : "gnu++20");
+      const isFreshDefault = workspace.tabs.length === 1 &&
+        active &&
+        (active.code === PLAYGROUND_CODE || active.code === getEffectiveTemplate()) &&
+        active.cases.length === 1 &&
+        !active.cases[0].input &&
+        !active.cases[0].expected;
+      if (opened === 0 && isFreshDefault) {
+        active.name = sanitizeSaveFilename(file.name, targetLang);
+        active.lang = targetLang;
+        active.code = text;
+        active.diagnostics = [];
+        syncActiveTabInputsToDom();
+        saveWorkspace();
+      } else {
+        addNewTab(file.name, targetLang, text);
+      }
+      opened++;
+    }
+    if (opened > 0 && el.dockMetrics) {
+      el.dockMetrics.textContent = `${opened} 件のファイルを読み込みました`;
+    }
+  }
+
+  function populateStressSelectors() {
+    if (!el.stressTargetSelect || !el.stressNaiveSelect || !el.stressGenSelect || !workspace) return;
+    const prevTarget = el.stressTargetSelect.value;
+    const prevNaive = el.stressNaiveSelect.value;
+    const prevGen = el.stressGenSelect.value;
+
+    el.stressTargetSelect.innerHTML = workspace.tabs
+      .map(t => `<option value="tab:${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`)
+      .join("");
+    const active = getActiveTab();
+    if (prevTarget && Array.from(el.stressTargetSelect.options).some(o => o.value === prevTarget)) {
+      el.stressTargetSelect.value = prevTarget;
+    } else if (active) {
+      el.stressTargetSelect.value = `tab:${active.id}`;
+    }
+
+    let naiveHtml = `<option value="inline">インライン愚直解 (エディタ)</option>`;
+    for (const t of workspace.tabs) {
+      naiveHtml += `<option value="tab:${escapeHtml(t.id)}">タブ: ${escapeHtml(t.name)}</option>`;
+    }
+    el.stressNaiveSelect.innerHTML = naiveHtml;
+    if (prevNaive && Array.from(el.stressNaiveSelect.options).some(o => o.value === prevNaive)) {
+      el.stressNaiveSelect.value = prevNaive;
+    }
+
+    let genHtml = `<option value="inline-cpp">インライン C++ ジェネレータ</option>`;
+    genHtml += `<option value="inline-js">インライン JS ジェネレータ</option>`;
+    for (const t of workspace.tabs) {
+      genHtml += `<option value="tab:${escapeHtml(t.id)}">タブ: ${escapeHtml(t.name)}</option>`;
+    }
+    el.stressGenSelect.innerHTML = genHtml;
+    if (prevGen && Array.from(el.stressGenSelect.options).some(o => o.value === prevGen)) {
+      el.stressGenSelect.value = prevGen;
+    }
+    syncStressEditorUi();
+  }
+
+  function syncStressEditorUi() {
+    if (!el.stressNaiveEdBox || !el.stressNaiveSelect || !el.stressGenSelect || !el.stressGenLangLabel) return;
+    el.stressNaiveEdBox.style.display = el.stressNaiveSelect.value === "inline" ? "flex" : "none";
+    const genMode = el.stressGenSelect.value;
+    if (genMode === "inline-js") {
+      el.stressGenLangLabel.textContent = "JS: generate(seed) が文字列を返す";
+      el.stressGenEditor.parentElement.style.display = "flex";
+    } else if (genMode === "inline-cpp") {
+      el.stressGenLangLabel.textContent = "C++: seed を cin で受取";
+      el.stressGenEditor.parentElement.style.display = "flex";
+    } else {
+      el.stressGenEditor.parentElement.style.display = "none";
+    }
+  }
+
+  // =========================================================================
+  // 4d. Sample Extractor, Float Judge, WA Diff, CE Parser, Submission Formatter
+  // =========================================================================
+  function cleanSampleBlock(rawLines, isOutput, pairedInput = "") {
+    const lines = rawLines.slice();
+    while (lines.length && lines[0].trim() === "") lines.shift();
+    if (lines.length && /^(?:copy|コピー)$/i.test(lines[0].trim())) {
+      lines.shift();
+    }
+    while (lines.length && lines[0].trim() === "") lines.shift();
+
+    // Check for fenced code block
+    if (lines.length && /^[ \t]*```/.test(lines[0])) {
+      const inner = [];
+      for (let i = 1; i < lines.length; i++) {
+        if (/^[ \t]*```/.test(lines[i])) break;
+        inner.push(lines[i]);
+      }
+      while (inner.length && inner[inner.length - 1].trim() === "") inner.pop();
+      return inner.length ? inner.join("\n") + "\n" : "";
+    }
+
+    const inputHasJp = /[ぁ-んァ-ヶ一-龠々]/.test(pairedInput || "");
+    const kept = [];
+    let sawBlank = false;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const trimmed = line.trim();
+      if (/^(?:Note|Explanation|解説|補足|注意|※|---+|\*\*\*+|===+)(?:[:：\s]|$)/i.test(trimmed)) {
+        break;
+      }
+      if (trimmed === "") {
+        sawBlank = true;
+        kept.push(line);
+        continue;
+      }
+      if (isOutput && kept.length > 0) {
+        const hasJpSentence = /[ぁ-んァ-ヶ一-龠々。、「」]/.test(trimmed);
+        const isLongEnProse = /^[A-Z][a-z]+(?:\s+[A-Za-z0-9,'"`\-]+){4,}[.!?]$/.test(trimmed);
+        if (sawBlank && (hasJpSentence || isLongEnProse)) {
+          break;
+        }
+        if (!inputHasJp && /[ぁ-んァ-ヶ一-龠々]{2,}.*[。、]?/.test(trimmed) && /[。、「」]/.test(trimmed)) {
+          break;
+        }
+      }
+      sawBlank = false;
+      kept.push(line);
+    }
+    while (kept.length && kept[kept.length - 1].trim() === "") kept.pop();
+    return kept.length ? kept.join("\n") + "\n" : "";
+  }
+
+  function extractSamplesFromMemo(memoText) {
+    const norm = String(memoText ?? "")
+      .replace(/\r\n/g, "\n")
+      .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+    const lines = norm.split("\n");
+
+    const tier1Re = /^[ \t]*(?:#{1,4}[ \t]*)?(入力例|サンプル入力|出力例|サンプル出力|Sample[ \t]+Input|Sample[ \t]+Output|Example[ \t]+Input|Example[ \t]+Output|Input[ \t]+Sample|Output[ \t]+Sample)[ \t]*#?(\d*)[ \t]*[:：]?[ \t]*(?:Copy|コピー)?[ \t]*$/i;
+    const tier2Re = /^[ \t]*(?:#{1,4}[ \t]*)?(Input|Output)[ \t]*#?(\d*)[ \t]*[:：]?[ \t]*(?:Copy|コピー)?[ \t]*$/i;
+    const stopRe = /^[ \t]*(?:#{1,4}[ \t]*)?(?:制約|問題文|入力|出力|解説|Note|Notes|Explanation|Constraints|Problem Statement|Submissions|Submit)[ \t]*[:：]?[ \t]*$/i;
+
+    function scanHeaders(re, startLine) {
+      const headers = [];
+      for (let i = startLine; i < lines.length; i++) {
+        const m = lines[i].match(re);
+        if (m) {
+          const kw = m[1].toLowerCase();
+          const kind = (kw.includes("出力") || kw.includes("output")) ? "out" : "in";
+          headers.push({ lineIdx: i, kind, num: m[2] || "" });
+        }
+      }
+      return headers;
+    }
+
+    let headers = scanHeaders(tier1Re, 0);
+    if (headers.length < 2) {
+      let exStart = 0;
+      for (let i = 0; i < lines.length; i++) {
+        if (/^[ \t]*(?:#{1,4}[ \t]*)?(?:Examples?|入出力例)[ \t]*[:：]?[ \t]*$/i.test(lines[i])) {
+          exStart = i + 1;
+          break;
+        }
+      }
+      const h2 = scanHeaders(tier2Re, exStart);
+      if (h2.length >= 2) headers = h2;
+    }
+    if (headers.length === 0) return [];
+
+    const blocks = [];
+    for (let h = 0; h < headers.length; h++) {
+      const cur = headers[h];
+      const nextLine = h + 1 < headers.length ? headers[h + 1].lineIdx : lines.length;
+      let endLine = nextLine;
+      for (let li = cur.lineIdx + 1; li < nextLine; li++) {
+        if (stopRe.test(lines[li]) && li > cur.lineIdx + 1) {
+          endLine = li;
+          break;
+        }
+      }
+      blocks.push({
+        kind: cur.kind,
+        num: cur.num,
+        rawLines: lines.slice(cur.lineIdx + 1, endLine)
+      });
+    }
+
+    const pairs = [];
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      if (b.kind !== "in") continue;
+      const inClean = cleanSampleBlock(b.rawLines, false, "");
+      let outClean = "";
+      if (i + 1 < blocks.length && blocks[i + 1].kind === "out") {
+        outClean = cleanSampleBlock(blocks[i + 1].rawLines, true, inClean);
+        i++;
+      }
+      const idxLabel = b.num || String(pairs.length + 1);
+      pairs.push({
+        name: `Sample ${idxLabel}`,
+        input: inClean,
+        expected: outClean
+      });
+    }
+    return pairs;
+  }
+
+  function isNumericToken(str) {
+    return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(str);
+  }
+
+  function tokenMatchesWithEps(actualTok, expectedTok, epsVal) {
+    if (actualTok === expectedTok) return { ok: true, err: 0 };
+    if (epsVal === null) return { ok: false, err: null };
+    if (!isNumericToken(actualTok) || !isNumericToken(expectedTok)) return { ok: false, err: null };
+    const av = Number(actualTok);
+    const ev = Number(expectedTok);
+    if (!Number.isFinite(av) || !Number.isFinite(ev)) return { ok: false, err: null };
+    const absErr = Math.abs(av - ev);
+    const relErr = Math.abs(ev) > 0 ? absErr / Math.abs(ev) : Infinity;
+    const err = Math.min(absErr, relErr);
+    return { ok: err <= epsVal * (1 + 1e-12), err };
+  }
+
+  function compareOutputs(actual, expected, mode = epsMode) {
+    if (!mode || mode === "exact") {
+      const normA = normalizeOutput(actual);
+      const normE = normalizeOutput(expected);
+      if (normA === normE) return { ok: true, detail: "正解" };
+      const aLines = normA.split("\n");
+      const eLines = normE.split("\n");
+      const maxL = Math.max(aLines.length, eLines.length);
+      for (let i = 0; i < maxL; i++) {
+        const al = aLines[i];
+        const eline = eLines[i];
+        if (al !== eline) {
+          if (al === undefined) {
+            return { ok: false, detail: `Line ${i + 1}: 出力が不足しています (期待: ${eline.slice(0, 40)})` };
+          }
+          if (eline === undefined) {
+            return { ok: false, detail: `Line ${i + 1}: 余分な出力行があります (${al.slice(0, 40)})` };
+          }
+          return { ok: false, detail: `Line ${i + 1} 不一致 (出力: "${al.slice(0, 32)}", 期待: "${eline.slice(0, 32)}")` };
+        }
+      }
+      return { ok: false, detail: "期待される出力と一致しません" };
+    }
+
+    const epsVal = Number(mode);
+    const aToks = String(actual ?? "").trim().split(/\s+/).filter(Boolean);
+    const eToks = String(expected ?? "").trim().split(/\s+/).filter(Boolean);
+    if (aToks.length !== eToks.length) {
+      return { ok: false, detail: `トークン数不一致 (出力: ${aToks.length}個, 期待: ${eToks.length}個)` };
+    }
+    let maxErr = 0;
+    for (let i = 0; i < eToks.length; i++) {
+      const res = tokenMatchesWithEps(aToks[i], eToks[i], epsVal);
+      if (!res.ok) {
+        const errInfo = res.err !== null ? `, 誤差: ${res.err.toExponential(2)} > ${mode}` : "";
+        return { ok: false, detail: `Token #${i + 1} 不一致 (出力: ${aToks[i]}, 期待: ${eToks[i]}${errInfo})` };
+      }
+      if (res.err !== null && res.err > maxErr) maxErr = res.err;
+    }
+    return {
+      ok: true,
+      detail: maxErr > 0 ? `正解 (最大誤差 ${maxErr.toExponential(2)} <= ${mode})` : "正解"
+    };
+  }
+
+  function formatDiffLineHtml(line, otherLine, side, epsVal) {
+    if (line === undefined) return `<span class="diff-eof">(行なし / EOF)</span>`;
+    const tokens = line.split(/(\s+)/);
+    const otherTokens = (otherLine ?? "").split(/(\s+)/);
+    const maxT = tokens.length;
+    let html = "";
+    const markCls = side === "exp" ? "diff-exp" : "diff-act";
+    for (let i = 0; i < maxT; i++) {
+      const tok = tokens[i];
+      if (!tok) continue;
+      if (/^\s+$/.test(tok)) {
+        const isTrailing = i === maxT - 1;
+        const otherTok = otherTokens[i];
+        if (isTrailing || tok !== otherTok) {
+          html += `<span class="diff-ws">${escapeHtml(tok.replace(/ /g, "·").replace(/\t/g, "→"))}</span>`;
+        } else {
+          html += escapeHtml(tok);
+        }
+        continue;
+      }
+      const otherTok = otherTokens[i];
+      let match = false;
+      if (otherTok !== undefined && !/^\s+$/.test(otherTok)) {
+        match = tokenMatchesWithEps(side === "act" ? tok : otherTok, side === "exp" ? tok : otherTok, epsVal).ok;
+      }
+      html += match ? escapeHtml(tok) : `<mark class="${markCls}">${escapeHtml(tok)}</mark>`;
+    }
+    return html === "" ? "&nbsp;" : html;
+  }
+
+  function buildWaDiffHtml(actual, expected, mode = epsMode) {
+    const epsVal = (!mode || mode === "exact") ? null : Number(mode);
+    const actLines = String(actual ?? "").replace(/\r\n/g, "\n").replace(/\n+$/, "").split("\n");
+    const expLines = String(expected ?? "").replace(/\r\n/g, "\n").replace(/\n+$/, "").split("\n");
+    if (actLines.length === 1 && actLines[0] === "" && !String(actual ?? "").trim()) actLines.length = 0;
+    if (expLines.length === 1 && expLines[0] === "" && !String(expected ?? "").trim()) expLines.length = 0;
+
+    const total = Math.max(actLines.length, expLines.length);
+    const cap = Math.min(120, total);
+    let rowsHtml = "";
+    let diffCount = 0;
+    for (let i = 0; i < cap; i++) {
+      const al = actLines[i];
+      const eline = expLines[i];
+      let lineMatch = false;
+      if (al !== undefined && eline !== undefined) {
+        if (epsVal === null) {
+          lineMatch = al.replace(/[ \t]+$/, "") === eline.replace(/[ \t]+$/, "");
+        } else {
+          const at = al.trim().split(/\s+/).filter(Boolean);
+          const et = eline.trim().split(/\s+/).filter(Boolean);
+          lineMatch = at.length === et.length && at.every((t, k) => tokenMatchesWithEps(t, et[k], epsVal).ok);
+        }
+      }
+      if (!lineMatch) diffCount++;
+      rowsHtml += `
+        <tr class="${lineMatch ? "" : "diff-row-mismatch"}">
+          <td class="diff-ln">${eline !== undefined ? i + 1 : "-"}</td>
+          <td>${formatDiffLineHtml(eline, al, "exp", epsVal)}</td>
+          <td class="diff-ln">${al !== undefined ? i + 1 : "-"}</td>
+          <td>${formatDiffLineHtml(al, eline, "act", epsVal)}</td>
+        </tr>
+      `;
+    }
+    if (total > cap) {
+      rowsHtml += `<tr><td colspan="4" style="text-align:center;color:var(--text-dim);">… 他 ${total - cap} 行を省略 …</td></tr>`;
+    }
+    return `
+      <div class="wa-diff-box">
+        <div class="wa-diff-head">
+          <span>期待出力との Diff (${diffCount} 行不一致 / モード: ${escapeHtml(mode || "exact")})</span>
+          <span style="font-size:10.5px;color:var(--text-dim);">· = 空白文字</span>
+        </div>
+        <table class="wa-diff-table">
+          <thead>
+            <tr><th style="width:36px;">#</th><th>期待出力</th><th style="width:36px;">#</th><th>実際の出力</th></tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function parseCompilerDiagnostics(compilerOut, stderrOut, code) {
+    const totalLines = Math.max(1, String(code ?? "").split("\n").length);
+    const diags = [];
+    const seen = new Set();
+
+    const addDiag = (line, col, severity, message) => {
+      const ln = Math.max(1, Math.min(totalLines, Number(line) || 1));
+      const cl = Math.max(1, Number(col) || 1);
+      const sev = severity === "warning" ? "warning" : "error";
+      const key = `${ln}:${cl}:${sev}:${message}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      diags.push({ line: ln, col: cl, severity: sev, message });
+    };
+
+    if (compilerOut) {
+      const re = /^(?:main\.cpp|main\.c|<source>|[^:\n]*?example\.(?:cpp|c)):(\d+):(?:(\d+):)?\s*(fatal error|error|warning):\s*(.*)$/gm;
+      let m;
+      while ((m = re.exec(compilerOut)) !== null) {
+        addDiag(m[1], m[2] || 1, m[3] === "warning" ? "warning" : "error", m[4]);
+      }
+      const secRe = /^Line\s+(\d+):\s*(.*)$/gm;
+      while ((m = secRe.exec(compilerOut)) !== null) {
+        addDiag(m[1], 1, "error", m[2]);
+      }
+    }
+    if (stderrOut) {
+      const sanRe = /\/app\/example\.(?:cpp|c):(\d+)(?::(\d+))?/g;
+      let m;
+      while ((m = sanRe.exec(stderrOut)) !== null) {
+        addDiag(m[1], m[2] || 1, "error", "Sanitizer / 実行時エラー箇所");
+      }
+    }
+    return diags;
+  }
+
+  function linkifyCompilerOutput(rawText) {
+    return String(rawText ?? "").split("\n").map(line => {
+      const m = line.match(/^((?:main\.cpp|main\.c|<source>|[^:\n]*?(?:\/app\/)?example\.(?:cpp|c))):(\d+)(?::(\d+))?(.*)$/);
+      if (m) {
+        const prefix = `${m[1]}:${m[2]}${m[3] ? ":" + m[3] : ""}`;
+        const col = m[3] || "1";
+        return `<button type="button" class="diag-jump-link" data-line="${escapeHtml(m[2])}" data-col="${escapeHtml(col)}" title="エディタの ${escapeHtml(m[2])} 行目へジャンプ">${escapeHtml(prefix)}</button>${escapeHtml(m[4])}`;
+      }
+      return escapeHtml(line);
+    }).join("\n");
+  }
+
+  function formatCodeForSubmission(code) {
+    const src = String(code ?? "").replace(/\r\n/g, "\n");
+    let out = "";
+    let state = "NORMAL";
+    let rawDelim = "";
+    let lineHasCodeBeforeComment = false;
+
+    for (let i = 0; i < src.length; i++) {
+      const c = src[i];
+      const next = i + 1 < src.length ? src[i + 1] : "\0";
+
+      if (state === "NORMAL") {
+        if (c === "R" && next === '"') {
+          const rest = src.slice(i + 2);
+          const rm = rest.match(/^([^\s()\\]{0,16})\(/);
+          if (rm) {
+            rawDelim = rm[1];
+            const endMarker = ")" + rawDelim + '"';
+            const endIdx = src.indexOf(endMarker, i + 2 + rm[0].length);
+            if (endIdx !== -1) {
+              const sliceEnd = endIdx + endMarker.length;
+              out += src.slice(i, sliceEnd);
+              i = sliceEnd - 1;
+              lineHasCodeBeforeComment = true;
+              continue;
+            }
+          }
+        }
+        if (c === "/" && next === "/") {
+          state = "LINE_COMMENT";
+          i++;
+          continue;
+        }
+        if (c === "/" && next === "*") {
+          state = "BLOCK_COMMENT";
+          i++;
+          continue;
+        }
+        if (c === '"') {
+          state = "STRING";
+          out += c;
+          lineHasCodeBeforeComment = true;
+          continue;
+        }
+        if (c === "'") {
+          state = "CHAR";
+          out += c;
+          lineHasCodeBeforeComment = true;
+          continue;
+        }
+        if (c === "\n") {
+          out += "\n";
+          lineHasCodeBeforeComment = false;
+          continue;
+        }
+        if (c !== " " && c !== "\t") lineHasCodeBeforeComment = true;
+        out += c;
+      } else if (state === "LINE_COMMENT") {
+        if (c === "\n") {
+          state = "NORMAL";
+          if (!lineHasCodeBeforeComment) {
+            // Remove indentation before a comment-only line
+            const lastNl = out.lastIndexOf("\n");
+            if (lastNl !== -1) out = out.slice(0, lastNl + 1);
+            else out = "";
+          } else {
+            out += "\n";
+          }
+          lineHasCodeBeforeComment = false;
+        }
+      } else if (state === "BLOCK_COMMENT") {
+        if (c === "*" && next === "/") {
+          state = "NORMAL";
+          i++;
+        } else if (c === "\n") {
+          if (lineHasCodeBeforeComment) out += "\n";
+          lineHasCodeBeforeComment = false;
+        }
+      } else if (state === "STRING") {
+        out += c;
+        if (c === "\\" && i + 1 < src.length) {
+          i++;
+          out += src[i];
+        } else if (c === '"') {
+          state = "NORMAL";
+        }
+      } else if (state === "CHAR") {
+        out += c;
+        if (c === "\\" && i + 1 < src.length) {
+          i++;
+          out += src[i];
+        } else if (c === "'") {
+          state = "NORMAL";
+        }
+      }
+    }
+
+    if (state === "LINE_COMMENT" && !lineHasCodeBeforeComment) {
+      const lastNl = out.lastIndexOf("\n");
+      out = lastNl !== -1 ? out.slice(0, lastNl + 1) : "";
+    }
+
+    const cleanedLines = out.split("\n").map(l => l.replace(/[ \t]+$/, ""));
+    return cleanedLines.join("\n").replace(/\n{3,}/g, "\n\n").replace(/^\n+/, "").replace(/\n*$/, "\n");
+  }
+
+  // =========================================================================
+  // 4e. Cloud & WASM Execution Helpers
+  // =========================================================================
   const GODBOLT_COMPILERS = {
-    cpp20: ["g142", "g132"],
-    cpp17: ["g142", "g132"],
-    c17: ["cg142", "cg132"]
+    "gnu++20": ["g142", "g132"],
+    "gnu++23": ["g142", "g132"],
+    "cpp20": ["g142", "g132"],
+    "cpp23": ["g142", "g132"],
+    "cpp17": ["g142", "g132"],
+    "c17": ["cg142", "cg132"]
   };
 
   function stripAnsi(str) {
@@ -4041,15 +5823,32 @@ int main(void)
     return stripAnsi(arr.map(item => (item && typeof item.text === "string" ? item.text : "")).join("\n"));
   }
 
-  function buildGodboltPayload(code, lang, optFlag, stdinStr) {
+  function buildGodboltPayload(code, lang, optFlag, stdinStr, dlocal = dlocalEnabled, sanitize = sanitizeEnabled) {
     const isC = lang === "c17";
-    const stdFlag = isC ? "-std=c17" : (lang === "cpp17" ? "-std=c++17" : "-std=c++20");
+    const stdMap = {
+      "c17": "-std=c17",
+      "cpp17": "-std=c++17",
+      "cpp20": "-std=c++20",
+      "gnu++20": "-std=gnu++20",
+      "cpp23": "-std=c++23",
+      "gnu++23": "-std=gnu++23"
+    };
+    const stdFlag = stdMap[lang] || "-std=gnu++20";
     const safeOpt = ["-O0", "-O1", "-O2"].includes(optFlag) ? optFlag : "-O2";
-    const flags = `${stdFlag} ${safeOpt} -Wall -fdiagnostics-color=never -DONLINE_JUDGE${isC ? " -lm" : ""}`;
+    const extraFlags = [
+      stdFlag,
+      safeOpt,
+      "-Wall",
+      "-fdiagnostics-color=never",
+      "-DONLINE_JUDGE"
+    ];
+    if (dlocal) extraFlags.push("-DLOCAL");
+    if (sanitize) extraFlags.push("-g", "-fsanitize=address,undefined", "-fno-omit-frame-pointer");
+    if (isC) extraFlags.push("-lm");
     return {
       source: code,
       options: {
-        userArguments: flags,
+        userArguments: extraFlags.join(" "),
         compilerOptions: { executorRequest: true },
         filters: { execute: true },
         tools: [],
@@ -4107,9 +5906,9 @@ int main(void)
     };
   }
 
-  async function executeViaGodbolt(code, lang, optFlag, stdinStr, timeLimitMs) {
+  async function executeViaGodbolt(code, lang, optFlag, stdinStr, timeLimitMs, dlocal = dlocalEnabled, sanitize = sanitizeEnabled) {
     const compilers = GODBOLT_COMPILERS[lang] || ["g142", "g132"];
-    const payload = buildGodboltPayload(code, lang, optFlag, stdinStr);
+    const payload = buildGodboltPayload(code, lang, optFlag, stdinStr, dlocal, sanitize);
     const timeoutMs = Math.min(35000, Math.max(12000, timeLimitMs + 10000));
 
     for (let i = 0; i < compilers.length; i++) {
@@ -4153,20 +5952,165 @@ int main(void)
     return { ok: false, error: "No available compiler endpoint" };
   }
 
-  async function execute(mode) {
+  function compileWasmOnce(code, lang, optFlag, dlocal, sanitize, onPhase) {
+    const jobId = "cmp_" + Math.random().toString(16).slice(2, 10);
+    return new Promise((resolve, reject) => {
+      const cw = getCompilerWorker();
+      let timer = null;
+      let settled = false;
+      const cleanup = () => {
+        clearTimeout(timer);
+        cw.removeEventListener("message", onMsg);
+        cw.removeEventListener("error", onErr);
+      };
+      const compileTimeoutMs = compilerToolchainReady ? 60000 : 120000;
+      timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        resetCompilerWorker();
+        resolve({ timedOut: true });
+      }, compileTimeoutMs);
+
+      const onMsg = (ev) => {
+        const m = ev.data;
+        if (!m || settled) return;
+        if (m.type === "phase" && m.jobId === jobId) {
+          if (typeof onPhase === "function") onPhase(m.text);
+          return;
+        }
+        if (m.type === "compile_done" && m.jobId === jobId) {
+          settled = true;
+          cleanup();
+          resolve(m);
+        } else if (m.type === "compile_error" && m.jobId === jobId) {
+          settled = true;
+          cleanup();
+          reject(new Error(m.message || "Compiler Error"));
+        }
+      };
+      const onErr = (err) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(new Error(err.message || "Compiler Worker Error"));
+      };
+
+      cw.addEventListener("message", onMsg);
+      cw.addEventListener("error", onErr);
+      cw.postMessage({ type: "compile", jobId, code, lang, optFlag, dlocal, sanitize });
+    });
+  }
+
+  function runSingleWasmCase(compileRes, code, tc, timeLimitMs, memoryLimitMb) {
+    const jobId = "run_" + Math.random().toString(16).slice(2, 10);
+    return new Promise((resolve, reject) => {
+      const rw = getRunnerWorker();
+      let timer = null;
+      let settled = false;
+      const cleanup = () => {
+        clearTimeout(timer);
+        rw.removeEventListener("message", onMsg);
+        rw.removeEventListener("error", onErr);
+      };
+      const armExecTimer = (ms) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          resetRunnerWorker();
+          resolve({ timedOut: true });
+        }, ms);
+      };
+      armExecTimer(10000);
+
+      const onMsg = (ev) => {
+        const m = ev.data;
+        if (!m || settled) return;
+        if (m.type === "exec_start" && m.jobId === jobId) {
+          armExecTimer(timeLimitMs + 300);
+          return;
+        }
+        if (m.type === "run_done" && m.jobId === jobId) {
+          settled = true;
+          cleanup();
+          resolve(m);
+        } else if (m.type === "run_error" && m.jobId === jobId) {
+          settled = true;
+          cleanup();
+          reject(new Error(m.message || "Runner Error"));
+        }
+      };
+      const onErr = (err) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(new Error(err.message || "Runner Worker Error"));
+      };
+
+      rw.addEventListener("message", onMsg);
+      rw.addEventListener("error", onErr);
+      const casesPayload = [{ name: tc.name, input: tc.input || "", expected: tc.expected || "", hidden: false }];
+      if (compileRes.fallback) {
+        rw.postMessage({ type: "run_fallback", jobId, code, cases: casesPayload, memoryLimitMb });
+      } else {
+        const copy = compileRes.wasmBytes.slice();
+        rw.postMessage({ type: "run_wasm", jobId, wasmBytes: copy, cases: casesPayload, memoryLimitMb }, [copy.buffer]);
+      }
+    });
+  }
+
+  function evaluateCaseVerdict(rawRes, expectedStr, hasExpected, timeLimitMs, memoryLimitMb) {
+    let cv = "OK";
+    let detail = "実行完了";
+    let passed = false;
+    if (rawRes.timedOut || rawRes.elapsedMs > timeLimitMs) {
+      cv = "TLE"; detail = `実行時間制限 (${timeLimitMs} ms) を超過`;
+    } else if (rawRes.mle) {
+      cv = "MLE"; detail = `メモリ制限 (${memoryLimitMb} MB) を超過`;
+    } else if (rawRes.ole) {
+      cv = "OLE"; detail = "標準出力上限を超過";
+    } else if (rawRes.exitCode !== 0) {
+      cv = "RE"; detail = `異常終了 (exit=${rawRes.exitCode})`;
+    } else if (hasExpected) {
+      const cmp = compareOutputs(rawRes.stdout, expectedStr, epsMode);
+      if (cmp.ok) {
+        cv = "AC"; detail = cmp.detail; passed = true;
+      } else {
+        cv = "WA"; detail = cmp.detail;
+      }
+    } else {
+      passed = true;
+    }
+    return { cv, detail, passed };
+  }
+
+  async function execute(runScope = "single") {
     if (isRunning) return;
+    const tab = getActiveTab();
+    const activeCase = getActiveCase(tab);
+    if (!tab || !activeCase) return;
+
     isRunning = true;
     el.runCustomBtn.disabled = true;
-    switchDockTab("stdinPane");
+    if (el.runAllCasesBtn) el.runAllCasesBtn.disabled = true;
+
+    const isBatch = runScope === "all";
+    switchDockTab(isBatch ? "judgePane" : "stdinPane");
 
     const code = el.codeEditor.value;
     const lang = el.langSelect.value;
     const optFlag = el.optSelect ? el.optSelect.value : "-O2";
     const engine = getSelectedEngine();
-    const customStdin = el.stdinInput.value;
-    const customExpected = el.expectedInput.value;
-    let timeLimitMs = Math.max(100, Math.min(30000, Number(el.timeLimitInput.value) || 2000));
-    let memoryLimitMb = Math.max(16, Math.min(512, Number(el.memLimitInput.value) || 256));
+    const dlocal = dlocalEnabled;
+    const sanitize = sanitizeEnabled;
+    const timeLimitMs = Math.max(100, Math.min(30000, Number(el.timeLimitInput.value) || 2000));
+    const memoryLimitMb = Math.max(16, Math.min(512, Number(el.memLimitInput.value) || 256));
+
+    const targetCases = isBatch
+      ? tab.cases.map(c => ({ ...c }))
+      : [{ ...activeCase }];
 
     const jobId = "job_" + Math.random().toString(16).slice(2, 10);
     const codeHash = await sha256Short(code);
@@ -4183,40 +6127,102 @@ int main(void)
     });
 
     try {
-      // 1. Static security inspection
       const sec = inspectSource(code);
       if (!sec.allowed) {
         const data = {
           job_id: jobId, code_hash: codeHash, lang,
           verdict: "BLOCKED", security_rule: sec.rule_id, message: sec.reason, results: []
         };
-        recordAudit({ timestamp, job_id: jobId, mode, lang, verdict: "BLOCKED", code_hash: codeHash, max_time_ms: 0, max_memory_kb: 0, detail: `${sec.rule_id}: ${sec.reason}` });
-        renderResult(data, mode);
+        recordAudit({ timestamp, job_id: jobId, mode: runScope, lang, verdict: "BLOCKED", code_hash: codeHash, max_time_ms: 0, max_memory_kb: 0, detail: `${sec.rule_id}: ${sec.reason}` });
+        renderResult(data, runScope);
         return;
       }
 
-      if (new TextEncoder().encode(customStdin).length > MAX_STDIN_BYTES) {
-        const data = {
-          job_id: jobId, code_hash: codeHash, lang,
-          verdict: "BLOCKED", security_rule: "STDIN_TOO_LARGE", message: "標準入力サイズが上限 (2 MB) を超えています。", results: []
-        };
-        recordAudit({ timestamp, job_id: jobId, mode, lang, verdict: "BLOCKED", code_hash: codeHash, max_time_ms: 0, max_memory_kb: 0, detail: "STDIN_TOO_LARGE" });
-        renderResult(data, mode);
-        return;
+      for (const tc of targetCases) {
+        if (new TextEncoder().encode(tc.input || "").length > MAX_STDIN_BYTES) {
+          const data = {
+            job_id: jobId, code_hash: codeHash, lang,
+            verdict: "BLOCKED", security_rule: "STDIN_TOO_LARGE", message: `${tc.name}: 標準入力サイズが上限 (2 MB) を超えています。`, results: []
+          };
+          recordAudit({ timestamp, job_id: jobId, mode: runScope, lang, verdict: "BLOCKED", code_hash: codeHash, max_time_ms: 0, max_memory_kb: 0, detail: "STDIN_TOO_LARGE" });
+          renderResult(data, runScope);
+          return;
+        }
       }
-
-      const cases = [{ name: "Custom Input", input: customStdin, expected: customExpected, hidden: false }];
 
       // Tier 1: Fast Native Cloud Execution (Godbolt GCC 14 / Linux x86_64)
       if (engine === "auto" || engine === "cloud") {
-        el.dockMetrics.textContent = "Cloud GCC 14 でコンパイル＆実行中...";
-        el.outputContainer.innerHTML = `<div class="empty-msg">クラウド (GCC 14) でコンパイル＆実行中...</div>`;
-        const cloud = await executeViaGodbolt(code, lang, optFlag, customStdin, timeLimitMs);
+        let cloudFailedNetwork = false;
+        let engineLabel = "Cloud GCC 14";
+        let compileTimeMs = 0;
+        let compilerOutput = "";
+        let passed = 0;
+        let maxTimeMs = 0;
+        let hasExpectedAny = false;
+        let overallVerdict = null;
+        const results = [];
 
-        if (cloud.ok) {
-          const engineLabel = cloud.compilerId.includes("132") ? "Cloud GCC 13" : "Cloud GCC 14";
+        for (let ci = 0; ci < targetCases.length; ci++) {
+          const tc = targetCases[ci];
+          const progressText = targetCases.length > 1
+            ? `Cloud GCC 14 で実行中 (${ci + 1}/${targetCases.length}: ${tc.name})...`
+            : "Cloud GCC 14 でコンパイル＆実行中...";
+          el.dockMetrics.textContent = progressText;
+          if (!isBatch) {
+            el.outputContainer.innerHTML = `<div class="empty-msg">${escapeHtml(progressText)}</div>`;
+          } else {
+            el.judgeContainer.innerHTML = `<div class="empty-msg">${escapeHtml(progressText)}</div>`;
+          }
+
+          const cloud = await executeViaGodbolt(code, lang, optFlag, tc.input || "", timeLimitMs, dlocal, sanitize);
+
+          if (!cloud.ok) {
+            if (cloud.aborted && (cloudReachable || engine === "cloud")) {
+              maxTimeMs = Math.max(maxTimeMs, timeLimitMs);
+              const cv = "TLE";
+              if (!overallVerdict || overallVerdict === "AC" || overallVerdict === "OK") overallVerdict = "TLE";
+              results.push({
+                caseId: tc.id,
+                name: tc.name,
+                hidden: false,
+                verdict: cv,
+                time_ms: timeLimitMs,
+                memory_kb: null,
+                detail: "制限時間超過 (Cloud Timeout)",
+                input: tc.input || "",
+                expected: tc.expected || "",
+                stdout: "",
+                stderr: ""
+              });
+              const orig = tab.cases.find(c => c.id === tc.id);
+              if (orig) orig.lastVerdict = cv;
+              continue;
+            }
+            if (ci === 0 && engine === "auto" && !cloudReachable) {
+              cloudFailedNetwork = true;
+              break;
+            }
+            if (engine === "cloud" || ci === 0) {
+              const errMsg = "クラウドコンパイラ (godbolt.org) に接続できませんでした。ネットワーク/CSP 制限環境の場合はエンジンを「自動 (高速GCC)」または「ブラウザ (Clang 21)」へ切り替えてください。";
+              const data = {
+                job_id: jobId, code_hash: codeHash, lang,
+                verdict: "IE",
+                compile_mode: engineLabel,
+                compiler_output: cloud.error || "",
+                message: errMsg,
+                results
+              };
+              recordAudit({ timestamp, job_id: jobId, mode: runScope, lang, verdict: "IE", code_hash: codeHash, max_time_ms: 0, max_memory_kb: null, detail: errMsg });
+              renderResult(data, runScope);
+              return;
+            }
+          }
+
+          engineLabel = cloud.compilerId.includes("132") ? "Cloud GCC 13" : "Cloud GCC 14";
           updateEngineStatusPill(`${engineLabel} (オンライン)`, false);
           const p = cloud.parsed;
+          compileTimeMs = p.compileTimeMs;
+          compilerOutput = p.compilerOutput;
 
           if (!p.compileOk) {
             const data = {
@@ -4228,156 +6234,77 @@ int main(void)
               message: p.timedOut ? "クラウドコンパイルがタイムアウトしました。" : "コンパイルエラーが発生しました。",
               results: []
             };
-            recordAudit({ timestamp, job_id: jobId, mode, lang, verdict: "CE", code_hash: codeHash, max_time_ms: p.compileTimeMs, max_memory_kb: null, detail: p.timedOut ? "Cloud Compile Timeout" : "Compile Error" });
-            renderResult(data, mode);
+            recordAudit({ timestamp, job_id: jobId, mode: runScope, lang, verdict: "CE", code_hash: codeHash, max_time_ms: p.compileTimeMs, max_memory_kb: null, detail: p.timedOut ? "Cloud Compile Timeout" : "Compile Error" });
+            renderResult(data, runScope);
             return;
           }
 
-          let cv = "OK";
-          let detail = "実行完了";
-          let passed = 0;
-          if (p.timedOut) {
-            cv = "TLE"; detail = `実行時間制限 (${timeLimitMs} ms) を超過`;
-          } else if (p.ole) {
-            cv = "OLE"; detail = "標準出力上限を超過";
-          } else if (p.exitCode !== 0) {
-            cv = "RE"; detail = `異常終了 (exit=${p.exitCode})`;
-          } else if (mode === "judge" || customExpected.trim() !== "") {
-            if (normalizeOutput(p.stdout) === normalizeOutput(customExpected)) {
-              cv = "AC"; detail = "正解"; passed = 1;
-            } else {
-              cv = "WA"; detail = "期待される出力と一致しません";
-            }
-          } else {
-            passed = 1;
+          const hasExp = (tc.expected || "").trim() !== "";
+          if (hasExp) hasExpectedAny = true;
+          const ev = evaluateCaseVerdict(p, tc.expected || "", hasExp, timeLimitMs, memoryLimitMb);
+          if (ev.passed) passed++;
+          if (p.elapsedMs > maxTimeMs) maxTimeMs = p.elapsedMs;
+          if (!overallVerdict || overallVerdict === "AC" || overallVerdict === "OK") {
+            if (ev.cv !== "AC" && ev.cv !== "OK") overallVerdict = ev.cv;
+            else if (overallVerdict === null) overallVerdict = ev.cv;
+            else if (ev.cv === "AC") overallVerdict = "AC";
           }
 
-          const msgMap = buildMsgMap(passed, 1);
-          const results = [{
-            name: "Custom Input",
+          const orig = tab.cases.find(c => c.id === tc.id);
+          if (orig) orig.lastVerdict = ev.cv;
+
+          results.push({
+            caseId: tc.id,
+            name: tc.name,
             hidden: false,
-            verdict: cv,
+            verdict: ev.cv,
             time_ms: p.elapsedMs,
             memory_kb: null,
-            detail,
+            detail: ev.detail,
+            input: tc.input || "",
+            expected: tc.expected || "",
             stdout: p.stdout,
             stderr: p.stderr
-          }];
+          });
+        }
+
+        if (!cloudFailedNetwork) {
+          if (!overallVerdict) overallVerdict = hasExpectedAny ? "AC" : "OK";
+          const msgMap = buildMsgMap(passed, results.length);
           const data = {
             job_id: jobId, code_hash: codeHash, lang,
-            verdict: cv,
-            compile_time_ms: p.compileTimeMs,
+            verdict: overallVerdict,
+            compile_time_ms: compileTimeMs,
             compile_mode: engineLabel,
-            compiler_output: p.compilerOutput,
-            max_time_ms: p.elapsedMs,
+            compiler_output: compilerOutput,
+            max_time_ms: maxTimeMs,
             max_memory_kb: undefined,
             passed,
-            total: 1,
-            message: msgMap[cv] || cv,
+            total: results.length,
+            message: msgMap[overallVerdict] || overallVerdict,
             results
           };
-          recordAudit({ timestamp, job_id: jobId, mode, lang, verdict: cv, code_hash: codeHash, max_time_ms: p.elapsedMs, max_memory_kb: null, detail: data.message });
-          renderResult(data, mode);
+          renderCaseBar();
+          saveWorkspace();
+          recordAudit({ timestamp, job_id: jobId, mode: runScope, lang, verdict: overallVerdict, code_hash: codeHash, max_time_ms: maxTimeMs, max_memory_kb: null, detail: data.message });
+          renderResult(data, runScope);
           return;
         }
 
-        if (cloud.aborted && (cloudReachable || engine === "cloud")) {
-          const msg = `実行が制限時間 (${timeLimitMs} ms) 内に完了しませんでした（無限ループ等の可能性があります）。`;
-          const data = {
-            job_id: jobId, code_hash: codeHash, lang,
-            verdict: "TLE",
-            compile_mode: "Cloud GCC 14",
-            compiler_output: "",
-            max_time_ms: timeLimitMs,
-            max_memory_kb: undefined,
-            message: msg,
-            results: cases.map((c, idx) => ({
-              name: c.name, hidden: !!c.hidden,
-              verdict: idx === 0 ? "TLE" : "SKIPPED",
-              time_ms: idx === 0 ? timeLimitMs : 0,
-              memory_kb: null,
-              detail: idx === 0 ? "制限時間超過 (Cloud Timeout)" : "",
-              stdout: "", stderr: ""
-            }))
-          };
-          recordAudit({ timestamp, job_id: jobId, mode, lang, verdict: "TLE", code_hash: codeHash, max_time_ms: timeLimitMs, max_memory_kb: null, detail: msg });
-          renderResult(data, mode);
-          return;
-        }
-
-        if (engine === "cloud") {
-          const errMsg = "クラウドコンパイラ (godbolt.org) に接続できませんでした。ネットワーク/CSP 制限環境の場合はエンジンを「自動 (高速GCC)」または「ブラウザ (Clang 21)」へ切り替えてください。";
-          const data = {
-            job_id: jobId, code_hash: codeHash, lang,
-            verdict: "IE",
-            compile_mode: "Cloud GCC 14",
-            compiler_output: cloud.error || "",
-            message: errMsg,
-            results: []
-          };
-          recordAudit({ timestamp, job_id: jobId, mode, lang, verdict: "IE", code_hash: codeHash, max_time_ms: 0, max_memory_kb: null, detail: errMsg });
-          renderResult(data, mode);
-          return;
-        }
-
-        // Seamless auto fallback to Tier 2 Browser WASM
         updateEngineStatusPill("Clang 21 WASM へ自動切替...", true);
-        el.dockMetrics.textContent = "Compiling in WebAssembly Sandbox...";
-        el.outputContainer.innerHTML = `<div class="empty-msg">ブラウザ内 Clang 21 WASM でコンパイル中...</div>`;
-      } else {
-        el.dockMetrics.textContent = "Compiling in WebAssembly Sandbox...";
-        el.outputContainer.innerHTML = `<div class="empty-msg">ブラウザ内 Clang 21 WASM でコンパイル中...</div>`;
       }
 
-      // Tier 2 / Tier 3: Phase 1 - Compile in Compiler Worker
-      const compileRes = await new Promise((resolve, reject) => {
-        const cw = getCompilerWorker();
-        let timer = null;
-        let settled = false;
+      // Tier 2 / Tier 3: Phase 1 - Compile once in Compiler Worker
+      el.dockMetrics.textContent = "Compiling in WebAssembly Sandbox...";
+      if (!isBatch) {
+        el.outputContainer.innerHTML = `<div class="empty-msg">ブラウザ内 Clang 21 WASM でコンパイル中...</div>`;
+      } else {
+        el.judgeContainer.innerHTML = `<div class="empty-msg">ブラウザ内 Clang 21 WASM でコンパイル中...</div>`;
+      }
 
-        const cleanup = () => {
-          clearTimeout(timer);
-          cw.removeEventListener("message", onMsg);
-          cw.removeEventListener("error", onErr);
-        };
-
-        const compileTimeoutMs = compilerToolchainReady ? 60000 : 120000;
-        timer = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          resetCompilerWorker();
-          resolve({ timedOut: true });
-        }, compileTimeoutMs);
-
-        const onMsg = (ev) => {
-          const m = ev.data;
-          if (!m || settled) return;
-          if (m.type === "phase" && m.jobId === jobId) {
-            el.dockMetrics.textContent = m.text;
-            el.outputContainer.innerHTML = `<div class="empty-msg">${escapeHtml(m.text)}</div>`;
-            return;
-          }
-          if (m.type === "compile_done" && m.jobId === jobId) {
-            settled = true;
-            cleanup();
-            resolve(m);
-          } else if (m.type === "compile_error" && m.jobId === jobId) {
-            settled = true;
-            cleanup();
-            reject(new Error(m.message || "Compiler Error"));
-          }
-        };
-        const onErr = (err) => {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          reject(new Error(err.message || "Compiler Worker Error"));
-        };
-
-        cw.addEventListener("message", onMsg);
-        cw.addEventListener("error", onErr);
-        cw.postMessage({ type: "compile", jobId, code, lang, optFlag });
+      const compileRes = await compileWasmOnce(code, lang, optFlag, dlocal, sanitize, (phaseText) => {
+        el.dockMetrics.textContent = phaseText;
+        if (!isBatch) el.outputContainer.innerHTML = `<div class="empty-msg">${escapeHtml(phaseText)}</div>`;
       });
 
       if (compileRes.timedOut) {
@@ -4388,8 +6315,8 @@ int main(void)
           message: "コンパイルがタイムアウトしました。",
           results: []
         };
-        recordAudit({ timestamp, job_id: jobId, mode, lang, verdict: "CE", code_hash: codeHash, max_time_ms: 0, max_memory_kb: 0, detail: "Compile Timeout" });
-        renderResult(data, mode);
+        recordAudit({ timestamp, job_id: jobId, mode: runScope, lang, verdict: "CE", code_hash: codeHash, max_time_ms: 0, max_memory_kb: 0, detail: "Compile Timeout" });
+        renderResult(data, runScope);
         return;
       }
 
@@ -4403,168 +6330,111 @@ int main(void)
           message: "コンパイルエラーが発生しました。",
           results: []
         };
-        recordAudit({ timestamp, job_id: jobId, mode, lang, verdict: "CE", code_hash: codeHash, max_time_ms: compileRes.compileTimeMs, max_memory_kb: 0, detail: "Compile Error" });
-        renderResult(data, mode);
+        recordAudit({ timestamp, job_id: jobId, mode: runScope, lang, verdict: "CE", code_hash: codeHash, max_time_ms: compileRes.compileTimeMs, max_memory_kb: 0, detail: "Compile Error" });
+        renderResult(data, runScope);
         return;
       }
 
-      // 3. Phase 2: Execute in disposable Runner Worker with strict execution TLE timer
-      el.dockMetrics.textContent = "Executing in WASI Sandbox...";
-      el.outputContainer.innerHTML = `<div class="empty-msg">実行中...</div>`;
-
-      const runRes = await new Promise((resolve, reject) => {
-        const rw = getRunnerWorker();
-        let timer = null;
-        let settled = false;
-
-        const cleanup = () => {
-          clearTimeout(timer);
-          rw.removeEventListener("message", onMsg);
-          rw.removeEventListener("error", onErr);
-        };
-
-        const armExecTimer = (ms) => {
-          clearTimeout(timer);
-          timer = setTimeout(() => {
-            if (settled) return;
-            settled = true;
-            cleanup();
-            resetRunnerWorker();
-            resolve({ timedOut: true });
-          }, ms);
-        };
-
-        armExecTimer(10000);
-
-        const onMsg = (ev) => {
-          const m = ev.data;
-          if (!m || settled) return;
-          if (m.type === "exec_start" && m.jobId === jobId) {
-            armExecTimer(timeLimitMs + 300);
-            return;
-          }
-          if (m.type === "run_done" && m.jobId === jobId) {
-            settled = true;
-            cleanup();
-            resolve(m);
-          } else if (m.type === "run_error" && m.jobId === jobId) {
-            settled = true;
-            cleanup();
-            reject(new Error(m.message || "Runner Error"));
-          }
-        };
-        const onErr = (err) => {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          reject(new Error(err.message || "Runner Worker Error"));
-        };
-
-        rw.addEventListener("message", onMsg);
-        rw.addEventListener("error", onErr);
-        if (compileRes.fallback) {
-          rw.postMessage({ type: "run_fallback", jobId, code, cases, memoryLimitMb });
-        } else {
-          const xfer = compileRes.wasmBytes instanceof Uint8Array ? [compileRes.wasmBytes.buffer] : [];
-          rw.postMessage({ type: "run_wasm", jobId, wasmBytes: compileRes.wasmBytes, cases, memoryLimitMb }, xfer);
-        }
-      });
-
-      const compileModeTag = compileRes.fallback
-        ? "Fallback"
-        : (compileRes.fromCache ? "WASM Cache" : "Clang 21 WASM");
-
-      if (runRes.timedOut) {
-        const data = {
-          job_id: jobId, code_hash: codeHash, lang,
-          verdict: "TLE",
-          compile_time_ms: compileRes.fallback ? undefined : compileRes.compileTimeMs,
-          compile_mode: compileModeTag,
-          compiler_output: compileRes.fallback ? "" : (compileRes.compilerOutput || ""),
-          max_time_ms: timeLimitMs,
-          max_memory_kb: 0,
-          message: `実行時間制限 (${timeLimitMs} ms) を超過したため実行サンドボックスを強制終了しました。`,
-          results: cases.map((c, idx) => ({
-            name: c.name, hidden: !!c.hidden,
-            verdict: idx === 0 ? "TLE" : "SKIPPED",
-            time_ms: idx === 0 ? timeLimitMs : 0,
-            memory_kb: 0,
-            detail: idx === 0 ? "時間制限超過 (Runner 強制終了)" : "",
-            stdout: "", stderr: ""
-          }))
-        };
-        recordAudit({ timestamp, job_id: jobId, mode, lang, verdict: "TLE", code_hash: codeHash, max_time_ms: timeLimitMs, max_memory_kb: 0, detail: data.message });
-        renderResult(data, mode);
-        return;
-      }
-
-      if (compileRes.fallback && runRes.compileOk === false) {
-        const data = {
-          job_id: jobId, code_hash: codeHash, lang,
-          verdict: "CE",
-          compile_time_ms: runRes.compileTimeMs,
-          compile_mode: "Fallback",
-          compiler_output: runRes.compilerOutput,
-          message: "コンパイルエラーが発生しました。",
-          results: []
-        };
-        recordAudit({ timestamp, job_id: jobId, mode, lang, verdict: "CE", code_hash: codeHash, max_time_ms: runRes.compileTimeMs, max_memory_kb: 0, detail: "Compile Error" });
-        renderResult(data, mode);
-        return;
-      }
-
-      const effectiveCompileTimeMs = compileRes.fallback ? runRes.compileTimeMs : compileRes.compileTimeMs;
-      const effectiveCompilerOutput = compileRes.fallback ? runRes.compilerOutput : compileRes.compilerOutput;
-
-      // 4. Evaluate verdicts per test case
-      let overallVerdict = (mode === "judge" || customExpected.trim() !== "") ? "AC" : "OK";
+      // Phase 2: Execute each case in Runner Worker with strict per-case TLE timer
       let maxTimeMs = 0;
       let maxMemKb = 0;
       let passed = 0;
+      let hasExpectedAny = false;
+      let overallVerdict = null;
+      let effectiveCompileTimeMs = compileRes.compileTimeMs;
+      let effectiveCompilerOutput = compileRes.compilerOutput || "";
+      const compileModeTag = compileRes.fallback
+        ? "Fallback"
+        : (compileRes.fromCache ? "WASM Cache" : "Clang 21 WASM");
       const results = [];
 
-      for (const r of runRes.caseResults) {
+      for (let ci = 0; ci < targetCases.length; ci++) {
+        const tc = targetCases[ci];
+        const runMsg = targetCases.length > 1
+          ? `WASI Sandbox 実行中 (${ci + 1}/${targetCases.length}: ${tc.name})...`
+          : "Executing in WASI Sandbox...";
+        el.dockMetrics.textContent = runMsg;
+        if (!isBatch) {
+          el.outputContainer.innerHTML = `<div class="empty-msg">${escapeHtml(runMsg)}</div>`;
+        } else {
+          el.judgeContainer.innerHTML = `<div class="empty-msg">${escapeHtml(runMsg)}</div>`;
+        }
+
+        const runRes = await runSingleWasmCase(compileRes, code, tc, timeLimitMs, memoryLimitMb);
+
+        if (compileRes.fallback && runRes.compileOk === false) {
+          const data = {
+            job_id: jobId, code_hash: codeHash, lang,
+            verdict: "CE",
+            compile_time_ms: runRes.compileTimeMs,
+            compile_mode: "Fallback",
+            compiler_output: runRes.compilerOutput,
+            message: "コンパイルエラーが発生しました。",
+            results: []
+          };
+          recordAudit({ timestamp, job_id: jobId, mode: runScope, lang, verdict: "CE", code_hash: codeHash, max_time_ms: runRes.compileTimeMs, max_memory_kb: 0, detail: "Compile Error" });
+          renderResult(data, runScope);
+          return;
+        }
+        if (compileRes.fallback) {
+          effectiveCompileTimeMs = runRes.compileTimeMs;
+          effectiveCompilerOutput = runRes.compilerOutput || "";
+        }
+
+        if (runRes.timedOut) {
+          maxTimeMs = Math.max(maxTimeMs, timeLimitMs);
+          const cv = "TLE";
+          if (!overallVerdict || overallVerdict === "AC" || overallVerdict === "OK") overallVerdict = "TLE";
+          const orig = tab.cases.find(c => c.id === tc.id);
+          if (orig) orig.lastVerdict = cv;
+          results.push({
+            caseId: tc.id,
+            name: tc.name,
+            hidden: false,
+            verdict: cv,
+            time_ms: timeLimitMs,
+            memory_kb: 0,
+            detail: "時間制限超過 (Runner 強制終了)",
+            input: tc.input || "",
+            expected: tc.expected || "",
+            stdout: "",
+            stderr: ""
+          });
+          continue;
+        }
+
+        const r = runRes.caseResults[0];
         if (r.elapsedMs > maxTimeMs) maxTimeMs = r.elapsedMs;
         if (r.peakMemKb > maxMemKb) maxMemKb = r.peakMemKb;
-
-        let cv = "OK";
-        let detail = "実行完了";
-        if (r.elapsedMs > timeLimitMs) {
-          cv = "TLE"; detail = `実行時間制限 (${timeLimitMs} ms) を超過`;
-        } else if (r.mle) {
-          cv = "MLE"; detail = `メモリ制限 (${memoryLimitMb} MB) を超過`;
-        } else if (r.ole) {
-          cv = "OLE"; detail = "標準出力上限 (1 MB) を超過";
-        } else if (r.exitCode !== 0) {
-          cv = "RE"; detail = `異常終了 (exit=${r.exitCode})`;
-        } else if (mode === "judge" || customExpected.trim() !== "") {
-          if (normalizeOutput(r.stdout) === normalizeOutput(r.expected)) {
-            cv = "AC"; detail = "正解"; passed++;
-          } else {
-            cv = "WA"; detail = "期待される出力と一致しません";
-          }
-        } else {
-          passed++;
+        const hasExp = (tc.expected || "").trim() !== "";
+        if (hasExp) hasExpectedAny = true;
+        const ev = evaluateCaseVerdict(r, tc.expected || "", hasExp, timeLimitMs, memoryLimitMb);
+        if (ev.passed) passed++;
+        if (!overallVerdict || overallVerdict === "AC" || overallVerdict === "OK") {
+          if (ev.cv !== "AC" && ev.cv !== "OK") overallVerdict = ev.cv;
+          else if (overallVerdict === null) overallVerdict = ev.cv;
+          else if (ev.cv === "AC") overallVerdict = "AC";
         }
-
-        if (overallVerdict === "AC" || overallVerdict === "OK") {
-          if (cv !== "AC" && cv !== "OK") overallVerdict = cv;
-        }
+        const orig = tab.cases.find(c => c.id === tc.id);
+        if (orig) orig.lastVerdict = ev.cv;
 
         results.push({
-          name: r.name,
-          hidden: !!r.hidden,
-          verdict: cv,
+          caseId: tc.id,
+          name: tc.name,
+          hidden: false,
+          verdict: ev.cv,
           time_ms: r.elapsedMs,
           memory_kb: r.peakMemKb,
-          detail,
-          stdout: r.hidden ? "" : r.stdout,
-          stderr: r.hidden ? "" : r.stderr
+          detail: ev.detail,
+          input: tc.input || "",
+          expected: tc.expected || "",
+          stdout: r.stdout,
+          stderr: r.stderr
         });
       }
 
+      if (!overallVerdict) overallVerdict = hasExpectedAny ? "AC" : "OK";
       const msgMap = buildMsgMap(passed, results.length);
-
       const data = {
         job_id: jobId, code_hash: codeHash, lang,
         verdict: overallVerdict,
@@ -4578,31 +6448,22 @@ int main(void)
         message: msgMap[overallVerdict] || overallVerdict,
         results
       };
-      recordAudit({ timestamp, job_id: jobId, mode, lang, verdict: overallVerdict, code_hash: codeHash, max_time_ms: maxTimeMs, max_memory_kb: maxMemKb, detail: data.message });
-      renderResult(data, mode);
+      renderCaseBar();
+      saveWorkspace();
+      recordAudit({ timestamp, job_id: jobId, mode: runScope, lang, verdict: overallVerdict, code_hash: codeHash, max_time_ms: maxTimeMs, max_memory_kb: maxMemKb, detail: data.message });
+      renderResult(data, runScope);
     } catch (err) {
       el.dockMetrics.textContent = "Execution Error";
       el.outputContainer.innerHTML = `<div class="summary-strip"><span class="badge badge-IE">ERROR</span><span>${escapeHtml(err.message)}</span></div>`;
     } finally {
       isRunning = false;
       el.runCustomBtn.disabled = false;
+      if (el.runAllCasesBtn) el.runAllCasesBtn.disabled = false;
     }
   }
 
-  function renderResult(data, mode) {
+  function renderSingleOutputPane(data, visible) {
     const v = data.verdict || "IE";
-    el.verdictTabBadge.innerHTML = `<span class="badge badge-${escapeHtml(v)}" style="font-size:10px;padding:1px 6px;">${escapeHtml(v)}</span>`;
-
-    const metricParts = [];
-    if (data.compile_time_ms !== undefined) {
-      metricParts.push(`Compile ${data.compile_time_ms}ms${data.compile_mode ? ` (${data.compile_mode})` : ""}`);
-    }
-    if (data.max_time_ms !== undefined) metricParts.push(`Time ${data.max_time_ms}ms`);
-    if (data.max_memory_kb != null) metricParts.push(`Mem ${data.max_memory_kb}KB`);
-    if (data.code_hash) metricParts.push(`SHA256:${data.code_hash}`);
-    el.dockMetrics.textContent = metricParts.join("  |  ") || v;
-
-    const visible = Array.isArray(data.results) ? data.results.find(r => !r.hidden) : null;
     let outHtml = `
       <div class="summary-strip">
         <div>
@@ -4616,7 +6477,10 @@ int main(void)
     if (visible) {
       outHtml += `
         <div class="out-box" style="margin-bottom:${visible.stderr ? "8px" : "0"};">
-          <h5>標準出力 (stdout)</h5>
+          <div class="out-box-head">
+            <h5>標準出力 (stdout)</h5>
+            <button type="button" id="copyStdoutBtn" class="btn btn-mini" title="標準出力をクリップボードにコピー">コピー</button>
+          </div>
           <pre>${escapeHtml(visible.stdout || "(空)")}</pre>
         </div>
         ${visible.stderr ? `
@@ -4626,40 +6490,107 @@ int main(void)
           </div>
         ` : ""}
       `;
+      if (visible.verdict === "WA" && (visible.expected || "").trim() !== "") {
+        outHtml += buildWaDiffHtml(visible.stdout || "", visible.expected || "", epsMode);
+      }
     }
     el.outputContainer.innerHTML = outHtml;
 
+    const copyBtn = document.getElementById("copyStdoutBtn");
+    if (copyBtn && visible) {
+      copyBtn.addEventListener("click", () => {
+        copyTextToClipboard(visible.stdout || "", copyBtn);
+      });
+    }
+  }
+
+  function renderResult(data, runScope = "single") {
+    const v = data.verdict || "IE";
+    el.verdictTabBadge.innerHTML = `<span class="badge badge-${escapeHtml(v)}" style="font-size:10px;padding:1px 6px;">${escapeHtml(v)}</span>`;
+
+    const metricParts = [];
+    if (data.compile_time_ms !== undefined) {
+      metricParts.push(`Compile ${data.compile_time_ms}ms${data.compile_mode ? ` (${data.compile_mode})` : ""}`);
+    }
+    if (data.max_time_ms !== undefined) metricParts.push(`Time ${data.max_time_ms}ms`);
+    if (data.max_memory_kb != null) metricParts.push(`Mem ${data.max_memory_kb}KB`);
+    if (data.code_hash) metricParts.push(`SHA256:${data.code_hash}`);
+    el.dockMetrics.textContent = metricParts.join("  |  ") || v;
+
+    const visible = Array.isArray(data.results) ? data.results.find(r => !r.hidden) : null;
+    renderSingleOutputPane(data, visible);
+
+    // Diagnostics parsing & editor highlighting
+    const tab = getActiveTab();
+    const secText = data.security_rule ? data.message : "";
+    const diagText = [secText, data.compiler_output || ""].filter(Boolean).join("\n");
+    const stderrJoined = Array.isArray(data.results) ? data.results.map(r => r.stderr || "").filter(Boolean).join("\n") : "";
+    const diags = parseCompilerDiagnostics(diagText, stderrJoined, tab ? tab.code : el.codeEditor.value);
+    if (tab) {
+      tab.diagnostics = diags;
+      updateLineNumbers();
+    }
+
     if (Array.isArray(data.results) && data.results.length > 0) {
       el.caseCountBadge.textContent = `(${data.passed ?? 0}/${data.total ?? data.results.length})`;
-      el.judgeContainer.innerHTML = `
+      let judgeHtml = `
         <table class="case-table">
           <thead>
-            <tr><th>テストケース</th><th>判定</th><th>実行時間</th><th>ピークメモリ</th><th>詳細</th></tr>
+            <tr><th>テストケース</th><th>判定</th><th>実行時間</th><th>ピークメモリ</th><th>詳細</th><th>操作</th></tr>
           </thead>
           <tbody>
-            ${data.results.map(r => `
+            ${data.results.map((r, idx) => `
               <tr>
-                <td>${escapeHtml(r.name)} ${r.hidden ? '<span class="chip">Hidden</span>' : ""}</td>
+                <td>${escapeHtml(r.name)}</td>
                 <td><span class="badge badge-${escapeHtml(r.verdict)}">${escapeHtml(r.verdict)}</span></td>
                 <td style="font-family:var(--mono)">${r.time_ms} ms</td>
                 <td style="font-family:var(--mono)">${r.memory_kb != null ? r.memory_kb + " KB" : "-"}</td>
                 <td style="color:var(--text-dim)">${escapeHtml(r.detail || "")}</td>
+                <td><button type="button" class="btn btn-mini judge-inspect-btn" data-res-idx="${idx}">表示</button></td>
               </tr>
+              ${r.verdict === "WA" && (r.expected || "").trim() !== "" ? `
+                <tr><td colspan="6" style="padding:4px 8px 10px;">${buildWaDiffHtml(r.stdout || "", r.expected || "", epsMode)}</td></tr>
+              ` : ""}
             `).join("")}
           </tbody>
         </table>
       `;
+      el.judgeContainer.innerHTML = judgeHtml;
+      el.judgeContainer.querySelectorAll(".judge-inspect-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const r = data.results[Number(btn.dataset.resIdx)];
+          if (!r) return;
+          if (r.caseId) switchCase(r.caseId);
+          renderSingleOutputPane({
+            ...data,
+            verdict: r.verdict,
+            message: `${r.name}: ${r.detail || r.verdict}`,
+            passed: r.verdict === "AC" || r.verdict === "OK" ? 1 : 0,
+            total: 1
+          }, r);
+          switchDockTab("stdinPane");
+        });
+      });
     } else {
       el.caseCountBadge.textContent = "";
       el.judgeContainer.innerHTML = `<div class="empty-msg">テストケースは実行されませんでした (${escapeHtml(v)})。</div>`;
     }
 
     let compHtml = "";
+    if (diags.length > 0) {
+      compHtml += `<div class="diag-list">` + diags.map(d => `
+        <div class="diag-item${d.severity === "warning" ? " warn" : ""}">
+          <span class="badge ${d.severity === "warning" ? "badge-WA" : "badge-RE"}" style="font-size:10px;padding:1px 6px;">${d.severity === "warning" ? "WARN" : "ERR"}</span>
+          <button type="button" class="diag-jump-link" data-line="${d.line}" data-col="${d.col}">Line ${d.line}:${d.col}</button>
+          <span style="color:var(--text);word-break:break-word;">${escapeHtml(d.message)}</span>
+        </div>
+      `).join("") + `</div>`;
+    }
     if (data.security_rule) {
       compHtml += `
-        <div class="out-box" style="margin-bottom:10px;">
+        <div class="out-box">
           <h5>セキュリティブロック (${escapeHtml(data.security_rule)})</h5>
-          <pre style="color:#fda4af;">${escapeHtml(data.message)}</pre>
+          <pre style="color:#fda4af;">${linkifyCompilerOutput(data.message)}</pre>
         </div>
       `;
     }
@@ -4667,7 +6598,7 @@ int main(void)
       compHtml += `
         <div class="out-box">
           <h5>コンパイラ診断出力</h5>
-          <pre>${escapeHtml(data.compiler_output)}</pre>
+          <pre>${linkifyCompilerOutput(data.compiler_output)}</pre>
         </div>
       `;
     }
@@ -4675,8 +6606,248 @@ int main(void)
 
     if (v === "CE" || v === "BLOCKED") {
       switchDockTab("compilerPane");
+    } else if (runScope === "all") {
+      switchDockTab("judgePane");
     } else {
       switchDockTab("stdinPane");
+    }
+  }
+
+  async function copyTextToClipboard(text, btnEl = null) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-99999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      ta.remove();
+    }
+    if (btnEl) {
+      const orig = btnEl.textContent;
+      btnEl.textContent = "✓ コピー完了";
+      setTimeout(() => { btnEl.textContent = orig; }, 1400);
+    }
+  }
+
+  // =========================================================================
+  // 4f. Random Stress Test Mode
+  // =========================================================================
+  function resolveStressSource(selVal, fallbackLang = "gnu++20") {
+    if (selVal && selVal.startsWith("tab:")) {
+      const tabId = selVal.slice(4);
+      const tab = workspace && workspace.tabs.find(t => t.id === tabId);
+      if (tab) return { label: tab.name, code: tab.code, lang: tab.lang };
+    }
+    if (selVal === "inline-js") {
+      return { label: "JS ジェネレータ", code: el.stressGenEditor ? el.stressGenEditor.value : "", lang: "js" };
+    }
+    if (selVal === "inline-cpp") {
+      return { label: "C++ ジェネレータ", code: el.stressGenEditor ? el.stressGenEditor.value : "", lang: fallbackLang };
+    }
+    return { label: "インライン愚直解", code: el.stressNaiveEditor ? el.stressNaiveEditor.value : "", lang: fallbackLang };
+  }
+
+  async function compileStressProgram(src, optFlag, dlocal, sanitize, roleLabel) {
+    const sec = inspectSource(src.code);
+    if (!sec.allowed) {
+      return { ok: false, error: `${roleLabel} がセキュリティ検査でブロックされました: ${sec.reason}` };
+    }
+    const engine = getSelectedEngine();
+    if (engine !== "cloud") {
+      try {
+        const comp = await compileWasmOnce(src.code, src.lang, optFlag, dlocal, sanitize);
+        if (comp && !comp.timedOut && !comp.fallback && comp.compileOk) {
+          return { ok: true, mode: "wasm", compileRes: comp, src };
+        }
+        if (comp && !comp.fallback && !comp.compileOk && engine === "wasm") {
+          return { ok: false, error: `${roleLabel} コンパイルエラー:\n${comp.compilerOutput}` };
+        }
+      } catch (_) {}
+    }
+    if (engine === "wasm") {
+      const comp = await compileWasmOnce(src.code, src.lang, optFlag, dlocal, sanitize);
+      if (!comp || comp.timedOut || (!comp.fallback && !comp.compileOk)) {
+        return { ok: false, error: `${roleLabel} WASM コンパイル失敗:\n${comp ? comp.compilerOutput : "Timeout"}` };
+      }
+      return { ok: true, mode: comp.fallback ? "fallback" : "wasm", compileRes: comp, src };
+    }
+    return { ok: true, mode: "cloud", src };
+  }
+
+  async function runCompiledStressProgram(compiled, stdinStr, optFlag, dlocal, sanitize, timeLimitMs, memoryLimitMb) {
+    if (compiled.mode === "cloud") {
+      const cloud = await executeViaGodbolt(compiled.src.code, compiled.src.lang, optFlag, stdinStr, timeLimitMs, dlocal, sanitize);
+      if (!cloud.ok) {
+        return { ok: false, verdict: cloud.aborted ? "TLE" : "IE", detail: cloud.error || "Cloud error", stdout: "", stderr: "" };
+      }
+      const p = cloud.parsed;
+      if (!p.compileOk) {
+        return { ok: false, verdict: "CE", detail: p.compilerOutput, stdout: "", stderr: "" };
+      }
+      if (p.timedOut) return { ok: false, verdict: "TLE", detail: `TLE (${timeLimitMs}ms)`, stdout: p.stdout, stderr: p.stderr };
+      if (p.ole) return { ok: false, verdict: "OLE", detail: "OLE", stdout: p.stdout, stderr: p.stderr };
+      if (p.exitCode !== 0) return { ok: false, verdict: "RE", detail: `RE (exit=${p.exitCode})`, stdout: p.stdout, stderr: p.stderr };
+      return { ok: true, verdict: "OK", stdout: p.stdout, stderr: p.stderr, elapsedMs: p.elapsedMs };
+    }
+
+    const res = await runSingleWasmCase(compiled.compileRes, compiled.src.code, { name: "stress", input: stdinStr, expected: "" }, timeLimitMs, memoryLimitMb);
+    if (res.timedOut) return { ok: false, verdict: "TLE", detail: `TLE (${timeLimitMs}ms)`, stdout: "", stderr: "" };
+    if (compiled.compileRes.fallback && res.compileOk === false) {
+      return { ok: false, verdict: "CE", detail: res.compilerOutput, stdout: "", stderr: "" };
+    }
+    const r = res.caseResults[0];
+    if (r.elapsedMs > timeLimitMs) return { ok: false, verdict: "TLE", detail: `TLE (${timeLimitMs}ms)`, stdout: r.stdout, stderr: r.stderr };
+    if (r.mle) return { ok: false, verdict: "MLE", detail: "MLE", stdout: r.stdout, stderr: r.stderr };
+    if (r.ole) return { ok: false, verdict: "OLE", detail: "OLE", stdout: r.stdout, stderr: r.stderr };
+    if (r.exitCode !== 0) return { ok: false, verdict: "RE", detail: `RE (exit=${r.exitCode})`, stdout: r.stdout, stderr: r.stderr };
+    return { ok: true, verdict: "OK", stdout: r.stdout, stderr: r.stderr, elapsedMs: r.elapsedMs };
+  }
+
+  async function runStressTest() {
+    if (stressRunning || isRunning) return;
+    stressRunning = true;
+    stressAbortRequested = false;
+    el.runStressBtn.disabled = true;
+    el.stopStressBtn.disabled = false;
+
+    const maxTrials = Math.max(1, Math.min(500, Number(el.stressTrialsInput.value) || 30));
+    const timeLimitMs = Math.max(100, Math.min(30000, Number(el.timeLimitInput.value) || 2000));
+    const memoryLimitMb = Math.max(16, Math.min(512, Number(el.memLimitInput.value) || 256));
+    const optFlag = el.optSelect ? el.optSelect.value : "-O2";
+    const activeTab = getActiveTab();
+    const defaultLang = activeTab && activeTab.lang !== "c17" ? activeTab.lang : "gnu++20";
+
+    const targetSrc = resolveStressSource(el.stressTargetSelect.value, defaultLang);
+    const naiveSrc = resolveStressSource(el.stressNaiveSelect.value, defaultLang);
+    const genSrc = resolveStressSource(el.stressGenSelect.value, defaultLang);
+
+    try {
+      el.stressResultContainer.innerHTML = `<div class="empty-msg">対象・愚直解・ジェネレータを準備・コンパイル中...</div>`;
+      el.dockMetrics.textContent = "Stress Test: Compiling...";
+
+      let jsGenFn = null;
+      let compiledGen = null;
+      if (genSrc.lang === "js") {
+        try {
+          jsGenFn = new Function(`${genSrc.code}\nif (typeof generate !== "function") throw new Error("generate(seed) 関数を定義してください"); return generate;`)();
+        } catch (err) {
+          el.stressResultContainer.innerHTML = `<div class="summary-strip"><span class="badge badge-CE">GEN ERROR</span><span>${escapeHtml(err.message)}</span></div>`;
+          return;
+        }
+      } else {
+        compiledGen = await compileStressProgram(genSrc, optFlag, dlocalEnabled, false, "ジェネレータ");
+        if (!compiledGen.ok) {
+          el.stressResultContainer.innerHTML = `<div class="out-box"><h5>ジェネレータ エラー</h5><pre style="color:#fda4af;">${escapeHtml(compiledGen.error)}</pre></div>`;
+          return;
+        }
+      }
+
+      const compiledNaive = await compileStressProgram(naiveSrc, optFlag, dlocalEnabled, false, "愚直解");
+      if (!compiledNaive.ok) {
+        el.stressResultContainer.innerHTML = `<div class="out-box"><h5>愚直解 エラー</h5><pre style="color:#fda4af;">${escapeHtml(compiledNaive.error)}</pre></div>`;
+        return;
+      }
+
+      const compiledTarget = await compileStressProgram(targetSrc, optFlag, dlocalEnabled, sanitizeEnabled, "対象コード");
+      if (!compiledTarget.ok) {
+        el.stressResultContainer.innerHTML = `<div class="out-box"><h5>対象コード エラー</h5><pre style="color:#fda4af;">${escapeHtml(compiledTarget.error)}</pre></div>`;
+        return;
+      }
+
+      const baseSeed = Math.floor(Math.random() * 100000) + 1;
+      for (let t = 1; t <= maxTrials; t++) {
+        if (stressAbortRequested) {
+          el.stressResultContainer.innerHTML = `<div class="summary-strip"><span class="badge badge-IE">STOPPED</span><span>試行 ${t - 1}/${maxTrials} で中断されました。</span></div>`;
+          el.dockMetrics.textContent = `Stress Stopped (${t - 1}/${maxTrials})`;
+          return;
+        }
+
+        el.dockMetrics.textContent = `Stress Test: ${t}/${maxTrials} 実行中...`;
+        el.stressResultContainer.innerHTML = `<div class="empty-msg">試行 ${t} / ${maxTrials} 実行中... (${escapeHtml(targetSrc.label)} vs ${escapeHtml(naiveSrc.label)})</div>`;
+
+        let genInput = "";
+        if (jsGenFn) {
+          try {
+            genInput = String(jsGenFn(baseSeed + t) ?? "");
+          } catch (err) {
+            el.stressResultContainer.innerHTML = `<div class="summary-strip"><span class="badge badge-RE">GEN ERROR</span><span>Trial #${t}: ${escapeHtml(err.message)}</span></div>`;
+            return;
+          }
+        } else {
+          const gr = await runCompiledStressProgram(compiledGen, `${baseSeed + t}\n`, optFlag, dlocalEnabled, false, timeLimitMs, memoryLimitMb);
+          if (!gr.ok) {
+            el.stressResultContainer.innerHTML = `<div class="summary-strip"><span class="badge badge-${escapeHtml(gr.verdict)}">GEN ${escapeHtml(gr.verdict)}</span><span>Trial #${t}: ${escapeHtml(gr.detail)}</span></div>`;
+            return;
+          }
+          genInput = gr.stdout;
+        }
+
+        const nr = await runCompiledStressProgram(compiledNaive, genInput, optFlag, dlocalEnabled, false, timeLimitMs, memoryLimitMb);
+        if (!nr.ok) {
+          el.stressResultContainer.innerHTML = `<div class="summary-strip"><span class="badge badge-${escapeHtml(nr.verdict)}">NAIVE ${escapeHtml(nr.verdict)}</span><span>Trial #${t} で愚直解が異常終了しました: ${escapeHtml(nr.detail)}</span></div>`;
+          return;
+        }
+
+        const tr = await runCompiledStressProgram(compiledTarget, genInput, optFlag, dlocalEnabled, sanitizeEnabled, timeLimitMs, memoryLimitMb);
+        const cmp = tr.ok ? compareOutputs(tr.stdout, nr.stdout, epsMode) : { ok: false, detail: tr.detail };
+
+        if (!tr.ok || !cmp.ok) {
+          const failV = !tr.ok ? tr.verdict : "WA";
+          el.dockMetrics.textContent = `Stress Counterexample at #${t} (${failV})`;
+          el.stressResultContainer.innerHTML = `
+            <div class="summary-strip">
+              <div>
+                <span class="badge badge-${escapeHtml(failV)}">${escapeHtml(failV)}</span>
+                <span style="margin-left:8px;font-size:12.5px;">Trial #${t}/${maxTrials} で反例を検出: ${escapeHtml(cmp.detail)}</span>
+              </div>
+              <button type="button" id="addCounterCaseBtn" class="btn btn-mini btn-run">▶ テストケースに追加</button>
+            </div>
+            <div class="stress-counter-grid">
+              <div class="out-box">
+                <div class="out-box-head"><h5>生成入力</h5><button type="button" id="copyStressInBtn" class="btn btn-mini">コピー</button></div>
+                <pre>${escapeHtml(genInput || "(空)")}</pre>
+              </div>
+              <div class="out-box">
+                <div class="out-box-head"><h5>愚直解の出力</h5><button type="button" id="copyStressExpBtn" class="btn btn-mini">コピー</button></div>
+                <pre>${escapeHtml(nr.stdout || "(空)")}</pre>
+              </div>
+              <div class="out-box">
+                <div class="out-box-head"><h5>対象コードの出力</h5><button type="button" id="copyStressActBtn" class="btn btn-mini">コピー</button></div>
+                <pre>${escapeHtml(tr.stdout || "(空)")}</pre>
+              </div>
+            </div>
+            ${failV === "WA" ? buildWaDiffHtml(tr.stdout || "", nr.stdout || "", epsMode) : ""}
+            ${tr.stderr ? `<div class="out-box" style="margin-top:8px;"><h5>対象 stderr</h5><pre style="color:#fda4af;">${escapeHtml(tr.stderr)}</pre></div>` : ""}
+          `;
+          document.getElementById("copyStressInBtn")?.addEventListener("click", (ev) => copyTextToClipboard(genInput, ev.currentTarget));
+          document.getElementById("copyStressExpBtn")?.addEventListener("click", (ev) => copyTextToClipboard(nr.stdout, ev.currentTarget));
+          document.getElementById("copyStressActBtn")?.addEventListener("click", (ev) => copyTextToClipboard(tr.stdout, ev.currentTarget));
+          document.getElementById("addCounterCaseBtn")?.addEventListener("click", () => {
+            addNewCase(`Stress #${t}`, genInput, nr.stdout);
+            switchDockTab("stdinPane");
+          });
+          return;
+        }
+      }
+
+      el.dockMetrics.textContent = `Stress Passed (${maxTrials}/${maxTrials})`;
+      el.stressResultContainer.innerHTML = `
+        <div class="summary-strip">
+          <div>
+            <span class="badge badge-AC">PASSED</span>
+            <span style="margin-left:10px;font-size:13px;">${maxTrials} 回のランダムテストで反例は見つかりませんでした (${escapeHtml(targetSrc.label)} vs ${escapeHtml(naiveSrc.label)})。</span>
+          </div>
+          <span class="chip">${maxTrials}/${maxTrials} OK</span>
+        </div>
+      `;
+    } finally {
+      stressRunning = false;
+      el.runStressBtn.disabled = false;
+      el.stopStressBtn.disabled = true;
     }
   }
 
@@ -4833,7 +7004,13 @@ int main(void)
 
   function setCurrentFilename(name) {
     currentFilename = name;
-    if (el.fileBadge) el.fileBadge.textContent = name;
+    const tab = getActiveTab();
+    if (tab && tab.name !== name) {
+      tab.name = name;
+      renderFileTabs();
+      populateStressSelectors();
+      saveWorkspace();
+    }
     try { localStorage.setItem(FILENAME_STORAGE_KEY, name); } catch {}
   }
 
@@ -4858,7 +7035,8 @@ int main(void)
   function openSaveModal() {
     if (!el.saveModal || !el.saveFilenameInput) return;
     hideSuggest();
-    el.saveFilenameInput.value = currentFilename;
+    const tab = getActiveTab();
+    el.saveFilenameInput.value = tab ? tab.name : currentFilename;
     updateSaveFilenamePreview();
     el.saveModal.classList.add("open");
     el.saveModal.setAttribute("aria-hidden", "false");
@@ -4877,8 +7055,57 @@ int main(void)
     if (restoreFocus && el.codeEditor) el.codeEditor.focus();
   }
 
+  function applyDlocal(enabled) {
+    dlocalEnabled = !!enabled;
+    if (el.dlocalToggleBtn) {
+      el.dlocalToggleBtn.classList.toggle("active", dlocalEnabled);
+      el.dlocalToggleBtn.setAttribute("aria-pressed", dlocalEnabled ? "true" : "false");
+    }
+    try { localStorage.setItem(DLOCAL_STORAGE_KEY, dlocalEnabled ? "1" : "0"); } catch {}
+  }
+
+  function applySanitize(enabled) {
+    sanitizeEnabled = !!enabled;
+    if (el.sanitizeToggleBtn) {
+      el.sanitizeToggleBtn.classList.toggle("active", sanitizeEnabled);
+      el.sanitizeToggleBtn.setAttribute("aria-pressed", sanitizeEnabled ? "true" : "false");
+    }
+    try { localStorage.setItem(SANITIZE_STORAGE_KEY, sanitizeEnabled ? "1" : "0"); } catch {}
+  }
+
+  function applyEpsMode(mode) {
+    const valid = ["exact", "1e-6", "1e-9", "1e-12"];
+    epsMode = valid.includes(mode) ? mode : "exact";
+    if (el.epsSelect) el.epsSelect.value = epsMode;
+    if (el.epsSettingSelect) el.epsSettingSelect.value = epsMode;
+    try { localStorage.setItem(EPS_STORAGE_KEY, epsMode); } catch {}
+  }
+
+  if (el.dlocalToggleBtn) {
+    el.dlocalToggleBtn.addEventListener("click", () => applyDlocal(!dlocalEnabled));
+  }
+  if (el.sanitizeToggleBtn) {
+    el.sanitizeToggleBtn.addEventListener("click", () => applySanitize(!sanitizeEnabled));
+  }
+  if (el.epsSelect) {
+    el.epsSelect.addEventListener("change", () => applyEpsMode(el.epsSelect.value));
+  }
+  if (el.epsSettingSelect) {
+    el.epsSettingSelect.addEventListener("change", () => applyEpsMode(el.epsSettingSelect.value));
+  }
+
   el.langSelect.addEventListener("change", () => {
-    setCurrentFilename(syncFilenameExtensionForLang(currentFilename, el.langSelect.value));
+    const tab = getActiveTab();
+    if (tab) {
+      tab.lang = el.langSelect.value;
+      tab.name = syncFilenameExtensionForLang(tab.name, tab.lang);
+      currentFilename = tab.name;
+      renderFileTabs();
+      populateStressSelectors();
+      saveWorkspace();
+    } else {
+      setCurrentFilename(syncFilenameExtensionForLang(currentFilename, el.langSelect.value));
+    }
   });
 
   if (el.optSelect) {
@@ -4933,6 +7160,254 @@ int main(void)
       if (el.dockMetrics) el.dockMetrics.textContent = `Saved: ${finalName}`;
     });
   }
+
+  // Custom Template Management
+  function closeTplMenu() {
+    if (el.tplMenu) el.tplMenu.classList.remove("open");
+    if (el.tplMenuBtn) el.tplMenuBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function saveCustomTemplate(text) {
+    customTemplate = String(text ?? "");
+    try { localStorage.setItem(TEMPLATE_STORAGE_KEY, customTemplate); } catch {}
+    if (el.dockMetrics) el.dockMetrics.textContent = "カスタムテンプレートを保存しました";
+  }
+
+  function resetCustomTemplate() {
+    customTemplate = null;
+    try { localStorage.removeItem(TEMPLATE_STORAGE_KEY); } catch {}
+    if (el.dockMetrics) el.dockMetrics.textContent = "初期テンプレートにリセットしました";
+  }
+
+  function openTemplateModal() {
+    if (!el.templateModal || !el.templateEditorTextarea) return;
+    closeTplMenu();
+    el.templateEditorTextarea.value = getEffectiveTemplate();
+    el.templateModal.classList.add("open");
+    el.templateModal.setAttribute("aria-hidden", "false");
+    el.templateEditorTextarea.focus();
+  }
+
+  function closeTemplateModal(restoreFocus = true) {
+    if (!el.templateModal) return;
+    el.templateModal.classList.remove("open");
+    el.templateModal.setAttribute("aria-hidden", "true");
+    if (restoreFocus && el.codeEditor) el.codeEditor.focus();
+  }
+
+  if (el.tplMenuBtn) {
+    el.tplMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !el.tplMenu.classList.contains("open");
+      el.tplMenu.classList.toggle("open", willOpen);
+      el.tplMenuBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+  }
+  document.addEventListener("click", (e) => {
+    if (el.tplMenu && el.tplMenu.classList.contains("open") && !e.target.closest(".tpl-group")) {
+      closeTplMenu();
+    }
+  });
+  if (el.saveTemplateBtn) {
+    el.saveTemplateBtn.addEventListener("click", () => {
+      closeTplMenu();
+      saveCustomTemplate(el.codeEditor.value);
+    });
+  }
+  if (el.openTemplateModalBtn) {
+    el.openTemplateModalBtn.addEventListener("click", openTemplateModal);
+  }
+  if (el.resetTemplateBtn) {
+    el.resetTemplateBtn.addEventListener("click", () => {
+      closeTplMenu();
+      resetCustomTemplate();
+    });
+  }
+  if (el.closeTemplateModalBtn) el.closeTemplateModalBtn.addEventListener("click", () => closeTemplateModal(true));
+  if (el.cancelTemplateModalBtn) el.cancelTemplateModalBtn.addEventListener("click", () => closeTemplateModal(true));
+  if (el.templateModal) {
+    el.templateModal.addEventListener("mousedown", (e) => {
+      if (e.target === el.templateModal) closeTemplateModal(true);
+    });
+  }
+  if (el.modalUseCurrentCodeBtn) {
+    el.modalUseCurrentCodeBtn.addEventListener("click", () => {
+      if (el.templateEditorTextarea) el.templateEditorTextarea.value = el.codeEditor.value;
+    });
+  }
+  if (el.modalResetDefaultTplBtn) {
+    el.modalResetDefaultTplBtn.addEventListener("click", () => {
+      if (el.templateEditorTextarea) el.templateEditorTextarea.value = PLAYGROUND_CODE;
+      resetCustomTemplate();
+    });
+  }
+  if (el.saveTemplateModalBtn) {
+    el.saveTemplateModalBtn.addEventListener("click", () => {
+      if (el.templateEditorTextarea) saveCustomTemplate(el.templateEditorTextarea.value);
+      closeTemplateModal(true);
+    });
+  }
+
+  // Editor Find & Replace
+  function updateFindCountLabel() {
+    if (!el.findCountLabel) return;
+    if (!findMatches.length || findIndex < 0) {
+      el.findCountLabel.textContent = "0/0";
+    } else {
+      el.findCountLabel.textContent = `${findIndex + 1}/${findMatches.length}`;
+    }
+  }
+
+  function scrollToFindMatch(idx) {
+    if (!findMatches.length || idx < 0 || idx >= findMatches.length) return;
+    const m = findMatches[idx];
+    const code = el.codeEditor.value;
+    const lineIdx = code.slice(0, m.start).split("\n").length - 1;
+    const cs = window.getComputedStyle(el.codeEditor);
+    const lineH = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.6) || 22.4;
+    const y = 14 + lineIdx * lineH;
+    const viewTop = el.codeEditor.scrollTop;
+    const viewBottom = viewTop + el.codeEditor.clientHeight - lineH * 2;
+    if (y < viewTop || y > viewBottom) {
+      el.codeEditor.scrollTop = Math.max(0, y - el.codeEditor.clientHeight / 2 + lineH / 2);
+      syncEditorScroll();
+    }
+  }
+
+  function recomputeFindMatches(preservePos = true) {
+    const code = el.codeEditor.value;
+    const q = el.findInput ? el.findInput.value : "";
+    findMatches = [];
+    if (q) {
+      const hay = findCaseSensitive ? code : code.toLowerCase();
+      const needle = findCaseSensitive ? q : q.toLowerCase();
+      let from = 0;
+      while (from <= hay.length - needle.length) {
+        const idx = hay.indexOf(needle, from);
+        if (idx === -1) break;
+        findMatches.push({ start: idx, end: idx + q.length });
+        from = idx + Math.max(1, needle.length);
+        if (findMatches.length >= 2000) break;
+      }
+    }
+    if (!findMatches.length) {
+      findIndex = -1;
+    } else if (preservePos) {
+      const caret = el.codeEditor.selectionStart;
+      let nextIdx = findMatches.findIndex(m => m.start >= caret);
+      if (nextIdx === -1) nextIdx = 0;
+      findIndex = nextIdx;
+    } else if (findIndex < 0 || findIndex >= findMatches.length) {
+      findIndex = 0;
+    }
+    updateFindCountLabel();
+    renderFindHighlight(code);
+    if (findIndex >= 0) scrollToFindMatch(findIndex);
+  }
+
+  function stepFindMatch(delta) {
+    if (!findMatches.length) {
+      recomputeFindMatches(false);
+      return;
+    }
+    findIndex = (findIndex + delta + findMatches.length) % findMatches.length;
+    updateFindCountLabel();
+    renderFindHighlight(el.codeEditor.value);
+    scrollToFindMatch(findIndex);
+  }
+
+  function openFindBar() {
+    if (!el.findBar || !el.findInput) return;
+    hideSuggest();
+    el.findBar.classList.add("open");
+    const sel = el.codeEditor.value.slice(el.codeEditor.selectionStart, el.codeEditor.selectionEnd);
+    if (sel && !sel.includes("\n") && sel.length <= 80) {
+      el.findInput.value = sel;
+    }
+    recomputeFindMatches(true);
+    el.findInput.focus();
+    el.findInput.select();
+  }
+
+  function closeFindBar(restoreFocus = true) {
+    if (!el.findBar) return;
+    el.findBar.classList.remove("open");
+    findMatches = [];
+    findIndex = -1;
+    updateFindCountLabel();
+    renderFindHighlight(el.codeEditor.value);
+    if (restoreFocus && el.codeEditor) el.codeEditor.focus();
+  }
+
+  function replaceCurrentMatch() {
+    if (!findMatches.length || findIndex < 0 || findIndex >= findMatches.length) return;
+    const m = findMatches[findIndex];
+    const repl = el.replaceInput ? el.replaceInput.value : "";
+    const code = el.codeEditor.value;
+    el.codeEditor.value = code.slice(0, m.start) + repl + code.slice(m.end);
+    el.codeEditor.setSelectionRange(m.start + repl.length, m.start + repl.length);
+    const tab = getActiveTab();
+    if (tab) { tab.code = el.codeEditor.value; saveWorkspace(); }
+    updateLineNumbers();
+    recomputeFindMatches(true);
+  }
+
+  function replaceAllMatches() {
+    const q = el.findInput ? el.findInput.value : "";
+    if (!q || !findMatches.length) return;
+    const repl = el.replaceInput ? el.replaceInput.value : "";
+    const code = el.codeEditor.value;
+    let nextCode = "";
+    let last = 0;
+    for (const m of findMatches) {
+      nextCode += code.slice(last, m.start) + repl;
+      last = m.end;
+    }
+    nextCode += code.slice(last);
+    el.codeEditor.value = nextCode;
+    const tab = getActiveTab();
+    if (tab) { tab.code = nextCode; saveWorkspace(); }
+    updateLineNumbers();
+    recomputeFindMatches(false);
+  }
+
+  if (el.openFindBtn) el.openFindBtn.addEventListener("click", openFindBar);
+  if (el.closeFindBtn) el.closeFindBtn.addEventListener("click", () => closeFindBar(true));
+  if (el.findInput) {
+    el.findInput.addEventListener("input", () => recomputeFindMatches(true));
+    el.findInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        stepFindMatch(e.shiftKey ? -1 : 1);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeFindBar(true);
+      }
+    });
+  }
+  if (el.replaceInput) {
+    el.replaceInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        replaceCurrentMatch();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeFindBar(true);
+      }
+    });
+  }
+  if (el.findCaseBtn) {
+    el.findCaseBtn.addEventListener("click", () => {
+      findCaseSensitive = !findCaseSensitive;
+      el.findCaseBtn.classList.toggle("active", findCaseSensitive);
+      recomputeFindMatches(true);
+    });
+  }
+  if (el.findPrevBtn) el.findPrevBtn.addEventListener("click", () => stepFindMatch(-1));
+  if (el.findNextBtn) el.findNextBtn.addEventListener("click", () => stepFindMatch(1));
+  if (el.replaceOneBtn) el.replaceOneBtn.addEventListener("click", replaceCurrentMatch);
+  if (el.replaceAllBtn) el.replaceAllBtn.addEventListener("click", replaceAllMatches);
+
   function clampZoomPercent(pct) {
     const n = Math.round(Number(pct));
     if (!Number.isFinite(n)) return 100;
@@ -4980,11 +7455,7 @@ int main(void)
       if (wordWrapEnabled) el.codeEditor.scrollLeft = 0;
     }
     updateLineNumbers();
-    if (el.lineNumbers && el.codeEditor) el.lineNumbers.scrollTop = el.codeEditor.scrollTop;
-    if (el.codeHighlight && el.codeEditor) {
-      el.codeHighlight.scrollTop = el.codeEditor.scrollTop;
-      el.codeHighlight.scrollLeft = wordWrapEnabled ? 0 : el.codeEditor.scrollLeft;
-    }
+    syncEditorScroll();
     try { localStorage.setItem(WORDWRAP_STORAGE_KEY, wordWrapEnabled ? "1" : "0"); } catch {}
   }
 
@@ -4997,6 +7468,7 @@ int main(void)
     if (el.autoSuggestSetting) el.autoSuggestSetting.checked = autoSuggestEnabled;
     if (el.autoCloseSetting) el.autoCloseSetting.checked = autoCloseEnabled;
     if (el.wordWrapSetting) el.wordWrapSetting.checked = wordWrapEnabled;
+    if (el.epsSettingSelect) el.epsSettingSelect.value = epsMode;
     el.settingsModal.classList.add("open");
     el.settingsModal.setAttribute("aria-hidden", "false");
     if (el.pageThemeSelect) el.pageThemeSelect.focus();
@@ -5015,6 +7487,7 @@ int main(void)
     applyAutoSuggest(true);
     applyAutoClose(true);
     applyWordWrap(false);
+    applyEpsMode("exact");
     setDrawerOpen(true);
     if (el.sideDrawer) el.sideDrawer.style.width = "";
     try { localStorage.removeItem("aegis_drawer_width"); } catch {}
@@ -5062,8 +7535,7 @@ int main(void)
     const editorResizeObserver = new ResizeObserver(() => {
       if (wordWrapEnabled) {
         updateLineNumbers();
-        el.lineNumbers.scrollTop = el.codeEditor.scrollTop;
-        if (el.codeHighlight) el.codeHighlight.scrollTop = el.codeEditor.scrollTop;
+        syncEditorScroll();
       }
     });
     editorResizeObserver.observe(el.codeEditor);
@@ -5078,21 +7550,48 @@ int main(void)
       openSaveModal();
       return;
     }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "f") {
+      e.preventDefault();
+      openFindBar();
+      return;
+    }
     if (e.key === "Escape") {
+      if (el.tplMenu && el.tplMenu.classList.contains("open")) {
+        e.preventDefault();
+        closeTplMenu();
+        return;
+      }
       if (el.saveModal && el.saveModal.classList.contains("open")) {
         e.preventDefault();
         closeSaveModal(true);
         return;
       }
+      if (el.templateModal && el.templateModal.classList.contains("open")) {
+        e.preventDefault();
+        closeTemplateModal(true);
+        return;
+      }
       if (el.settingsModal && el.settingsModal.classList.contains("open")) {
         e.preventDefault();
         closeSettingsModal(true);
+        return;
+      }
+      if (el.findBar && el.findBar.classList.contains("open")) {
+        e.preventDefault();
+        closeFindBar(true);
       }
     }
   });
 
   el.loadTemplateBtn.addEventListener("click", () => {
-    el.codeEditor.value = PLAYGROUND_CODE;
+    const tpl = getEffectiveTemplate();
+    el.codeEditor.value = tpl;
+    const tab = getActiveTab();
+    if (tab) {
+      tab.code = tpl;
+      tab.diagnostics = [];
+      saveWorkspace();
+    }
     updateLineNumbers();
     hideSuggest();
   });
@@ -5347,24 +7846,130 @@ int main(void)
     return null;
   }
 
+  function syncCodeToWorkspace() {
+    const tab = getActiveTab();
+    if (tab && el.codeEditor) {
+      tab.code = el.codeEditor.value;
+      saveWorkspace();
+    }
+  }
+
+  function onEditorContentChanged() {
+    syncCodeToWorkspace();
+    updateLineNumbers();
+    if (el.findBar && el.findBar.classList.contains("open")) {
+      recomputeFindMatches(false);
+    }
+  }
+
+  function toggleLineComments(code, start, end) {
+    const lineStart = code.lastIndexOf("\n", start - 1) + 1;
+    let lineEnd = code.indexOf("\n", end);
+    if (lineEnd === -1) lineEnd = code.length;
+    if (end > start && code[end - 1] === "\n") {
+      lineEnd = end - 1;
+    }
+    const block = code.slice(lineStart, lineEnd);
+    const lines = block.split("\n");
+    const nonEmpty = lines.filter(l => l.trim().length > 0);
+    const allCommented = nonEmpty.length > 0 && nonEmpty.every(l => /^[ \t]*\/\//.test(l));
+
+    let newLines;
+    if (allCommented) {
+      newLines = lines.map(l => l.replace(/^([ \t]*)\/\/ ?/, "$1"));
+    } else {
+      let minIndent = Infinity;
+      for (const l of nonEmpty) {
+        const m = l.match(/^[ \t]*/);
+        minIndent = Math.min(minIndent, m ? m[0].length : 0);
+      }
+      if (!Number.isFinite(minIndent)) minIndent = 0;
+      newLines = lines.map(l => {
+        if (lines.length > 1 && l.trim().length === 0) return l;
+        const pad = l.slice(0, minIndent);
+        const rest = l.slice(minIndent);
+        return pad + "// " + rest;
+      });
+    }
+    const replacement = newLines.join("\n");
+    const nextCode = code.slice(0, lineStart) + replacement + code.slice(lineEnd);
+    const delta = replacement.length - block.length;
+    return {
+      code: nextCode,
+      selStart: start === end ? Math.max(lineStart, start + delta) : lineStart,
+      selEnd: start === end ? Math.max(lineStart, start + delta) : lineStart + replacement.length
+    };
+  }
+
+  function indentSelectedLines(code, start, end, outdent = false) {
+    const lineStart = code.lastIndexOf("\n", start - 1) + 1;
+    let lineEnd = code.indexOf("\n", end);
+    if (lineEnd === -1) lineEnd = code.length;
+    if (end > start && code[end - 1] === "\n") {
+      lineEnd = end - 1;
+    }
+    const block = code.slice(lineStart, lineEnd);
+    const lines = block.split("\n");
+    let firstLineDelta = 0;
+    let totalDelta = 0;
+    const newLines = lines.map((l, idx) => {
+      let nl = l;
+      if (outdent) {
+        if (l.startsWith("    ")) nl = l.slice(4);
+        else if (l.startsWith("\t")) nl = l.slice(1);
+        else {
+          const sp = l.match(/^ {1,3}/);
+          if (sp) nl = l.slice(sp[0].length);
+        }
+      } else {
+        nl = "    " + l;
+      }
+      const d = nl.length - l.length;
+      if (idx === 0) firstLineDelta = d;
+      totalDelta += d;
+      return nl;
+    });
+    const replacement = newLines.join("\n");
+    const nextCode = code.slice(0, lineStart) + replacement + code.slice(lineEnd);
+    const newStart = start === end
+      ? Math.max(lineStart, start + firstLineDelta)
+      : Math.max(lineStart, start + firstLineDelta);
+    const newEnd = start === end
+      ? newStart
+      : Math.max(newStart, end + totalDelta);
+    return { code: nextCode, selStart: newStart, selEnd: newEnd };
+  }
+
+  function duplicateSelectionOrLine(code, start, end) {
+    if (start !== end) {
+      const sel = code.slice(start, end);
+      const nextCode = code.slice(0, end) + sel + code.slice(end);
+      return { code: nextCode, selStart: end, selEnd: end + sel.length };
+    }
+    const lineStart = code.lastIndexOf("\n", start - 1) + 1;
+    let lineEnd = code.indexOf("\n", start);
+    if (lineEnd === -1) lineEnd = code.length;
+    const lineText = code.slice(lineStart, lineEnd);
+    const col = start - lineStart;
+    const nextCode = code.slice(0, lineEnd) + "\n" + lineText + code.slice(lineEnd);
+    const nextCaret = lineEnd + 1 + col;
+    return { code: nextCode, selStart: nextCaret, selEnd: nextCaret };
+  }
+
   el.codeEditor.addEventListener("compositionstart", () => {
     isComposing = true;
     hideSuggest();
   });
   el.codeEditor.addEventListener("compositionend", () => {
     isComposing = false;
-    updateLineNumbers();
+    onEditorContentChanged();
   });
   el.codeEditor.addEventListener("input", () => {
-    updateLineNumbers();
+    onEditorContentChanged();
     triggerSuggest(false);
   });
   el.codeEditor.addEventListener("scroll", () => {
-    el.lineNumbers.scrollTop = el.codeEditor.scrollTop;
-    if (el.codeHighlight) {
-      el.codeHighlight.scrollTop = el.codeEditor.scrollTop;
-      el.codeHighlight.scrollLeft = el.codeEditor.scrollLeft;
-    }
+    syncEditorScroll();
     hideSuggest();
   });
   el.codeEditor.addEventListener("blur", hideSuggest);
@@ -5375,10 +7980,36 @@ int main(void)
       triggerSuggest(true);
       return;
     }
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "Enter") {
+      hideSuggest();
+      e.preventDefault();
+      execute("all");
+      return;
+    }
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
       hideSuggest();
       e.preventDefault();
-      execute("custom");
+      execute("single");
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "/" || e.code === "Slash")) {
+      e.preventDefault();
+      hideSuggest();
+      const res = toggleLineComments(el.codeEditor.value, el.codeEditor.selectionStart, el.codeEditor.selectionEnd);
+      el.codeEditor.value = res.code;
+      el.codeEditor.setSelectionRange(res.selStart, res.selEnd);
+      onEditorContentChanged();
+      syncEditorScroll();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "d") {
+      e.preventDefault();
+      hideSuggest();
+      const res = duplicateSelectionOrLine(el.codeEditor.value, el.codeEditor.selectionStart, el.codeEditor.selectionEnd);
+      el.codeEditor.value = res.code;
+      el.codeEditor.setSelectionRange(res.selStart, res.selEnd);
+      onEditorContentChanged();
+      syncEditorScroll();
       return;
     }
     if (suggestState && suggestState.items.length > 0) {
@@ -5406,13 +8037,29 @@ int main(void)
         hideSuggest();
       }
     }
+    if (e.key === "Tab" && e.shiftKey) {
+      e.preventDefault();
+      hideSuggest();
+      const res = indentSelectedLines(el.codeEditor.value, el.codeEditor.selectionStart, el.codeEditor.selectionEnd, true);
+      el.codeEditor.value = res.code;
+      el.codeEditor.setSelectionRange(res.selStart, res.selEnd);
+      onEditorContentChanged();
+      syncEditorScroll();
+      return;
+    }
     if (e.key === "Tab") {
       e.preventDefault();
       const start = el.codeEditor.selectionStart;
       const end = el.codeEditor.selectionEnd;
-      el.codeEditor.value = el.codeEditor.value.substring(0, start) + "    " + el.codeEditor.value.substring(end);
-      el.codeEditor.selectionStart = el.codeEditor.selectionEnd = start + 4;
-      updateLineNumbers();
+      if (start !== end && el.codeEditor.value.slice(start, end).includes("\n")) {
+        const res = indentSelectedLines(el.codeEditor.value, start, end, false);
+        el.codeEditor.value = res.code;
+        el.codeEditor.setSelectionRange(res.selStart, res.selEnd);
+      } else {
+        el.codeEditor.value = el.codeEditor.value.substring(0, start) + "    " + el.codeEditor.value.substring(end);
+        el.codeEditor.selectionStart = el.codeEditor.selectionEnd = start + 4;
+      }
+      onEditorContentChanged();
       return;
     }
     if (e.key === "Enter" && !e.isComposing && !isComposing && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -5433,7 +8080,7 @@ int main(void)
         el.codeEditor.value = beforeVal.substring(0, start) + insert + beforeVal.substring(replaceEnd);
       }
       el.codeEditor.selectionStart = el.codeEditor.selectionEnd = start + caretOffset;
-      updateLineNumbers();
+      onEditorContentChanged();
       hideSuggest();
       const caretLine = el.codeEditor.value.slice(0, start + caretOffset).split("\n").length - 1;
       const caretY = 14 + caretLine * 22.4;
@@ -5444,11 +8091,7 @@ int main(void)
       } else if (caretY > viewBottom) {
         el.codeEditor.scrollTop = Math.max(0, caretY - el.codeEditor.clientHeight + 36);
       }
-      el.lineNumbers.scrollTop = el.codeEditor.scrollTop;
-      if (el.codeHighlight) {
-        el.codeHighlight.scrollTop = el.codeEditor.scrollTop;
-        el.codeHighlight.scrollLeft = el.codeEditor.scrollLeft;
-      }
+      syncEditorScroll();
       return;
     }
     if (e.key === "Backspace" && !e.isComposing && !isComposing && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -5467,13 +8110,9 @@ int main(void)
           el.codeEditor.value = beforeVal.substring(0, start - 1) + beforeVal.substring(end + 1);
         }
         el.codeEditor.selectionStart = el.codeEditor.selectionEnd = start - 1;
-        updateLineNumbers();
+        onEditorContentChanged();
         hideSuggest();
-        el.lineNumbers.scrollTop = el.codeEditor.scrollTop;
-        if (el.codeHighlight) {
-          el.codeHighlight.scrollTop = el.codeEditor.scrollTop;
-          el.codeHighlight.scrollLeft = el.codeEditor.scrollLeft;
-        }
+        syncEditorScroll();
         return;
       }
       const deleteCount = computeBackspaceIndentDelete(beforeVal, start, end);
@@ -5489,13 +8128,9 @@ int main(void)
           el.codeEditor.value = beforeVal.substring(0, start - deleteCount) + beforeVal.substring(end);
         }
         el.codeEditor.selectionStart = el.codeEditor.selectionEnd = start - deleteCount;
-        updateLineNumbers();
+        onEditorContentChanged();
         hideSuggest();
-        el.lineNumbers.scrollTop = el.codeEditor.scrollTop;
-        if (el.codeHighlight) {
-          el.codeHighlight.scrollTop = el.codeEditor.scrollTop;
-          el.codeHighlight.scrollLeft = el.codeEditor.scrollLeft;
-        }
+        syncEditorScroll();
         return;
       }
     }
@@ -5532,17 +8167,13 @@ int main(void)
         } else {
           el.codeEditor.selectionStart = el.codeEditor.selectionEnd = start + action.caretOffset;
         }
-        updateLineNumbers();
+        onEditorContentChanged();
         if (action.triggerHeaderSuggest) {
           triggerSuggest(false);
         } else {
           hideSuggest();
         }
-        el.lineNumbers.scrollTop = el.codeEditor.scrollTop;
-        if (el.codeHighlight) {
-          el.codeHighlight.scrollTop = el.codeEditor.scrollTop;
-          el.codeHighlight.scrollLeft = el.codeEditor.scrollLeft;
-        }
+        syncEditorScroll();
         return;
       }
     }
@@ -5558,21 +8189,263 @@ int main(void)
     }
   });
 
-  el.runCustomBtn.addEventListener("click", () => execute("custom"));
+  // Multi-tab strip events
+  if (el.fileTabsStrip) {
+    el.fileTabsStrip.addEventListener("click", (e) => {
+      const addBtn = e.target.closest("#addTabBtn");
+      if (addBtn) {
+        addNewTab();
+        return;
+      }
+      const actionBtn = e.target.closest("[data-action]");
+      if (actionBtn) {
+        e.stopPropagation();
+        const tid = actionBtn.dataset.tabId;
+        if (actionBtn.dataset.action === "rename") {
+          renamingTabId = tid;
+          renderFileTabs();
+        } else if (actionBtn.dataset.action === "close") {
+          closeTab(tid);
+        }
+        return;
+      }
+      const tabEl = e.target.closest(".file-tab");
+      if (tabEl && !e.target.classList.contains("tab-rename-input")) {
+        switchTab(tabEl.dataset.tabId);
+      }
+    });
+    el.fileTabsStrip.addEventListener("dblclick", (e) => {
+      const tabEl = e.target.closest(".file-tab");
+      if (tabEl && !e.target.closest("[data-action]")) {
+        renamingTabId = tabEl.dataset.tabId;
+        renderFileTabs();
+      }
+    });
+    el.fileTabsStrip.addEventListener("keydown", (e) => {
+      if (e.target.classList.contains("tab-rename-input")) {
+        const tid = e.target.dataset.renameId;
+        if (e.key === "Enter") {
+          e.preventDefault();
+          commitRenameTab(tid, e.target.value);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          renamingTabId = null;
+          renderFileTabs();
+        }
+      }
+    });
+    el.fileTabsStrip.addEventListener("focusout", (e) => {
+      if (e.target.classList.contains("tab-rename-input")) {
+        commitRenameTab(e.target.dataset.renameId, e.target.value);
+      }
+    });
+  }
+
+  // File Open & Drag-and-Drop
+  if (el.openFileBtn && el.openFileInput) {
+    el.openFileBtn.addEventListener("click", () => {
+      el.openFileInput.value = "";
+      el.openFileInput.click();
+    });
+    el.openFileInput.addEventListener("change", (e) => {
+      loadFilesIntoTabs(e.target.files);
+    });
+  }
+  if (el.editorWrap) {
+    let dragDepth = 0;
+    el.editorWrap.addEventListener("dragenter", (e) => {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) {
+        e.preventDefault();
+        dragDepth++;
+        el.editorWrap.classList.add("drag-over");
+      }
+    });
+    el.editorWrap.addEventListener("dragover", (e) => {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "copy";
+      }
+    });
+    el.editorWrap.addEventListener("dragleave", () => {
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) el.editorWrap.classList.remove("drag-over");
+    });
+    el.editorWrap.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      el.editorWrap.classList.remove("drag-over");
+      if (e.dataTransfer && e.dataTransfer.files) {
+        loadFilesIntoTabs(e.dataTransfer.files);
+      }
+    });
+  }
+
+  // Submission clean code copy
+  if (el.copySubmitBtn) {
+    el.copySubmitBtn.addEventListener("click", () => {
+      const orig = el.codeEditor.value;
+      const cleaned = formatCodeForSubmission(orig);
+      copyTextToClipboard(cleaned, el.copySubmitBtn);
+      if (el.dockMetrics) {
+        el.dockMetrics.textContent = `提出用コードをコピー (${orig.length} → ${cleaned.length} chars)`;
+      }
+    });
+  }
+
+  // Case Bar & stdin/expected sync
+  if (el.casePillsWrap) {
+    el.casePillsWrap.addEventListener("click", (e) => {
+      const delBtn = e.target.closest("[data-del-case-id]");
+      if (delBtn) {
+        e.stopPropagation();
+        deleteCase(delBtn.dataset.delCaseId);
+        return;
+      }
+      const pill = e.target.closest(".case-pill");
+      if (pill) switchCase(pill.dataset.caseId);
+    });
+  }
+  if (el.addCaseBtn) el.addCaseBtn.addEventListener("click", () => addNewCase());
+  if (el.resetCasesBtn) el.resetCasesBtn.addEventListener("click", resetCases);
+
+  if (el.stdinInput) {
+    el.stdinInput.addEventListener("input", () => {
+      const tc = getActiveCase();
+      if (tc) {
+        tc.input = el.stdinInput.value;
+        tc.lastVerdict = "";
+        renderCaseBar();
+        saveWorkspace();
+      }
+    });
+  }
+  if (el.expectedInput) {
+    el.expectedInput.addEventListener("input", () => {
+      const tc = getActiveCase();
+      if (tc) {
+        tc.expected = el.expectedInput.value;
+        tc.lastVerdict = "";
+        renderCaseBar();
+        saveWorkspace();
+      }
+    });
+  }
+
+  // Gutter click & Compiler output jump links
+  if (el.lineNumbers) {
+    el.lineNumbers.addEventListener("click", (e) => {
+      const gline = e.target.closest(".gutter-line[data-line]");
+      if (gline && (gline.classList.contains("gutter-err") || gline.classList.contains("gutter-warn"))) {
+        jumpToEditorLocation(gline.dataset.line, 1);
+      }
+    });
+  }
+  if (el.compilerContainer) {
+    el.compilerContainer.addEventListener("click", (e) => {
+      const link = e.target.closest(".diag-jump-link");
+      if (link) {
+        jumpToEditorLocation(link.dataset.line, link.dataset.col || 1);
+      }
+    });
+  }
+
+  // Run buttons
+  el.runCustomBtn.addEventListener("click", () => execute("single"));
+  if (el.runAllCasesBtn) el.runAllCasesBtn.addEventListener("click", () => execute("all"));
   el.refreshAuditBtn.addEventListener("click", () => { auditLogs.length = 0; renderAudit(); });
 
+  // Problem Memo & Auto Sample Extractor
   el.problemMemo.addEventListener("input", () => {
     try { localStorage.setItem(MEMO_STORAGE_KEY, el.problemMemo.value); } catch {}
   });
   el.clearMemoBtn.addEventListener("click", () => {
     el.problemMemo.value = "";
     try { localStorage.removeItem(MEMO_STORAGE_KEY); } catch {}
+    if (el.memoExtractNotice) {
+      el.memoExtractNotice.classList.remove("open", "warn");
+      el.memoExtractNotice.textContent = "";
+    }
     el.problemMemo.focus();
   });
+  if (el.extractSamplesBtn) {
+    el.extractSamplesBtn.addEventListener("click", () => {
+      const pairs = extractSamplesFromMemo(el.problemMemo.value);
+      if (!pairs.length) {
+        if (el.memoExtractNotice) {
+          el.memoExtractNotice.textContent = "入力例・出力例のパターンが見つかりませんでした";
+          el.memoExtractNotice.classList.add("open", "warn");
+        }
+        return;
+      }
+      const tab = getActiveTab();
+      if (tab) {
+        tab.cases = pairs.map(p => createDefaultCase(p.name, p.input, p.expected));
+        tab.activeCaseId = tab.cases[0].id;
+        syncActiveTabInputsToDom();
+        saveWorkspace();
+        switchDockTab("stdinPane");
+      }
+      if (el.memoExtractNotice) {
+        el.memoExtractNotice.textContent = `${pairs.length} 件のサンプルをテストケースに登録しました`;
+        el.memoExtractNotice.classList.remove("warn");
+        el.memoExtractNotice.classList.add("open");
+      }
+      if (el.dockMetrics) {
+        el.dockMetrics.textContent = `${pairs.length} 件のサンプルを抽出・登録しました`;
+      }
+    });
+  }
+
+  // Stress test listeners
+  if (el.stressGenSelect) {
+    el.stressGenSelect.addEventListener("change", () => {
+      const v = el.stressGenSelect.value;
+      if (v === "inline-js") {
+        try {
+          el.stressGenEditor.value = localStorage.getItem(STRESS_GEN_JS_KEY) || DEFAULT_STRESS_GEN_JS;
+        } catch {
+          el.stressGenEditor.value = DEFAULT_STRESS_GEN_JS;
+        }
+      } else if (v === "inline-cpp") {
+        try {
+          el.stressGenEditor.value = localStorage.getItem(STRESS_GEN_CPP_KEY) || DEFAULT_STRESS_GEN_CPP;
+        } catch {
+          el.stressGenEditor.value = DEFAULT_STRESS_GEN_CPP;
+        }
+      }
+      syncStressEditorUi();
+    });
+  }
+  if (el.stressNaiveSelect) {
+    el.stressNaiveSelect.addEventListener("change", syncStressEditorUi);
+  }
+  if (el.stressGenEditor) {
+    el.stressGenEditor.addEventListener("input", () => {
+      const key = el.stressGenSelect && el.stressGenSelect.value === "inline-js" ? STRESS_GEN_JS_KEY : STRESS_GEN_CPP_KEY;
+      try { localStorage.setItem(key, el.stressGenEditor.value); } catch {}
+    });
+  }
+  if (el.stressNaiveEditor) {
+    el.stressNaiveEditor.addEventListener("input", () => {
+      try { localStorage.setItem(STRESS_NAIVE_KEY, el.stressNaiveEditor.value); } catch {}
+    });
+  }
+  if (el.toggleStressEditorsBtn && el.stressEditorsWrap) {
+    el.toggleStressEditorsBtn.addEventListener("click", () => {
+      const hidden = el.stressEditorsWrap.style.display === "none";
+      el.stressEditorsWrap.style.display = hidden ? "grid" : "none";
+    });
+  }
+  if (el.runStressBtn) el.runStressBtn.addEventListener("click", runStressTest);
+  if (el.stopStressBtn) el.stopStressBtn.addEventListener("click", () => { stressAbortRequested = true; });
 
   // Init
   try {
     el.problemMemo.value = localStorage.getItem(MEMO_STORAGE_KEY) || "";
+    const savedTpl = localStorage.getItem(TEMPLATE_STORAGE_KEY);
+    if (savedTpl !== null && savedTpl.length > 0) {
+      customTemplate = savedTpl;
+    }
     const savedOpt = localStorage.getItem(OPT_STORAGE_KEY);
     if (el.optSelect && (savedOpt === "-O0" || savedOpt === "-O1" || savedOpt === "-O2")) {
       el.optSelect.value = savedOpt;
@@ -5581,27 +8454,69 @@ int main(void)
     if (el.engineSelect && (savedEngine === "auto" || savedEngine === "cloud" || savedEngine === "wasm")) {
       el.engineSelect.value = savedEngine;
     }
-    const savedName = localStorage.getItem(FILENAME_STORAGE_KEY);
-    if (savedName) {
-      setCurrentFilename(syncFilenameExtensionForLang(savedName, el.langSelect.value));
-    }
+    applyDlocal(localStorage.getItem(DLOCAL_STORAGE_KEY) === "1");
+    applySanitize(localStorage.getItem(SANITIZE_STORAGE_KEY) === "1");
+    applyEpsMode(localStorage.getItem(EPS_STORAGE_KEY) || "exact");
+
     const savedZoom = localStorage.getItem(ZOOM_STORAGE_KEY);
-    if (savedZoom !== null) {
-      applyPageZoom(savedZoom);
-    }
+    if (savedZoom !== null) applyPageZoom(savedZoom);
     const savedAutoSuggest = localStorage.getItem(AUTOSUGGEST_STORAGE_KEY);
-    if (savedAutoSuggest !== null) {
-      applyAutoSuggest(savedAutoSuggest !== "0");
-    }
+    if (savedAutoSuggest !== null) applyAutoSuggest(savedAutoSuggest !== "0");
     const savedAutoClose = localStorage.getItem(AUTOCLOSE_STORAGE_KEY);
-    if (savedAutoClose !== null) {
-      applyAutoClose(savedAutoClose !== "0");
-    }
+    if (savedAutoClose !== null) applyAutoClose(savedAutoClose !== "0");
     const savedWordWrap = localStorage.getItem(WORDWRAP_STORAGE_KEY);
     applyWordWrap(savedWordWrap === "1");
+
+    if (el.stressGenEditor) {
+      el.stressGenEditor.value = localStorage.getItem(STRESS_GEN_CPP_KEY) || DEFAULT_STRESS_GEN_CPP;
+    }
+    if (el.stressNaiveEditor) {
+      el.stressNaiveEditor.value = localStorage.getItem(STRESS_NAIVE_KEY) || DEFAULT_STRESS_NAIVE_CPP;
+    }
+
+    const rawWs = localStorage.getItem(WORKSPACE_STORAGE_KEY);
+    if (rawWs) {
+      const parsed = JSON.parse(rawWs);
+      if (parsed && Array.isArray(parsed.tabs) && parsed.tabs.length > 0) {
+        workspace = {
+          activeTabId: parsed.activeTabId || parsed.tabs[0].id,
+          tabs: parsed.tabs.map(t => ({
+            id: t.id || makeUid("tab"),
+            name: String(t.name || "main.cpp"),
+            lang: String(t.lang || "gnu++20"),
+            code: typeof t.code === "string" ? t.code : getEffectiveTemplate(),
+            activeCaseId: t.activeCaseId || (t.cases && t.cases[0] ? t.cases[0].id : ""),
+            cases: Array.isArray(t.cases) && t.cases.length > 0
+              ? t.cases.map((c, idx) => ({
+                  id: c.id || makeUid("case"),
+                  name: String(c.name || `Case ${idx + 1}`),
+                  input: String(c.input ?? ""),
+                  expected: String(c.expected ?? ""),
+                  lastVerdict: String(c.lastVerdict || "")
+                }))
+              : [createDefaultCase("Case 1")],
+            diagnostics: []
+          }))
+        };
+      }
+    }
   } catch {}
-  el.codeEditor.value = PLAYGROUND_CODE;
-  updateLineNumbers();
+
+  if (!workspace) {
+    let initName = "main.cpp";
+    try {
+      const legacyName = localStorage.getItem(FILENAME_STORAGE_KEY);
+      if (legacyName) initName = sanitizeSaveFilename(legacyName, "gnu++20");
+    } catch {}
+    const initLang = /\.c$/i.test(initName) ? "c17" : "gnu++20";
+    const t0 = createDefaultTab(initName, initLang, getEffectiveTemplate());
+    workspace = { activeTabId: t0.id, tabs: [t0] };
+    if (el.stressGenEditor && !el.stressGenEditor.value) el.stressGenEditor.value = DEFAULT_STRESS_GEN_CPP;
+    if (el.stressNaiveEditor && !el.stressNaiveEditor.value) el.stressNaiveEditor.value = DEFAULT_STRESS_NAIVE_CPP;
+  }
+
+  syncActiveTabInputsToDom();
+  switchDockTab("stdinPane");
   setDrawerOpen(true);
   renderAudit();
 
